@@ -258,8 +258,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #fcd100;outline-offse
 /* Generado por generar_laberintos.py (no editar a mano) */
 const LABERINTOS={"1": ["######S######", "#...#...#...#", "#.#F#.#.#F#.#", "#o..#.#.#..o#", "#.###.#.###.#", "#...........#", "###.##-##.###", "#..F#GGG#F..#", "#.#.#####.#.#", "#...........#", "#.###.#.###.#", "#o..#.#.#..o#", "#.#F#.#.#F#.#", "#.....P.....#", "#############"], "2": ["#######S#######", "#...#.....#...#", "#.#A#.#.#.#.#.#", "#o#F..#.#..F#o#", "#.#.###.###.#.#", "#.#.........#.#", "#.###.#.#.###.#", "#V............#", "####.##-##.####", "#..FD#GGG#DF..#", "#.##.#####.##.#", "#.............#", "###.###.###.###", "#...#.....#...#", "#.###.###.###.#", "#o.F#.....#F.o#", "#.#.###.###B#.#", "#......P......#", "###############"], "3": ["########S########", "#...............#", "#.#A###.#.###.#.#", "#o.F#...#..F#..o#", "#.###.#.#.#.###.#", "#...#.#.#.#.#...#", "###.#.#.#.#.#.###", "#...#.#.#.#.#...#", "#.###.#.#.#.###.#", "#V..F...........#", "#####.##-##F#####", "#...#D#GGG#D#...#", "#.#.#.#####.#.#.#", "#.#...........#.#", "#.#.#.#.#.#.#.#.#", "#...#...#...#...#", "#.#####.#.#####.#", "#o#.F.#.#.#.F.#o#", "#.#.#.#.#.#.#B#.#", "#...#...P...#...#", "#################"]};
 
-/* «¡Evacuación!» (CE d del RA2) · fichas de actuación. Fuente: UD3 del libro, apartado 3.4 (tablas y recuadros).
-   Guion: juegos/fuente/evacuacion/«GUION - Evacuación (UD3).md» (aprobado por José el 13-11-2026).
+/* «¡Evacuación!» (CE d del RA2) · fichas de actuación. Fuente: UD4 del libro, apartado 4.1 (antes UD3, 3.4; tablas y recuadros).
+   Guion: juegos/fuente/evacuacion/«GUION - Evacuación (UD4).md» (aprobado por José el 13-11-2026).
    Cada ficha: [pregunta, correcta, distractor, distractor, distractor, explicación, apartado, nivel]. El juego baraja las respuestas.
    22-11-2026 (revisión total, lote 3; José: «todas las recomendadas»):
    · cuatro respuestas de largo parecido (antes, tres, y la correcta era la más larga en el 40 % de los casos);
@@ -273,50 +273,50 @@ const LABERINTOS={"1": ["######S######", "#...#...#...#", "#.#F#.#.#F#.#", "#o..
 const FICHAS={
  comun:[
   /* nivel 1 · conato, alarma y obligaciones de la empresa */
-  ['Un pequeño fuego en una papelera que se apaga con el extintor del pasillo es…','Un conato de emergencia','Una emergencia parcial','Una emergencia general','Un simulacro de incendio','El conato es un incidente pequeño que se controla en el momento con los medios del lugar.','3.4.2',1],
-  ['Una emergencia que afecta a todo el centro y exige ayuda externa es…','Una emergencia general','Un conato de emergencia','Una emergencia parcial','Una alarma de sector','La emergencia general afecta a todo el centro: exige evacuar o confinar y la ayuda de los servicios externos.','3.4.2',1],
-  ['Detectar, alertar, confirmar… ¿qué viene después?','Intervenir','Evacuar o confinar','Hacer el recuento','Esperar instrucciones','Las etapas son: detectar, alertar, confirmar, intervenir y, por último, evacuar o confinar (con recuento).','3.4.2',1],
-  ['¿Qué equipo actúa de inmediato, por ejemplo con extintores, para controlar el conato?','El equipo de primera intervención','El equipo de segunda intervención','El equipo de alarma y evacuación','El equipo de primeros auxilios','El de primera intervención actúa de inmediato; el de segunda, cuando la emergencia le supera.','3.4.2',1],
-  ['¿Quién recibe los avisos, da la alarma y centraliza las comunicaciones?','El centro de control','La jefatura de intervención','El equipo de apoyo','El equipo de primeros auxilios','El centro de control suele estar en la recepción.','3.4.2',1],
-  ['Según la LPRL (art. 20), ¿qué empresas deben estar preparadas para las emergencias?','Todas, según su tamaño y su actividad','Solo las de más de cincuenta personas','Solo las que tienen plan de autoprotección','Solo las que usan sustancias peligrosas','Todas las empresas, grandes o pequeñas: la LPRL pide adaptar las medidas a su tamaño, a su actividad y a la posible presencia de personas ajenas.','3.4',1],
-  ['¿Cuál de estas es una obligación de toda empresa ante emergencias (LPRL, art. 20)?','Designar a personas formadas y en número suficiente','Comprar un extintor para cada trabajador','Hacer un simulacro de evacuación cada mes','Tener un cuerpo de bomberos propio','Toda empresa debe designar a las personas encargadas, con formación, en número suficiente y con material adecuado.','3.4',1],
+  ['Un pequeño fuego en una papelera que se apaga con el extintor del pasillo es…','Un conato de emergencia','Una emergencia parcial','Una emergencia general','Un simulacro de incendio','El conato es un incidente pequeño que se controla en el momento con los medios del lugar.','4.1.2',1],
+  ['Una emergencia que afecta a todo el centro y exige ayuda externa es…','Una emergencia general','Un conato de emergencia','Una emergencia parcial','Una alarma de sector','La emergencia general afecta a todo el centro: exige evacuar o confinar y la ayuda de los servicios externos.','4.1.2',1],
+  ['Detectar, alertar, confirmar… ¿qué viene después?','Intervenir','Evacuar o confinar','Hacer el recuento','Esperar instrucciones','Las etapas son: detectar, alertar, confirmar, intervenir y, por último, evacuar o confinar (con recuento).','4.1.2',1],
+  ['¿Qué equipo actúa de inmediato, por ejemplo con extintores, para controlar el conato?','El equipo de primera intervención','El equipo de segunda intervención','El equipo de alarma y evacuación','El equipo de primeros auxilios','El de primera intervención actúa de inmediato; el de segunda, cuando la emergencia le supera.','4.1.2',1],
+  ['¿Quién recibe los avisos, da la alarma y centraliza las comunicaciones?','El centro de control','La jefatura de intervención','El equipo de apoyo','El equipo de primeros auxilios','El centro de control suele estar en la recepción.','4.1.2',1],
+  ['Según la LPRL (art. 20), ¿qué empresas deben estar preparadas para las emergencias?','Todas, según su tamaño y su actividad','Solo las de más de cincuenta personas','Solo las que tienen plan de autoprotección','Solo las que usan sustancias peligrosas','Todas las empresas, grandes o pequeñas: la LPRL pide adaptar las medidas a su tamaño, a su actividad y a la posible presencia de personas ajenas.','4.1',1],
+  ['¿Cuál de estas es una obligación de toda empresa ante emergencias (LPRL, art. 20)?','Designar a personas formadas y en número suficiente','Comprar un extintor para cada trabajador','Hacer un simulacro de evacuación cada mes','Tener un cuerpo de bomberos propio','Toda empresa debe designar a las personas encargadas, con formación, en número suficiente y con material adecuado.','4.1',1],
   /* nivel 2 · equipos y cómo se evacua */
-  ['¿Quién decide si se evacua o se confina?','La jefatura de emergencias','El equipo de primeros auxilios','Cada persona, según lo vea','El centro de control','La jefatura de emergencias activa y dirige el plan y decide la evacuación.','3.4.2',2],
-  ['¿Qué equipo dirige la evacuación hasta el punto de encuentro y comprueba que no queda nadie?','El equipo de alarma y evacuación','El equipo de primera intervención','El equipo de apoyo','La jefatura de intervención','Es la función del equipo de alarma y evacuación.','3.4.2',2],
-  ['Al evacuar, ¿qué haces con las puertas?','Cerrarlas al pasar, sin llave','Dejarlas abiertas para ver la salida','Cerrarlas con llave al salir','Abrirlas todas para que salga el humo','Al evacuar, las puertas se cierran al pasar, pero sin llave.','3.4.3',2],
-  ['Al evacuar desde la tercera planta, ¿cómo bajas?','Por la escalera, siguiendo la señalización','En el ascensor, que es más rápido','Esperas en la planta a que pase el humo','Por la escalera, corriendo para llegar antes','En una evacuación no se usan los ascensores ni se corre: se baja por la escalera siguiendo la señalización.','3.4.3',2],
-  ['Hay una visita en tu zona cuando suena la alarma. ¿Qué haces?','Acompañarla hasta la salida','Indicarle dónde está la salida y salir','Esperar a que alguien la recoja','Decirle que espere en la recepción','Hay que acompañar a visitantes y a quien necesite ayuda.','3.4.3',2],
-  ['¿Cómo te mueves durante una evacuación?','A paso rápido, sin correr, gritar ni empujar','Corriendo todo lo que puedas para salir el primero','Despacio, y parándote en las salidas a esperar','Como quieras, mientras salgas del edificio','Al evacuar no se corre, no se grita ni se empuja, y nadie se para en las salidas.','3.4.3',2],
-  ['Suena la alarma y no sabes por dónde salir. ¿Qué haces?','Seguir al equipo de alarma y la señalización','Salir por la misma puerta por la que entraste','Seguir a la gente que corre más','Esperar en tu puesto a que te avisen','Hay que seguir las indicaciones del equipo de alarma y evacuación y la señalización.','3.4.3',2],
-  ['Trabajas un día en el edificio de otra empresa y suena la alarma. ¿Qué haces?','Seguir sus indicaciones e ir a su punto de encuentro','Salir por donde entraste y volver a tu empresa','Quedarte: el plan de esa empresa no te incluye','Llamar a tu empresa para preguntar qué hacer','Quien está en otro edificio sigue el plan de ese edificio: sus indicaciones, su señalización y su punto de encuentro. Así nadie te busca dentro.','3.4.3',2],
+  ['¿Quién decide si se evacua o se confina?','La jefatura de emergencias','El equipo de primeros auxilios','Cada persona, según lo vea','El centro de control','La jefatura de emergencias activa y dirige el plan y decide la evacuación.','4.1.2',2],
+  ['¿Qué equipo dirige la evacuación hasta el punto de encuentro y comprueba que no queda nadie?','El equipo de alarma y evacuación','El equipo de primera intervención','El equipo de apoyo','La jefatura de intervención','Es la función del equipo de alarma y evacuación.','4.1.2',2],
+  ['Al evacuar, ¿qué haces con las puertas?','Cerrarlas al pasar, sin llave','Dejarlas abiertas para ver la salida','Cerrarlas con llave al salir','Abrirlas todas para que salga el humo','Al evacuar, las puertas se cierran al pasar, pero sin llave.','4.1.3',2],
+  ['Al evacuar desde la tercera planta, ¿cómo bajas?','Por la escalera, siguiendo la señalización','En el ascensor, que es más rápido','Esperas en la planta a que pase el humo','Por la escalera, corriendo para llegar antes','En una evacuación no se usan los ascensores ni se corre: se baja por la escalera siguiendo la señalización.','4.1.3',2],
+  ['Hay una visita en tu zona cuando suena la alarma. ¿Qué haces?','Acompañarla hasta la salida','Indicarle dónde está la salida y salir','Esperar a que alguien la recoja','Decirle que espere en la recepción','Hay que acompañar a visitantes y a quien necesite ayuda.','4.1.3',2],
+  ['¿Cómo te mueves durante una evacuación?','A paso rápido, sin correr, gritar ni empujar','Corriendo todo lo que puedas para salir el primero','Despacio, y parándote en las salidas a esperar','Como quieras, mientras salgas del edificio','Al evacuar no se corre, no se grita ni se empuja, y nadie se para en las salidas.','4.1.3',2],
+  ['Suena la alarma y no sabes por dónde salir. ¿Qué haces?','Seguir al equipo de alarma y la señalización','Salir por la misma puerta por la que entraste','Seguir a la gente que corre más','Esperar en tu puesto a que te avisen','Hay que seguir las indicaciones del equipo de alarma y evacuación y la señalización.','4.1.3',2],
+  ['Trabajas un día en el edificio de otra empresa y suena la alarma. ¿Qué haces?','Seguir sus indicaciones e ir a su punto de encuentro','Salir por donde entraste y volver a tu empresa','Quedarte: el plan de esa empresa no te incluye','Llamar a tu empresa para preguntar qué hacer','Quien está en otro edificio sigue el plan de ese edificio: sus indicaciones, su señalización y su punto de encuentro. Así nadie te busca dentro.','4.1.3',2],
   /* nivel 3 · confinar, recuento, discapacidad, simulacro y humo */
-  ['Hay un incendio cercano y el humo viene de fuera. ¿Qué se hace?','Confinarse: cerrar puertas, ventanas y ventilación','Evacuar por la salida que esté más cerca','Abrir las ventanas para que se ventile','Salir a la calle para ver qué pasa','Si el peligro está fuera, se confina: dentro, con puertas y ventanas cerradas y la ventilación apagada, hasta que lo indiquen.','3.4.3',3],
-  ['¿Qué es la evacuación?','El desalojo rápido, ordenado y controlado de una zona','Salir cada persona por donde mejor le parezca','Quedarse dentro, de forma organizada, a esperar','Salir corriendo hacia la salida más cercana','Quedarse dentro de forma organizada es el confinamiento.','3.4.3',3],
-  ['Ya estás en el punto de encuentro. ¿Qué haces?','Quedarte allí para el recuento','Irte a casa, que ya estás fuera','Volver a entrar a por tus cosas','Ir a la cafetería de enfrente a esperar','Si te vas sin avisar, te buscarían dentro.','3.4.3',3],
-  ['Ya has salido y ves que falta una compañera. ¿Qué haces?','Avisar al equipo de alarma y evacuación','Volver a entrar a buscarla','Esperar a que salga por su cuenta','Irte a casa, porque seguro que ya ha salido antes','No se vuelve a entrar sin autorización: se avisa al equipo, que es quien comprueba que no queda nadie.','3.4.3',3],
-  ['En tu equipo trabaja una persona en silla de ruedas. ¿Cuándo se decide cómo evacuará?','De antemano, en el plan de actuación','Sobre la marcha, cuando suene la alarma','Lo decide ella cuando llegue el momento','No hace falta: la saca el cuerpo de bomberos','La ayuda a las personas con discapacidad se prevé de antemano en el plan de actuación ante emergencias.','3.4.3',3],
-  ['¿Para qué sirve un simulacro?','Para comprobar el plan y si cada cual sabe actuar','Para cumplir un trámite que pide la ley','Para que practique el cuerpo de bomberos','Solo para comprobar que la alarma suena','El simulacro ensaya una situación real y mide cuánto se tarda en evacuar.','3.4.3',3],
+  ['Hay un incendio cercano y el humo viene de fuera. ¿Qué se hace?','Confinarse: cerrar puertas, ventanas y ventilación','Evacuar por la salida que esté más cerca','Abrir las ventanas para que se ventile','Salir a la calle para ver qué pasa','Si el peligro está fuera, se confina: dentro, con puertas y ventanas cerradas y la ventilación apagada, hasta que lo indiquen.','4.1.3',3],
+  ['¿Qué es la evacuación?','El desalojo rápido, ordenado y controlado de una zona','Salir cada persona por donde mejor le parezca','Quedarse dentro, de forma organizada, a esperar','Salir corriendo hacia la salida más cercana','Quedarse dentro de forma organizada es el confinamiento.','4.1.3',3],
+  ['Ya estás en el punto de encuentro. ¿Qué haces?','Quedarte allí para el recuento','Irte a casa, que ya estás fuera','Volver a entrar a por tus cosas','Ir a la cafetería de enfrente a esperar','Si te vas sin avisar, te buscarían dentro.','4.1.3',3],
+  ['Ya has salido y ves que falta una compañera. ¿Qué haces?','Avisar al equipo de alarma y evacuación','Volver a entrar a buscarla','Esperar a que salga por su cuenta','Irte a casa, porque seguro que ya ha salido antes','No se vuelve a entrar sin autorización: se avisa al equipo, que es quien comprueba que no queda nadie.','4.1.3',3],
+  ['En tu equipo trabaja una persona en silla de ruedas. ¿Cuándo se decide cómo evacuará?','De antemano, en el plan de actuación','Sobre la marcha, cuando suene la alarma','Lo decide ella cuando llegue el momento','No hace falta: la saca el cuerpo de bomberos','La ayuda a las personas con discapacidad se prevé de antemano en el plan de actuación ante emergencias.','4.1.3',3],
+  ['¿Para qué sirve un simulacro?','Para comprobar el plan y si cada cual sabe actuar','Para cumplir un trámite que pide la ley','Para que practique el cuerpo de bomberos','Solo para comprobar que la alarma suena','El simulacro ensaya una situación real y mide cuánto se tarda en evacuar.','4.1.3',3],
   ['Para salir tienes que pasar por un pasillo con humo. ¿Cómo avanzas?','Agachado: abajo el aire está más limpio','Erguido y deprisa, para salir antes','Abriendo puertas para que salga el humo','Por el centro, lejos de las paredes','El humo sube: avanza agachado y cerca del suelo, donde el aire está más limpio.','',3]
  ],
  /* el recuadro del conato del libro (solo en el de ITE por ahora): nivel 1 */
  conato:[
-  ['Fuego en un aparato eléctrico. ¿Qué haces?','Cortar la corriente y usar el extintor de CO₂','Echar agua para enfriar el aparato cuanto antes','Taparlo con una manta mojada sin cortar la corriente','Usar el extintor de agua que esté más cerca','Nunca agua sobre aparatos con tensión: primero se corta la corriente.','3.4.2',1],
-  ['Al usar el extintor, ¿hacia dónde apuntas?','A la base de las llamas','A la punta de las llamas','Al humo, que es lo que más se ve','Al centro del fuego, desde arriba','Se apunta a la base de las llamas.','3.4.2',1],
-  ['Para atacar un conato, ¿cómo te colocas?','De espaldas a la salida','De cara a la salida','Entre el fuego y la pared','Rodeando el fuego por detrás','Que el fuego nunca te corte el paso.','3.4.2',1],
-  ['El conato no se apaga en unos segundos. ¿Qué haces?','Salir, cerrar la puerta y evacuar','Seguir hasta vaciar otro extintor','Abrir la ventana para que salga el humo','Esperar dentro al cuerpo de bomberos','Atácalo solo si es pequeño; si no se apaga, sal y cierra la puerta.','3.4.2',1]
+  ['Fuego en un aparato eléctrico. ¿Qué haces?','Cortar la corriente y usar el extintor de CO₂','Echar agua para enfriar el aparato cuanto antes','Taparlo con una manta mojada sin cortar la corriente','Usar el extintor de agua que esté más cerca','Nunca agua sobre aparatos con tensión: primero se corta la corriente.','4.1.2',1],
+  ['Al usar el extintor, ¿hacia dónde apuntas?','A la base de las llamas','A la punta de las llamas','Al humo, que es lo que más se ve','Al centro del fuego, desde arriba','Se apunta a la base de las llamas.','4.1.2',1],
+  ['Para atacar un conato, ¿cómo te colocas?','De espaldas a la salida','De cara a la salida','Entre el fuego y la pared','Rodeando el fuego por detrás','Que el fuego nunca te corte el paso.','4.1.2',1],
+  ['El conato no se apaga en unos segundos. ¿Qué haces?','Salir, cerrar la puerta y evacuar','Seguir hasta vaciar otro extintor','Abrir la ventana para que salga el humo','Esperar dentro al cuerpo de bomberos','Atácalo solo si es pequeño; si no se apaga, sal y cierra la puerta.','4.1.2',1]
  ],
  HIG:[
-  ['Suena la alarma mientras terminas la limpieza del gabinete.','Dejarlo seguro, si no hay riesgo, y evacuar','Terminar la limpieza del gabinete antes de salir','Salir y volver luego a por el móvil','Seguir: seguro que es un simulacro','No se termina la tarea ni se vuelve a por objetos personales; el puesto se deja seguro solo si se puede sin riesgo.','3.4.3',1],
-  ['Hay pacientes en la sala de espera cuando suena la alarma.','Acompañarlos hasta la salida','Salir tú primero para abrir camino','Pedirles que esperen sentados','Decirles dónde está la salida y salir','Hay que acompañar a quien necesite ayuda.','3.4.3',2]
+  ['Suena la alarma mientras terminas la limpieza del gabinete.','Dejarlo seguro, si no hay riesgo, y evacuar','Terminar la limpieza del gabinete antes de salir','Salir y volver luego a por el móvil','Seguir: seguro que es un simulacro','No se termina la tarea ni se vuelve a por objetos personales; el puesto se deja seguro solo si se puede sin riesgo.','4.1.3',1],
+  ['Hay pacientes en la sala de espera cuando suena la alarma.','Acompañarlos hasta la salida','Salir tú primero para abrir camino','Pedirles que esperen sentados','Decirles dónde está la salida y salir','Hay que acompañar a quien necesite ayuda.','4.1.3',2]
  ],
  IFC:[
-  ['Estabas haciendo una carga de gas cuando suena la alarma.','Dejarla segura, si no hay riesgo, y evacuar','Terminar la carga antes de salir','Salir con la caja de herramientas','Seguir trabajando: la alarma será de otra planta','Se deja el puesto seguro solo si no hay riesgo, y no se carga con objetos.','3.4.3',1]
+  ['Estabas haciendo una carga de gas cuando suena la alarma.','Dejarla segura, si no hay riesgo, y evacuar','Terminar la carga antes de salir','Salir con la caja de herramientas','Seguir trabajando: la alarma será de otra planta','Se deja el puesto seguro solo si no hay riesgo, y no se carga con objetos.','4.1.3',1]
  ],
  ITE:[
-  ['Suena la alarma mientras conectas una regleta en el rack.','Dejarla segura, si no hay riesgo, y evacuar','Terminar la conexión antes de salir','Salir y volver luego a por el medidor de campo','Seguir trabajando: la alarma será de otra planta','No se termina la tarea ni se vuelve a por objetos.','3.4.3',2]
+  ['Suena la alarma mientras conectas una regleta en el rack.','Dejarla segura, si no hay riesgo, y evacuar','Terminar la conexión antes de salir','Salir y volver luego a por el medidor de campo','Seguir trabajando: la alarma será de otra planta','No se termina la tarea ni se vuelve a por objetos.','4.1.3',2]
  ],
  STI:[
-  ['Suena la alarma en plena copia de seguridad.','Evacuar: la copia no vale más que tu seguridad','Esperar a que termine la copia','Salir y volver luego a por el portátil','Seguir trabajando: la alarma será de otra planta','No se termina la tarea ni se vuelve a por objetos.','3.4.3',1]
+  ['Suena la alarma en plena copia de seguridad.','Evacuar: la copia no vale más que tu seguridad','Esperar a que termine la copia','Salir y volver luego a por el portátil','Seguir trabajando: la alarma será de otra planta','No se termina la tarea ni se vuelve a por objetos.','4.1.3',1]
  ]
 };
 /* objetos personales (trampa) y lugar de cada ciclo */
@@ -329,7 +329,7 @@ const LUGAR={
 };
 
 /* Fin de plazo de cada grupo (hora del móvil). José, 13-11-2026: sin fecha hasta que se abra en Classroom. */
-const APERTURAS={HIG:'2026-12-16T00:00:00',IFC:'sin fecha',ITE:'sin fecha',STI:'2026-12-16T00:00:00'};  /* José, 16-12-2026: 1.º HIG del 16 al 20-12 (antigua UD3); los demás grupos, cerrados hasta que José ponga fecha. Mismas fechas en servicio_intentos/Codigo.js y (cierre) en herramientas/juegos_importar.py */
+const APERTURAS={HIG:'2026-12-16T00:00:00',IFC:'sin fecha',ITE:'sin fecha',STI:'2026-12-16T00:00:00'};  /* José, 16-12-2026: 1.º HIG y 1.º STI del 16 al 20-12 (antigua UD3); los demás grupos, cerrados hasta que José ponga fecha. Mismas fechas en servicio_intentos/Codigo.js y (cierre) en herramientas/juegos_importar.py */
 const CIERRES={HIG:'2026-12-20T23:59:59',STI:'2026-12-20T23:59:59'};
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -582,7 +582,7 @@ const CLAVE_MEJOR='evac_mejor';
 
 addEventListener('online',vaciaCola);setTimeout(vaciaCola,1500);
 
-/* ===== ¡Evacuación! (UD3, CE d del RA2) · juego de laberinto y persecución con nombre, personajes y laberintos propios ===== */
+/* ===== ¡Evacuación! (UD4, CE d del RA2) · juego de laberinto y persecución con nombre, personajes y laberintos propios ===== */
 const $=s=>document.querySelector(s), app=$('#app');
 const baraja=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rec=n=>+ls.get('evac_record_'+n,0)||0;
@@ -727,7 +727,7 @@ function portada(){
  app.innerHTML=`<div class="portada">
   <div class="heroe escena" style="--brillo:rgba(255,89,0,.3);${fondo?`--foto:url(${fondo})`:''}">
    <i class="sirena" aria-hidden="true"></i>
-   <div class="hm">IPE I · Unidad 3 · Emergencias</div>
+   <div class="hm">IPE I · Unidad 4 · Emergencias</div>
    <h1><span>¡Evacuación!</span></h1>
    <canvas id="desfile" class="desfile" aria-hidden="true"></canvas>
    <div id="pres0" class="pres-portada"></div>
@@ -744,7 +744,7 @@ function portada(){
   <h2 class="serif entreno">Entrena cuando quieras</h2>
   <label class="lento"><input type="checkbox" id="lento" ${lento()?'checked':''}><span><b>Más tiempo para leer</b> · el doble de tiempo por ficha (${SEGUNDOS*2} s en vez de ${SEGUNDOS}). Solo al entrenar.</span></label>
   ${NIVELES.map(l=>`<button class="nivel" data-n="${l.n}"><span class="n" style="background:${l.col}">${l.n}</span><span><b>${l.titulo}</b><span>${l.sub}</span><br><span class="record">${l.n===4?'Tu mejor tiempo: '+(rec(4)?(rec(4)/10).toFixed(1).replace('.',',')+' s':'—'):'Tu récord: '+rec(l.n)+' puntos'}${l.n<4?` · medallas ${medDe(l.n).length} de ${MEDALLAS.filter(m=>l.n>=m.n).length}`:''}</span></span></button>`).join('')}
- </div><div class="pie">UD3, apartado 3.4 · Plan de actuación ante emergencias<br><small>© José Carlos González Acedo. Todos los derechos reservados.</small></div>`;
+ </div><div class="pie">UD4, apartado 4.1 · Plan de actuación ante emergencias<br><small>© José Carlos González Acedo. Todos los derechos reservados.</small></div>`;
  habla($('#pres0'),'vet','neutro',`${PJ('vet').visita?'He venido '+PJ('vet').visita+' y… ':''}¡${prota.nombre}, suena la alarma! Hoy eres del <b>equipo de alarma y evacuación</b>: revisa la planta para que no quede nadie, responde las <b>fichas de actuación</b> y sal la última por la <b>salida de emergencia</b>. Si das la alarma, llega el equipo de primera intervención.`);
  app.querySelectorAll('.nivel').forEach(b=>b.onclick=()=>presentaNivel(+b.dataset.n));
  $('#lento').onchange=e=>ls.set('evac_lento',e.target.checked?'1':'');
@@ -1316,7 +1316,7 @@ function abreFicha(ms){
   if(ok){st.aciertos++;st.racha++;const mult=1+Math.min(st.racha-1,4)*.25;suma(Math.round(PUNTOS.acierto*mult),cx,cy,'#7dffb0');
    v.className='veredicto ok';habla(v,'vet','bien',`<b>¡Correcto!</b>${f.ex}<br><small>+${Math.round(PUNTOS.acierto*mult)}${st.racha>1?' · 🔥 racha ×'+String(mult).replace('.',','):''}</small>`,true)}
   else{st.racha=0;if(!sinResp)suma(PUNTOS.fallo,cx,cy,'#ff8a70');st.fallos.push(f);
-   v.className='veredicto mal';habla(v,'vet','mal',`<b>${sinResp?'Sin responder (pausa)':i===null?'¡Se acabó el tiempo!':'No es correcto'}: «${f.ok}»</b>${f.ex}${f.ap?`<br><small>${libro(3,f.ap)}</small>`:''}`,true);
+   v.className='veredicto mal';habla(v,'vet','mal',`<b>${sinResp?'Sin responder (pausa)':i===null?'¡Se acabó el tiempo!':'No es correcto'}: «${f.ok}»</b>${f.ex}${f.ap?`<br><small>${libro(4,f.ap)}</small>`:''}`,true);
    d.querySelector('.ficha').animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300})}
   hud();
   const s=$('#seguir');s.style.display='block';s.focus({preventScroll:true});
@@ -1380,7 +1380,7 @@ function final(est,salio){
   ${`<div class="medallas" aria-label="Medallas del nivel">${MEDALLAS.filter(m=>st.n>=m.n).map(m=>{const t=st.medallas.includes(m.id),ya=medDe(st.n).includes(m.id);return `<span class="med ${t?'si':ya?'ya':'no'}" title="${m.d}"><i aria-hidden="true">${m.ico}</i><b>${m.t}</b><small>${t?(st.medNuevas.includes(m.id)?'¡Nueva!':'Conseguida'):ya?'Ya la tenías':'Te falta: '+m.d}</small></span>`}).join('')}</div>`}
   ${st.pts>antes?'<p style="color:var(--ok);font-weight:700">¡Nuevo récord!</p>':''}
   <div id="presF" class="pres-final"></div>
-  ${st.fallos.length?`<div class="fallos"><h2 class="serif" style="color:var(--verde);font-size:19px;margin:8px 0">Repasa estas fichas</h2>${st.fallos.map(f=>`<div class="fallo">${f.p}<b>✔ ${f.ok}</b><small>${f.ex} ${f.ap?libro(3,f.ap):''}</small></div>`).join('')}</div>`:(st.aciertos?'<p style="margin-top:14px">¡Ni un fallo! Conoces el plan de actuación al dedillo.</p>':'')}
+  ${st.fallos.length?`<div class="fallos"><h2 class="serif" style="color:var(--verde);font-size:19px;margin:8px 0">Repasa estas fichas</h2>${st.fallos.map(f=>`<div class="fallo">${f.p}<b>✔ ${f.ok}</b><small>${f.ex} ${f.ap?libro(4,f.ap):''}</small></div>`).join('')}</div>`:(st.aciertos?'<p style="margin-top:14px">¡Ni un fallo! Conoces el plan de actuación al dedillo.</p>':'')}
   ${st.oficial?bloqueOficial(est):''}
   <div class="btns" ${st.oficial?'style="display:none"':''}><button class="btn p" id="otra">Jugar otra vez</button>${st.n<4?`<button class="btn s" id="sigui">Siguiente nivel</button>`:''}<button class="btn s" id="menu">Volver al menú</button></div>
  </div>`;
@@ -1390,7 +1390,7 @@ function final(est,salio){
   :est===3?'Sabes el plan de actuación al dedillo. Esta vez el equipo de evacuación ha tenido que sacarte: la próxima, sal por tu pie.'
   :est===2?`Muy bien. Repasa ${st.fallos.length===1?'la ficha que se te escapó':'las fichas de abajo'} y la próxima, las tres estrellas.`
   :est===1?'Vas por buen camino, pero el plan de actuación hay que sabérselo mejor. Repasa las fichas de abajo.'
-  :'Hoy no ha salido bien. Repasa el <b>apartado 3.4</b> y vuelve a intentarlo: en una emergencia de verdad no hay segunda vez.',true);
+  :'Hoy no ha salido bien. Repasa el <b>apartado 4.1</b> y vuelve a intentarlo: en una emergencia de verdad no hay segunda vez.',true);
  if(st.oficial)return finOficial();
  $('#otra').onclick=()=>presentaNivel(st.n);$('#menu').onclick=portada;if($('#sigui'))$('#sigui').onclick=()=>presentaNivel(st.n+1);
  ($('#sigui')||$('#otra')).focus({preventScroll:true});
@@ -1657,7 +1657,7 @@ function finSimulacro(tot){
   ${st.metas&&est<3?`<p>Para ★★★: menos de ${fs(st.metas[0])}${est<2?` · para ★★: menos de ${fs(st.metas[1])}`:''}</p>`:''}
   <p style="font-weight:700;color:${so&&tot>=so.t?'var(--texto)':'var(--ok)'}">${vsSombra}</p>
   <div id="presF" class="pres-final"></div>
-  <p class="libro">El simulacro sirve para comprobar si el plan funciona, si cada persona sabe qué hacer y cuánto se tarda en evacuar. En una evacuación se sigue la señalización, no el instinto. ${libro(3,'3.4.3')}</p>
+  <p class="libro">El simulacro sirve para comprobar si el plan funciona, si cada persona sabe qué hacer y cuánto se tarda en evacuar. En una evacuación se sigue la señalización, no el instinto. ${libro(4,'4.1.3')}</p>
   <div class="btns"><button class="btn p" id="otra">Repetir el simulacro</button><button class="btn s" id="menu">Volver al menú</button></div></div>`;
  const P=st.pens||{},partes=[P.puerta&&`${P.puerta} s por ir hacia puertas que no eran salida`,P.senal&&`${P.senal} s por ir contra las señales`,P.humo&&`${P.humo} s por cruzar el humo de pie`,P.trampa&&`${P.trampa} s por las trampas`].filter(Boolean);
  habla($('#presF'),'vet',est===3?'bien':'neutro',st.penal?`Te han costado ${partes.map(x=>'<b>'+x.replace(/^(\d+ s)/,'$1</b>')).join(', ').replace(/, ([^,]*)$/,' y $1')}. Sigue el recorrido señalizado y agáchate en el humo.`
@@ -2178,7 +2178,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <script>
 /* Generado por herramientas/juegos_paginas.py: no tocar a mano. */
-const PAGINAS={"UD1": {"HIG": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "IFC": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "ITE": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "STI": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}}, "UD2": {"HIG": {"2.2.3": 10}, "IFC": {"2.2.3": 9}, "ITE": {"2.2.3": 9}, "STI": {"2.2.3": 9}}, "UD3": {"HIG": {"3.4": 12, "3.4.1": 12, "3.4.2": 13, "3.4.3": 14, "3.6": 18, "3.6.1": 19, "PLS": 21}, "IFC": {"3.6": 17, "3.6.1": 18, "PLS": 20}, "ITE": {"3.6": 17, "3.6.1": 17, "PLS": 20}, "STI": {"3.4": 11, "3.4.1": 11, "3.4.2": 12, "3.4.3": 13, "3.6": 17, "3.6.1": 18, "PLS": 20}}};
+const PAGINAS={"UD1": {"HIG": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "IFC": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "ITE": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "STI": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}}, "UD2": {"HIG": {"2.2.3": 10}, "IFC": {"2.2.3": 9}, "ITE": {"2.2.3": 9}, "STI": {"2.2.3": 9}}, "UD4": {"HIG": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 9, "PLS": 12}, "IFC": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 8, "PLS": 11}, "ITE": {"4.1": 4, "4.1.2": 5, "4.1.3": 7, "4.2": 9, "4.2.1": 9, "PLS": 12}, "STI": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 8, "PLS": 11}}};
 const ELENCO_GESTOS=["elenco_prota_HIG_bien.jpg"];
 /* ===== Universo plastilina: el reparto común de los juegos (arte, 17-11-2026) =====
    Los mismos personajes de «Mi primer día» en todos los juegos: por ciclo, una persona protagonista recién titulada y su
@@ -2490,8 +2490,6 @@ button,a,input,.op,.resp{touch-action:manipulation}
   if ('serviceWorker' in navigator && location.protocol === 'https:')
     navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
-</script>
-<script>
 /* 16-12-2026 (José: «debe aparecer siempre el RA y el o los criterios asociados a cada juego»). En la portada de cada juego:
    una etiqueta de plastilina «RA2 · Criterio i)» bajo la línea «IPE I · Unidad…» y, encima del recuadro de la partida oficial,
    el desplegable «Qué evalúa este juego» con el texto oficial del RA y de sus criterios (RD 659/2023, anexo V; el enunciado del
@@ -2500,7 +2498,7 @@ button,a,input,.op,.resp{touch-action:manipulation}
 (function(){
  const JUEGOS={serpiente:{ra:2,ce:['a']},muro:{ra:2,ce:['b']},senales:{ra:2,ce:['c']},evacuacion:{ra:2,ce:['d']},
   clinica:{ra:2,ce:['f','g','h']},rueda:{ra:2,ce:['f','g','h']},auxilios:{ra:2,ce:['i']},
-  aventura:{ra:3,ce:['a']},carril:{ra:3,ce:['b']},nomina:{ra:3,ce:['d']},red:{ra:3,ce:['g']}};
+  aventura:{ra:3,ce:['a']},carril:{ra:3,ce:['b']},nomina:{ra:3,ce:['d']},red:{ra:3,ce:['f','g']}};
  const RA={
   2:'Adquiere las competencias necesarias para el desempeño de las funciones de nivel básico en Prevención de Riesgos Laborales.',
   3:'Analiza sus condiciones laborales como persona trabajadora por cuenta ajena identificándolas en los principales tipos de cambios y vicisitudes relevantes que se pueden presentar en la relación laboral en la normativa laboral y especialmente en el convenio colectivo del sector.'};
@@ -2517,6 +2515,7 @@ button,a,input,.op,.resp{touch-action:manipulation}
    a:'Se han analizado los derechos y obligaciones derivados de la relación laboral, así como las condiciones de trabajo pactadas en un convenio colectivo aplicable al sector profesional relacionado con el título.',
    b:'Se han comparado las principales modalidades de contratación, localizando los diferentes modelos en las fuentes oficiales.',
    d:'Se han identificado los diferentes componentes del recibo de salario.',
+   f:'Se ha valorado el papel de la Seguridad Social como pilar esencial para la mejora de la calidad de vida de los ciudadanos.',
    g:'Se han analizado las principales prestaciones derivadas de la suspensión y extinción de la relación laboral.'}};
  const id=(location.pathname.split('/').pop()||'').replace(/(_plantilla)?\.html?$/,'');
  const J=JUEGOS[id];if(!J)return;
