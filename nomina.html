@@ -1606,7 +1606,7 @@ function bloqueOficial(est){
  const o=st.oficial;registraNivel(est);
  if(st.n<3)return `<div class="aviso-of">Partida oficial · intento ${o.intento} de ${INTENTOS}</div><div class="btns"><button class="btn p" id="ofsig">Seguir al nivel ${st.n+1}</button></div>`;
  const m=mediaEst(o.est);
- return `<div class="aviso-of"><b>Partida oficial terminada · ${o.pts} puntos</b><br>Estrellas: ${o.est.map((e,i)=>'N'+(i+1)+' '+'★'.repeat(e)+'☆'.repeat(3-e)).join(' · ')}<br>Subida de nota (media de tus estrellas): <b>+${extraDe(m)}</b> en el criterio de la nómina (cuenta tu mejor intento)<div id="envio">Enviando resultado…</div></div><div class="aviso-of" id="puesto">Consultando tu puesto en la clasificación…</div><div class="btns"><button class="btn p" id="ofmenu">Volver al menú</button></div>`;
+ return `<div class="aviso-of"><b>Partida oficial terminada · ${o.pts} puntos</b><br>Estrellas: ${o.est.map((e,i)=>'N'+(i+1)+' '+'★'.repeat(e)+'☆'.repeat(3-e)).join(' · ')}<br>Subida de nota (media de tus estrellas): <b>+${extraDe(m)}</b> en el criterio d) del RA3 (cuenta tu mejor intento)<div id="envio">Enviando resultado…</div></div><div class="aviso-of" id="puesto">Consultando tu puesto en la clasificación…</div><div class="btns"><button class="btn p" id="ofmenu">Volver al menú</button></div>`;
 }
 function finOficial(){
  const o=st.oficial;
@@ -1997,6 +1997,72 @@ button,a,input,.op,.resp{touch-action:manipulation}
   /* Instalable (solo en línea desde el 9-11-2026: sw.js no guarda copias, siempre carga de internet). */
   if ('serviceWorker' in navigator && location.protocol === 'https:')
     navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+<script>
+/* 16-12-2026 (José: «debe aparecer siempre el RA y el o los criterios asociados a cada juego»). En la portada de cada juego:
+   una etiqueta de plastilina «RA2 · Criterio i)» bajo la línea «IPE I · Unidad…» y, encima del recuadro de la partida oficial,
+   el desplegable «Qué evalúa este juego» con el texto oficial del RA y de sus criterios (RD 659/2023, anexo V; el enunciado del
+   RA2, modificado por el RD 658/2024). El juego se reconoce por el nombre del archivo; la relación juego → criterio es la de la
+   hoja «Juegos» de los Excel de calificaciones. Se vuelve a poner sola cada vez que el juego repinta la portada. */
+(function(){
+ const JUEGOS={serpiente:{ra:2,ce:['a']},muro:{ra:2,ce:['b']},senales:{ra:2,ce:['c']},evacuacion:{ra:2,ce:['d']},
+  clinica:{ra:2,ce:['f','g','h']},rueda:{ra:2,ce:['f','g','h']},auxilios:{ra:2,ce:['i']},
+  aventura:{ra:3,ce:['a']},carril:{ra:3,ce:['b']},nomina:{ra:3,ce:['d']},red:{ra:3,ce:['g']}};
+ const RA={
+  2:'Adquiere las competencias necesarias para el desempeño de las funciones de nivel básico en Prevención de Riesgos Laborales.',
+  3:'Analiza sus condiciones laborales como persona trabajadora por cuenta ajena identificándolas en los principales tipos de cambios y vicisitudes relevantes que se pueden presentar en la relación laboral en la normativa laboral y especialmente en el convenio colectivo del sector.'};
+ const CE={2:{
+   a:'Se ha valorado la importancia de la cultura preventiva en todos los ámbitos actividades de la empresa u organismo equiparado relacionado las condiciones laborales con la salud de la persona trabajadora identificando y clasificando los factores de riesgo en la actividad y los daños derivados de los mismos, especialmente las situaciones de riesgo más habituales en los entornos de trabajo del sector profesional relacionado con el título.',
+   b:'Se han clasificado y descrito los tipos de daños profesionales, con especial referencia a accidentes de trabajo y enfermedades profesionales, relacionados con el perfil profesional del título.',
+   c:'Se ha determinado la evaluación de riesgos en la empresa u organismo equiparado y definido las técnicas de prevención y de protección que deben aplicarse para evitar los daños en su origen y minimizar sus consecuencias.',
+   d:'Se han analizado los protocolos de actuación en caso de emergencia.',
+   f:'Se han clasificado las distintas formas de gestión de la prevención en la empresa u organismo equiparado, en función de los distintos criterios establecidos en la normativa sobre prevención de riesgos laborales y determinado las formas de representación de las personas trabajadoras en la empresa u organismo equiparado en materia de prevención de riesgos.',
+   g:'Se ha valorado la importancia de la existencia de un plan preventivo en la empresa u organismo equiparado que incluya la secuenciación de actuaciones a realizar en caso de emergencia y reflexionado sobre el contenido del mismo.',
+   h:'Se han determinado los requisitos y condiciones para la vigilancia de la salud de la persona trabajadora y su importancia como medida de prevención.',
+   i:'Se han identificado las técnicas básicas de primeros auxilios que han de ser aplicadas en el lugar del accidente ante distintos tipos de daños y la composición y uso del botiquín.'},
+  3:{
+   a:'Se han analizado los derechos y obligaciones derivados de la relación laboral, así como las condiciones de trabajo pactadas en un convenio colectivo aplicable al sector profesional relacionado con el título.',
+   b:'Se han comparado las principales modalidades de contratación, localizando los diferentes modelos en las fuentes oficiales.',
+   d:'Se han identificado los diferentes componentes del recibo de salario.',
+   g:'Se han analizado las principales prestaciones derivadas de la suspensión y extinción de la relación laboral.'}};
+ const id=(location.pathname.split('/').pop()||'').replace(/(_plantilla)?\.html?$/,'');
+ const J=JUEGOS[id];if(!J)return;
+ const letras=l=>l.length===1?l[0]+')':l.slice(0,-1).map(x=>x+')').join(', ')+' y '+l[l.length-1]+')';
+ const etiqueta=`RA${J.ra} · ${J.ce.length>1?'Criterios':'Criterio'} ${letras(J.ce)}`;
+ window.EVALUA_TXT=`${J.ce.length>1?'los criterios':'el criterio'} ${letras(J.ce)} del RA${J.ra}`;   // para los avisos de nota
+ const css=`.eva-chip{display:inline-block;width:max-content;max-width:100%;align-self:flex-start;justify-self:start;margin:4px 0 6px;padding:3px 11px 4px;border-radius:999px;background:#fcd100;color:#2b2100;
+  font:800 12.5px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;
+  box-shadow:inset 0 -3px 0 rgba(120,80,0,.28),inset 0 2px 0 rgba(255,255,255,.55),0 2px 4px rgba(0,0,0,.35)}
+ .eva-det{margin:10px 0;border-radius:16px;background:#fffaf0;color:#1d2a24;border:2px solid #004230;
+  box-shadow:inset 0 -3px 0 rgba(0,66,48,.12),0 3px 8px rgba(0,0,0,.18);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+ .eva-det summary{cursor:pointer;padding:10px 14px;font-weight:800;color:#004230;list-style:none;display:flex;align-items:center;gap:8px}
+ .eva-det summary::-webkit-details-marker{display:none}
+ .eva-det summary::before{content:"";width:9px;height:9px;border-right:3px solid #004230;border-bottom:3px solid #004230;transform:rotate(-45deg);transition:transform .2s;flex:none;margin-right:2px}
+ .eva-det[open] summary::before{transform:rotate(45deg)}
+ .eva-det summary small{font-weight:700;color:#5c6b64;margin-left:auto}
+ .eva-det .eva-c{padding:0 14px 12px}
+ .eva-det p{margin:0 0 8px}
+ .eva-det .eva-f{font-size:12px;color:#5c6b64;margin:0}`;
+ function pon(){
+  const p=document.querySelector('.portada');if(!p)return;
+  const hm=p.querySelector('.heroe .hm');
+  if(hm&&!(hm.nextElementSibling&&hm.nextElementSibling.classList.contains('eva-chip'))){
+   const c=document.createElement('div');c.className='eva-chip';c.textContent=etiqueta;c.title='Resultado de aprendizaje y criterio que evalúa este juego';hm.after(c)}
+  if(!p.querySelector('.eva-det')){
+   const d=document.createElement('details');d.className='eva-det';
+   d.innerHTML=`<summary>Qué evalúa este juego <small>${etiqueta}</small></summary><div class="eva-c"><p><b>RA${J.ra}.</b> ${RA[J.ra]}</p>`+
+    J.ce.map(l=>`<p><b>Criterio ${l})</b> ${CE[J.ra][l]}</p>`).join('')+
+    `<p class="eva-f">Real Decreto 659/2023, anexo V (Itinerario personal para la empleabilidad I)${J.ra===2?'; enunciado del RA2 según el Real Decreto 658/2024':''}.</p></div>`;
+   const of=p.querySelector('.oficial'),he=p.querySelector('.heroe');
+   if(of)of.before(d);else if(he)he.after(d);else p.prepend(d);
+  }
+ }
+ function arranca(){
+  const s=document.createElement('style');s.id='eva-css';s.textContent=css;document.head.appendChild(s);
+  pon();new MutationObserver(pon).observe(document.body,{childList:true,subtree:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
 })();
 </script>
 </body>
