@@ -2078,9 +2078,15 @@ function pintaPJ(g,X,Y,R0,d,o){
  /* con el extintor, halo amarillo: sprite hecho una vez (antes, shadowBlur en cada fotograma) */
  if(!o.sinPuerta){if(o.cara==='valiente'){const a=sprAura(),s=R*3.4;g.drawImage(a,r*.1-s/2,-r*.15-s/2,s,s)}muneco(o.borde||'#00a14b',r*.2)}
  muneco(o.tizne?`rgb(${255-150*o.tizne},${255-150*o.tizne},${255-145*o.tizne})`:o.visita?'#cfe6ff':'#fff',0);   /* tiznado de humo; la visita, azul claro */
- /* la visita, con silueta propia: azul claro y la acreditación de visita colgada (informe: solo se distinguía por el borde) */
- if(o.visita){const mx=(hip[0]+sh[0])/2,my=(hip[1]+sh[1])/2;g.strokeStyle='#1d5fa0';g.lineWidth=r*.07;g.beginPath();g.moveTo(sh[0]-r*.08,sh[1]+r*.02);g.lineTo(mx,my-r*.06);g.stroke();
-  g.fillStyle='#fcd100';rr(g,mx-r*.2,my-r*.08,r*.4,r*.3,r*.06);g.fill();g.strokeStyle='#1d5fa0';g.lineWidth=r*.06;g.stroke()}
+ /* la visita, con silueta propia: azul claro y la acreditación de visita colgada (informe: solo se distinguía por el borde).
+    16-12-2026 (José: «¿qué es eso del cuerpo amarillo?», parecía un bolso): cordón azul al cuello y tarjeta BLANCA con una «V». */
+ if(o.visita){const hc=ag?[r*.66,r*.04]:[r*.42,-r*.74],
+   cx=sh[0]+(hip[0]-sh[0])*.38+r*.04,cy=sh[1]+(hip[1]-sh[1])*.38+r*.06,w=r*.38,h=r*.46;
+  g.strokeStyle='#1d5fa0';g.lineWidth=r*.075;g.beginPath();
+  g.moveTo(hc[0]-r*.24,hc[1]+r*.1);g.lineTo(cx-w*.22,cy-h/2);g.moveTo(hc[0]-r*.04,hc[1]+r*.22);g.lineTo(cx+w*.22,cy-h/2);g.stroke();
+  g.fillStyle='#fff';rr(g,cx-w/2,cy-h/2,w,h,r*.07);g.fill();g.strokeStyle='#1d5fa0';g.lineWidth=r*.06;g.stroke();
+  g.fillStyle='#1d5fa0';g.textAlign='center';g.textBaseline='middle';g.font=`900 ${r*.36}px Aleo, Georgia, serif`;
+  g.save();g.translate(cx,cy+r*.02);g.scale(salLado,1);g.fillText('V',0,0);g.restore()}
  g.restore();
  if(o.cara==='susto'&&!o.sinPuerta){g.fillStyle='#7fd3ff';const sx=X+R*.75*salLado,sy=Y-R*.95-bote;g.beginPath();g.moveTo(sx,sy-R*.32);g.quadraticCurveTo(sx+R*.2,sy,sx,sy+R*.06);g.quadraticCurveTo(sx-R*.2,sy,sx,sy-R*.32);g.fill()}
 }
