@@ -368,6 +368,15 @@ label.lento input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--v
 .preg .tel{height:30px;width:auto;vertical-align:-7px;margin-right:6px}
 .dea-pieza{position:absolute;right:3%;bottom:2%;width:min(24%,92px);z-index:2;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));animation:entraDea .55s cubic-bezier(.3,1.4,.5,1)}
 @keyframes entraDea{from{transform:translate(60%,30%) scale(.6);opacity:0}}
+/* 16-12-2026: los parches de plastilina se arrastran desde el DEA con su cable (el cable se dibuja en .cables) */
+.cables{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}   /* debajo del DEA (z 2): el cable pasa por detrás de la caja */
+.dea-pieza.alto{bottom:calc(2% + 44px);transition:bottom .35s ease-out}   /* con los parches fuera, el DEA sube: debajo quedan los parches y el cable cuelga sin doblarse en el borde */
+.cables.empalme{z-index:3}   /* el primer tramo, encima: tapa la punta cortada del cable de la imagen (José, 16-12: «parece que un cable está cortado») */
+.pz{position:absolute;z-index:4;height:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+.pz.espera{animation:pzBrilla 1.5s ease-in-out infinite}
+@keyframes pzBrilla{50%{filter:drop-shadow(0 0 5px #fcd100) drop-shadow(0 0 2px #fcd100) drop-shadow(0 3px 3px rgba(0,0,0,.45))}}
+.pz.lleva{cursor:grabbing;z-index:5;animation:none;filter:drop-shadow(0 9px 8px rgba(0,0,0,.5))}
+.pz.puesto{pointer-events:none;animation:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
 .rcp .tarjeta-rcp p .dea-op{float:left;width:44px;height:auto;margin:-4px 8px 0 0}
 .estrellas{position:relative}
 .final .estrellas{margin-top:30px}   /* sitio para el sello sin tapar el título */
@@ -904,6 +913,8 @@ const ARTE={
  /* 19-11-2026 (arte de José, piezas de plastilina): recortadas con transparencia (WebP; los PNG de José, en fuente/img/originales/) */
  manos:'',                                 // manos de la RCP: retiradas (José, 19-11-2026: no le gustan); se queda el aro de neón
  aparato:'aux_dea.webp',                   // el DEA abierto con sus parches: cuando la compañera lo trae y en sus preguntas
+ aparatoSin:'aux_dea_sin_parches.webp',    // 16-12-2026: el mismo DEA sin los parches, con los cables cortados (los parches se arrastran a la piel)
+ parches:['aux_parche1.webp','aux_parche2.webp'],   // 16-12-2026: los dos parches sueltos, con su rabito de cable (girados a horizontal, rabito a la izquierda)
  telefono:'aux_telefono.webp',             // la llamada al 112
  corazon:['aux_corazon_lleno.webp','aux_corazon_vacio.webp'],   // las vidas de los niveles 1 y 2 (antes ♥♡ de texto)
  sello:'aux_sello.webp'                    // el sello que estampa las estrellas al final del nivel
@@ -1421,7 +1432,7 @@ function cambiaImg(n,href){
 /* la víctima (aux1 … aux6, WebP desde el lote 7: 1,46 MB → ~0,4 MB) y su arte nuevo, al presentar los niveles 3 y 4 o la oficial */
 const PRECARGADAS=[];
 function precargaVictima(){
- [ARTE.rcp,ARTE.dea,ARTE.manos,ARTE.aparato,...ARTE.pls].forEach(sonda);
+ [ARTE.rcp,ARTE.dea,ARTE.manos,ARTE.aparato,ARTE.aparatoSin,...ARTE.parches,...ARTE.pls].forEach(sonda);
  if(PRECARGADAS.length)return;
  [1,2,3,4,5,6].forEach(n=>{const i=new Image();i.src=`aux${n}.webp`;PRECARGADAS.push(i)});
 }
@@ -1581,7 +1592,7 @@ const MET=545;              // 110 por minuto
    RCP_MIN_INT: el ritmo se mide sobre al menos los 29 intervalos de un ciclo de 30 (pausar no sube el porcentaje) */
 const RELEVO_DESDE=118, RELEVO_2MIN=120, RELEVO_SOLO=125, RCP_MIN_INT=29;
 function rcp(){
- Object.assign(st,{serie:[],fase:'intro',cuenta:0,cicloN:1,t0:0,ultimo:0,inter:[],enRitmo:0,total:0,errores:0,compa:false,relevo:false,agotado:false,avisoRel:false,deaPaso:0,parches:0,sitioOk:true,combo:0,ecg:[],tIni:0,tFin:0,
+ Object.assign(st,{pz:null,serie:[],fase:'intro',cuenta:0,cicloN:1,t0:0,ultimo:0,inter:[],enRitmo:0,total:0,errores:0,compa:false,relevo:false,agotado:false,avisoRel:false,deaPaso:0,parches:0,sitioOk:true,combo:0,ecg:[],tIni:0,tFin:0,
   riego:.15,riegoT:0,ultComp:0,huecoRef:0,huecoAvisado:false,rcpNueva:!!arte(ARTE.rcp,'')});
  app.innerHTML=`<div class="rcp" id="esc">
   <div class="arriba"><div class="izq"><button class="salir" id="salir" type="button" aria-label="Salir al menú" title="Salir">${ico('salir')}</button><span class="pill" id="pts">0 pts</span></div><span class="crono" id="cr">0:00</span><span class="pill" id="ci">Ciclo 1</span>${ctlHtml()}</div>
@@ -1831,7 +1842,8 @@ function botonesRcp(){$('#bot').innerHTML=`<button class="btn vent" id="vent" di
 function llegaDea(){const cu=$('#cu'),r=arte(ARTE.aparato,'');if(!cu||!r||$('#deaP'))return;const i=document.createElement('img');i.id='deaP';i.className='dea-pieza';i.src=r;i.alt='';cu.appendChild(i);sfx('toque')}
 function opcionesDea(txt,ops,ok,sig){
  const orden=baraja(ops.map((o,k)=>k));      // la correcta no sale siempre en el mismo sitio
- $('#bot').innerHTML=`<div class="tarjeta-rcp capa"><p>${arte(ARTE.aparato,'')?`<img class="dea-op" src="${ARTE.aparato}" alt="">`:''}${txt}</p>${orden.map(k=>`<button class="op" data-k="${k}">${ops[k]}</button>`).join('')}</div>`;
+ const ap=st.pz&&st.parches>=2?ARTE.aparatoSin:ARTE.aparato;   // 16-12-2026: con los parches ya pegados, el DEA de la tarjeta sale sin ellos
+ $('#bot').innerHTML=`<div class="tarjeta-rcp capa"><p>${arte(ap,'')?`<img class="dea-op" src="${ap}" alt="">`:''}${txt}</p>${orden.map(k=>`<button class="op" data-k="${k}">${ops[k]}</button>`).join('')}</div>`;
  bloqueaToques();
  $('#bot').querySelectorAll('.op').forEach(b=>b.onclick=()=>{
   if(tocaPronto())return;
@@ -1856,11 +1868,12 @@ function pasoDea(){
 /* fase 4, 17-11-2026: los parches van sobre la piel: antes se descubre el pecho (botón o tocando el pecho). En la partida oficial no se dice dónde van */
 function descubre(){
  if(st.fase!=='pecho')return;
- st.fase='dea2';sfx('toque');const mujer=!!st.rcpNueva;PARCHES.forEach((q,i)=>Object.assign(q,PARCHES_SITIOS[mujer?'mujer':'antes'][i]));
+ st.fase='dea2';sfx('toque');const mujer=!!st.rcpNueva;PARCHES.forEach((q,i)=>{delete q.puesto;Object.assign(q,PARCHES_SITIOS[mujer?'mujer':'antes'][i])});
  zonasTeclado(mujer?'dea2m':'dea2');manos(false);   // las manos no tapan los sitios de los parches (vuelven al reanudar)
- aviso(`Le abres la ropa: pecho descubierto. ${compi(true)} sigue comprimiendo. <b>Toca los dos sitios donde van los parches.</b>`);
+ sacaParches();
+ aviso(`Le abres la ropa: pecho descubierto. ${compi(true)} sigue comprimiendo. <b>${st.pz?'Arrastra los dos parches desde el DEA hasta su sitio.':'Toca los dos sitios donde van los parches.'}</b>`);
  if(st.rcpNueva&&arte(ARTE.dea,'')&&$('#im0'))cambiaImg(0,ARTE.dea);   // arte: el pecho descubierto, si José ha hecho la imagen y la RCP ya usa la víctima nueva
- $('#bot').innerHTML=`<div class="tarjeta-rcp capa"><p>${st.oficial?'Toca los dos sitios del pecho donde se pegan los parches.':'Un parche bajo la clavícula derecha de la persona y el otro en su costado izquierdo, bajo la axila.'}</p></div>`;
+ $('#bot').innerHTML=`<div class="tarjeta-rcp capa"><p>${st.oficial?(st.pz?'Arrastra los dos parches desde el DEA hasta donde se pegan (o toca el sitio).':'Toca los dos sitios del pecho donde se pegan los parches.'):'Un parche bajo la clavícula derecha de la persona y el otro en su costado izquierdo, bajo la axila.'+(st.pz?' Arrástralos desde el DEA.':'')}</p></div>`;
 }
 const enParche=(p,q)=>q.z?p.x>=q.z[0]&&p.x<=q.z[1]&&p.y>=q.z[2]&&p.y<=q.z[3]:dist(p,q)<radio(q.r,q.m);
 function fallaParche(p){   // 16-12-2026: qué ha fallado, para que se aprenda el sitio
@@ -1872,11 +1885,92 @@ function fallaParche(p){   // 16-12-2026: qué ha fallado, para que se aprenda e
  if(p.y>=134)return 'Sobre el pecho no: el parche de arriba va <b>bajo la clavícula derecha</b>; el otro, en su costado izquierdo, bajo la axila.';
  return 'Ahí no va el parche: uno bajo la clavícula derecha de la persona y otro en su costado izquierdo, bajo la axila.';
 }
-function poneParche(p){
+/* 16-12-2026 (José: «cuando arrastra el alumno para poner los parches, que salgan con los cables y todo»): al descubrir el pecho, el DEA
+   se queda sin parches y los dos parches de plastilina esperan a su lado, cada uno con su cable. Se arrastran hasta la piel (o se toca
+   el sitio y el parche va solo). El cable es un churro de plastilina que se estira y cuelga. Soltado sobre el cuerpo en mal sitio: error,
+   aviso de por qué y el parche vuelve al DEA; soltado fuera del cuerpo, vuelve sin error. Pegado: el de la clavícula en horizontal y el
+   del costado en vertical (el sitio lo dice: q.w y q.h). Sin el arte, como antes: se tocan los sitios y sale un rectángulo blanco */
+const PZ={cx:.6475,cy:.5,w:.605,px:.05,py:.445};   // en la pieza (200 px): centro y ancho del cuerpo del parche y punta de su rabito
+const DEA_CAB=[{x:.741,y:.976,dx:-.24,dy:1},{x:.983,y:.924,dx:.3,dy:.9}];   // puntas de los cables en aux_dea_sin_parches y hacia dónde salen
+const xyCu=(x,y)=>{const m=$('#svg').getScreenCTM(),r=$('#cu').getBoundingClientRect();return{x:x*m.a+m.e-r.left,y:y*m.d+m.f-r.top}};
+function sacaParches(){
+ const cu=$('#cu'),d=$('#deaP');
+ if(st.pz||!cu||!d||!$('#svg')||!arte(ARTE.aparatoSin,'')||ARTE.parches.some(r=>!arte(r,'')))return;
+ d.src=ARTE.aparatoSin;d.classList.add('alto');d.addEventListener('transitionend',()=>colocaPz());setTimeout(()=>colocaPz(),420);
+ ['cables','empalme'].forEach(id=>{const c=document.createElementNS('http://www.w3.org/2000/svg','svg');c.setAttribute('class','cables'+(id==='empalme'?' empalme':''));c.id=id;cu.appendChild(c)});
+ st.pz=ARTE.parches.map((r,i)=>{
+  const e=document.createElement('img');e.className='pz espera';e.src=r;e.alt='';e.draggable=false;cu.appendChild(e);
+  const o={e,i,sitio:-1,x:0,y:0,rot:0};e.onpointerdown=ev=>agarra(o,ev);return o});
+ colocaPz();
+}
+function anchoPz(){const m=$('#svg').getScreenCTM(),q=PARCHES[0];return Math.max(q.w,q.h)*m.a/PZ.w}
+function destinoPz(o){   // dónde descansa: pegado en su sitio o junto al DEA
+ if(o.sitio>=0){const q=PARCHES[o.sitio],c=xyCu(q.x,q.y);return{x:c.x,y:c.y,rot:q.h>q.w?90:0}}
+ const cu=$('#cu').getBoundingClientRect(),d=$('#deaP').getBoundingClientRect(),W=anchoPz();
+ return{x:d.left-cu.left+(o.i?d.width*.22:-W*.78),y:Math.min(cu.height,xyCu(300,402).y)-W*.36,rot:0};   // en fila bajo el DEA: el del cable derecho debajo de la caja, el otro a su izquierda
+}
+function pintaPz(o){
+ const W=anchoPz(),e=o.e;
+ e.style.width=W+'px';e.style.left=(o.x-PZ.cx*W)+'px';e.style.top=(o.y-PZ.cy*W)+'px';
+ e.style.transformOrigin=(PZ.cx*100)+'% '+(PZ.cy*100)+'%';e.style.transform=`rotate(${o.rot}deg) scaleX(-1)`;   // rabito hacia la derecha (hacia el DEA)
+}
+function cables(){
+ const c=$('#cables'),e2=$('#empalme'),d=$('#deaP'),cu=$('#cu');if(!c||!d||!st.pz)return;
+ const capas=(dd,g)=>`<path d="${dd}" fill="none" stroke="#7a5c4c" stroke-width="${(g*1.45).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${dd}" fill="none" stroke="#c9a891" stroke-width="${g.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${dd}" fill="none" stroke="#ecd9cb" stroke-width="${(g*.38).toFixed(1)}" stroke-linecap="round" opacity=".8" transform="translate(${(-g*.2).toFixed(1)} ${(-g*.25).toFixed(1)})"/>`;
+ let arriba='';
+ const r=cu.getBoundingClientRect(),dr=d.getBoundingClientRect(),W=anchoPz(),g=Math.max(2.4,dr.width*.026),esq=xyCu(300,402),fondo=Math.min(r.height,esq.y)-g,dcha=Math.min(r.width,esq.x)-3*g;   // dentro de la escena (no del hueco que la rodea)
+ c.innerHTML=st.pz.map(o=>{
+  const k=DEA_CAB[o.i],a={x:dr.left-r.left+k.x*dr.width,y:dr.top-r.top+k.y*dr.height};
+  const vx=-(PZ.px-PZ.cx)*W,vy=(PZ.py-PZ.cy)*W,cs=Math.cos(o.rot*Math.PI/180),sn=Math.sin(o.rot*Math.PI/180);
+  const b={x:o.x+vx*cs-vy*sn,y:o.y+vx*sn+vy*cs},L=Math.hypot(b.x-a.x,b.y-a.y),h=Math.min(90,L*.38+12),cuelga=Math.min(70,L*.3+8);
+  const tx=(b.x-o.x)/(Math.hypot(b.x-o.x,b.y-o.y)||1),ty=(b.y-o.y)/(Math.hypot(b.x-o.x,b.y-o.y)||1);
+  const p1={x:Math.min(dcha,a.x+k.dx*h),y:Math.min(fondo,a.y+k.dy*h*.6+cuelga)},p2={x:Math.min(dcha,b.x+tx*h),y:Math.min(fondo,b.y+ty*h+cuelga)};   // sin salirse de la tarjeta
+  const dd=`M${a.x.toFixed(1)} ${a.y.toFixed(1)}C${p1.x.toFixed(1)} ${p1.y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+  // empalme: desde un poco dentro del cable de la imagen hasta el primer 12 % de la curva, por encima del DEA
+  const n=Math.hypot(k.dx,k.dy),pt=u=>{const v=1-u;return[v*v*v*a.x+3*v*v*u*p1.x+3*v*u*u*p2.x+u*u*u*b.x,v*v*v*a.y+3*v*v*u*p1.y+3*v*u*u*p2.y+u*u*u*b.y]};
+  let e=`M${(a.x-k.dx/n*g*3).toFixed(1)} ${(a.y-k.dy/n*g*3).toFixed(1)}`;for(let u=0;u<=.12001;u+=.02){const q=pt(u);e+=`L${q[0].toFixed(1)} ${q[1].toFixed(1)}`}
+  arriba+=capas(e,g);
+  return capas(dd,g);
+ }).join('');
+ if(e2)e2.innerHTML=arriba;
+}
+function colocaPz(){if(!st.pz||!$('#cu'))return;st.pz.forEach(o=>{if(o.vuela||o.lleva)return;Object.assign(o,destinoPz(o));pintaPz(o)});cables()}
+addEventListener('resize',()=>{try{colocaPz()}catch(e){}});
+function vuela(o){   // hasta su sitio pegado o de vuelta al DEA, en 0,3 s, con el cable siguiéndolo
+ const de={x:o.x,y:o.y,rot:o.rot},t0=performance.now();o.vuela=true;
+ const paso=t=>{
+  if(!$('#cu')||!st.pz||!o.e.isConnected){o.vuela=false;return}
+  const a=destinoPz(o),u=Math.min(1,(t-t0)/300),f=1-Math.pow(1-u,3);
+  o.x=de.x+(a.x-de.x)*f;o.y=de.y+(a.y-de.y)*f;o.rot=de.rot+(a.rot-de.rot)*f;pintaPz(o);cables();
+  if(u<1)requestAnimationFrame(paso);else o.vuela=false;
+ };
+ requestAnimationFrame(paso);
+}
+function agarra(o,ev){
+ if(st.fase!=='dea2'||o.sitio>=0||o.vuela||st.pz.some(z=>z.lleva))return;
+ ev.preventDefault();ev.stopPropagation();
+ const r=$('#cu').getBoundingClientRect(),alza=ev.pointerType==='touch'?anchoPz()*.55:0;   // con el dedo, el parche va algo por encima para verlo
+ const dx=o.x-(ev.clientX-r.left),dy=o.y-(ev.clientY-r.top)-alza,x0=ev.clientX,y0=ev.clientY;let movido=false;
+ try{o.e.setPointerCapture(ev.pointerId)}catch(e){}
+ o.lleva=true;o.e.classList.add('lleva');sfx('toque');
+ const mueve=e=>{if(Math.hypot(e.clientX-x0,e.clientY-y0)>5)movido=true;o.x=e.clientX-r.left+dx;o.y=e.clientY-r.top+dy;pintaPz(o);cables()};
+ mueve(ev);
+ const suelta=e=>{
+  o.e.onpointermove=o.e.onpointerup=o.e.onpointercancel=null;o.lleva=false;o.e.classList.remove('lleva');
+  if(st.fase!=='dea2'||!movido||e.type==='pointercancel')return vuela(o);
+  const p=svgPunto($('#svg'),{clientX:o.x+r.left,clientY:o.y+r.top});
+  if(p.x<95||p.x>205||p.y<60||p.y>235){vuela(o);return aviso('Arrastra el parche hasta su sitio, sobre la piel.')}   // fuera del cuerpo: vuelve, sin error
+  poneParche(p,o);
+ };
+ o.e.onpointermove=mueve;o.e.onpointerup=o.e.onpointercancel=suelta;
+}
+function poneParche(p,o){
  const k=PARCHES.findIndex(q=>enParche(p,q)&&!q.puesto);
- if(k<0){st.errores++;marca(p,'#ff6b4a');fallo();aviso(fallaParche(p));return pintaPts()}
+ if(k<0){st.errores++;marca(p,'#ff6b4a');fallo();aviso(fallaParche(p));if(o)vuela(o);return pintaPts()}
  PARCHES[k].puesto=true;st.parches++;sfx('acierto',st.parches);
- const q=PARCHES[k];$('#marcas').innerHTML+=`<rect x="${q.x-q.w/2}" y="${q.y-q.h/2}" width="${q.w}" height="${q.h}" rx="4" fill="#fff" stroke="#2fd47a" stroke-width="2.5"/>`;
+ const q=PARCHES[k],pz=st.pz&&(o||st.pz.find(z=>z.sitio<0));
+ if(pz){pz.sitio=k;pz.e.classList.remove('espera');pz.e.classList.add('puesto');vuela(pz)}   // 16-12-2026: el parche de plastilina, pegado (si se ha tocado el sitio, va solo desde el DEA)
+ else $('#marcas').innerHTML+=`<rect x="${q.x-q.w/2}" y="${q.y-q.h/2}" width="${q.w}" height="${q.h}" rx="4" fill="#fff" stroke="#2fd47a" stroke-width="2.5"/>`;
  if(st.parches===2){
   st.deaPaso++;st.fase='dea3';st.deaT=ahoraJ();manos(false);zonasTeclado('');   // 19-11-2026 (revisión total): sin el círculo de «tus manos» en el pecho mientras nadie toca a la persona
   aviso(`«Analizando el ritmo cardiaco»… ${compi(true)} sigue comprimiendo.`);habla('Analizando el ritmo cardiaco. No toquen a la persona.');
