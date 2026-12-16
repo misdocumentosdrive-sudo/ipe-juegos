@@ -1,0 +1,23 @@
+{
+ "name": "La rueda de la prevención · IPE I",
+ "short_name": "La rueda",
+ "start_url": "rueda.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "background_color": "#004230",
+ "theme_color": "#004230",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "icono-rueda-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-rueda-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

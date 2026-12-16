@@ -1,0 +1,1578 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La rueda de la prevención · IPE I</title>
+<style>@font-face{font-family:"Aleo";src:url(aleo.woff2?v=d7c8feba) format("woff2"),url(aleo.ttf?v=fed0d713) format("truetype");font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>
+/* «La rueda de la prevención» (UD3, CE f, g y h del RA2), 16-12-2026: segundo juego de la UD3, junto a «Clínica en regla».
+   Una rueda de 25 letras de plastilina con definiciones de la unidad: se contesta eligiendo entre tres fichas-palabra, con un
+   solo reloj de arena para toda la rueda y sin paradas. Cada acierto pone una pieza en la maqueta de la sala de prevención.
+   Experiencia común copiada de «Clínica en regla»: escenario lógico de 360 × 640 escalado, placas, pausa, sonido, giro,
+   más tiempo, estrellas y oficial. */
+:root{--verde:#004230;--verde2:#0d6b4f;--naranja:#ff5900;--naranjaAA:#c24400;--amarillo:#fcd100;--fondo:#f4f8f6;--texto:#1d2a30;--gris:#5b6b70;--ok:#178045;--mal:#d33a1f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{background:var(--fondo);color:var(--texto);font:16px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:520px;min-height:100%;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+h1,h2,.serif{font-family:Aleo,Georgia,serif}
+.ico{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;display:inline-block}
+.marca{font:800 13px Aleo,Georgia,serif;color:var(--verde);letter-spacing:.3px}
+.confeti{position:fixed;top:-12px;width:10px;height:14px;border-radius:2px;pointer-events:none;animation:cae linear forwards;z-index:40}
+@keyframes cae{to{transform:translateY(105vh) rotate(720deg)}}
+/* portada */
+.portada{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
+.heroe.rue{background:linear-gradient(180deg,rgba(0,40,29,.5) 0%,rgba(0,34,25,.82) 46%,rgba(0,22,16,.96) 100%),var(--fondoP) center 35%/cover no-repeat,#062a1f}
+.heroe.rue h1,.heroe.rue .hm,.heroe.rue>p{text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.heroe .narra{margin:12px 0 6px}
+.heroe .tira{display:flex;gap:5px;margin:10px 0 6px;flex-wrap:wrap}
+.heroe .tira span{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 16px Aleo,Georgia,serif;color:#3d2a17;
+ background:radial-gradient(circle at 35% 30%,#fffaf0,#e9d7b4 60%,#c9ad7e);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 3px 5px rgba(0,0,0,.45)}
+.heroe .tira span.ok{background:radial-gradient(circle at 35% 30%,#8be3ae,#1f9a55 60%,#136b3a);color:#fff}
+.heroe .tira span.ko{background:radial-gradient(circle at 35% 30%,#ffa58a,#d33a1f 60%,#8f2410);color:#fff}
+.heroe .tira span.pa{background:radial-gradient(circle at 35% 30%,#fff3b0,#fcd100 60%,#c9a400)}
+.heroe .tira span:nth-child(2n){transform:translateY(-3px)}
+.nivel{border:0;border-radius:18px;padding:14px 16px;text-align:left;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.07);cursor:pointer;display:flex;gap:14px;align-items:center;font:inherit;color:inherit}
+.nivel .n{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 20px Aleo,Georgia,serif;color:#fff}
+.nivel b{display:block;font:800 17px Aleo,Georgia,serif;color:var(--verde)}
+.nivel span{font-size:14px;color:var(--gris)}
+.record{font-size:13px;color:var(--gris)}
+.oficial{background:#fff;border:2px solid var(--verde);border-radius:16px;padding:14px;margin:14px 0;text-align:left;display:grid;gap:8px}
+.oficial label span,.oficial small{font-size:13px;opacity:.75}
+.oficial input{font:700 20px/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:10px 12px;border:2px solid #cfd8d3;border-radius:10px;width:100%}
+.oficial input.error{border-color:#c0392b;background:#fdecea}
+.oficial .btn[disabled]{opacity:.5}
+.oficial .primera{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--verde)}
+.entreno{color:var(--verde);font-size:18px;margin:6px 0 4px;text-align:left}
+.aviso-of{background:#fff8d6;border:2px solid #fcd100;border-radius:14px;padding:12px;margin:14px 0;line-height:1.5}
+#envio{margin-top:8px;font-weight:700;color:var(--verde)}
+.libro{font-size:14px;color:var(--verde2)}
+.btns{display:grid;gap:10px;margin-top:16px}
+.btn{border:0;border-radius:14px;padding:14px;font:800 17px Aleo,Georgia,serif;cursor:pointer;min-height:48px}
+.btn.p{background:var(--verde);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 4px 12px rgba(0,66,48,.25)}
+.btn.s{background:#e3ece8;color:var(--verde)}
+.pie{text-align:center;font-size:12px;color:var(--gris);margin-top:auto;padding-top:14px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+label.lento{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:0 0 4px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.7);font-size:14px;line-height:1.35;color:var(--gris);cursor:pointer}
+label.lento b{color:var(--verde)}
+label.lento input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--verde)}
+/* presentación */
+.intro{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.intro h1{color:var(--verde);margin:0;font-size:27px;line-height:1.15}
+.escena-n{position:relative;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:178px;padding:22px 16px;
+ background:linear-gradient(90deg,rgba(0,26,18,.82) 0%,rgba(0,26,18,.5) 50%,rgba(0,26,18,.2) 100%),linear-gradient(0deg,rgba(0,20,14,.55),rgba(0,20,14,0) 60%),var(--fondo) center 45%/cover no-repeat,#0b5a40;
+ box-shadow:0 14px 32px rgba(0,40,28,.32),inset 0 1px 0 rgba(255,255,255,.12)}
+.escena-n .pres{width:100%;max-width:640px}
+.escena-n .pres-cara{width:72px;height:72px}
+.reglas{background:#fff;border-radius:16px;padding:12px 16px;font-size:15px;line-height:1.45;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.reglas .cortas{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.reglas .cortas li{display:flex;gap:10px;align-items:flex-start}
+.reglas .cortas .ico{color:var(--naranjaAA);margin-top:2px}
+.reglas details{margin-top:8px;font-size:14px}
+.reglas summary{cursor:pointer;font-weight:700;color:var(--verde);min-height:44px;display:flex;align-items:center}
+/* ===== pantalla de juego: escenario lógico fijo de 360 × 640, escalado ===== */
+#app.jugando{max-width:none;padding:6px 6px calc(6px + env(safe-area-inset-bottom));height:100%;min-height:0;background:linear-gradient(rgba(10,6,0,.3),rgba(10,6,0,.45)),var(--fondo) center/cover no-repeat,#3b3026}
+.juego{flex:1;display:flex;flex-direction:column;min-height:0}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:0 auto 6px;width:100%;flex-wrap:nowrap}
+.hud .ctl{display:flex;gap:6px}
+.hud .ctl .ico{width:22px;height:22px}
+@keyframes salta{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.marco{flex:1;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+.lienzo{position:relative;flex:none}
+.esc{position:absolute;left:0;top:0;width:360px;height:640px;transform-origin:0 0}
+.esc::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,6,0,.12),rgba(10,6,0,.35)),var(--fondo) center/cover no-repeat;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35)}
+/* ===== Todo plastilina (José, 18-11-2026): placas de plastilina con el texto en relieve ===== */
+.pl{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;border:0;cursor:pointer;padding:10px 16px 11px;
+ background:var(--placa,url(aux_rect_crema.webp)) center/100% 100% no-repeat;color:#3d2a17;font:700 15px/1.15 Aleo,Georgia,serif;
+ text-shadow:0 1px 0 rgba(255,255,255,.6),0 -1px 0 rgba(0,0,0,.15);filter:drop-shadow(0 4px 4px rgba(0,0,0,.35));touch-action:manipulation}
+.pl.c{--placa:url(aux_rect_crema.webp)}.pl.v{--placa:url(aux_rect_verde.webp);color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.45)}
+.pl.n{--placa:url(aux_rect_naranja.webp);color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.45)}.pl.m{--placa:url(aux_rect_marron.webp);color:#fbf6ec;text-shadow:0 -1px 0 rgba(0,0,0,.5)}
+.pl.g{--placa:url(aux_rect_gris.webp);color:#fbf6ec;text-shadow:0 -1px 0 rgba(0,0,0,.5)}
+.pl.y{--placa:url(aux_rect_mostaza.webp);color:#3a2a00;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.pl small{display:block;font:500 12px/1.2 Aleo,Georgia,serif;opacity:.85;margin-top:2px}
+.pl:focus-visible{outline:3px solid #fcd100;outline-offset:2px}
+.pl.bien{box-shadow:0 0 0 3px #2fd47a,0 0 16px rgba(47,212,122,.9)!important;animation:salta .35s cubic-bezier(.3,1.7,.5,1)}
+.pl.malo{box-shadow:0 0 0 3px #ff5900,0 0 14px rgba(255,89,0,.8)!important;opacity:.9}
+.pl.era{box-shadow:0 0 0 3px #2fd47a!important;animation:salta .35s cubic-bezier(.3,1.7,.5,1)}
+.pl.apagada{opacity:.45;filter:grayscale(.6) drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.pl[disabled]{cursor:default}
+.hud .pl{padding:9px 10px 10px;font:700 13px/1 Aleo,Georgia,serif;cursor:default;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud button.pl{cursor:pointer;min-width:46px;min-height:46px;padding:0 10px}
+.hud .racha{display:none}.hud .racha.si{display:inline-flex;animation:salta .35s cubic-bezier(.3,1.7,.5,1)}
+/* la rueda: un disco de plastilina verde con 25 letras en el borde y la maqueta dentro */
+.disco{position:absolute;left:30px;top:10px;width:300px;height:300px;border-radius:50%;
+ background:radial-gradient(circle at 38% 30%,#2f9a6f 0%,#137a52 38%,#0b5a3d 70%,#06402a 100%);
+ box-shadow:inset 0 6px 10px rgba(255,255,255,.22),inset 0 -10px 18px rgba(0,0,0,.35),0 10px 18px rgba(0,0,0,.45)}
+.disco::after{content:"";position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#f6ecd6,#e4d1ab 70%,#cdb488);
+ box-shadow:inset 0 5px 10px rgba(0,0,0,.35),inset 0 -2px 0 rgba(255,255,255,.4)}
+.maq{position:absolute;left:62px;top:42px;width:236px;height:236px;z-index:1;pointer-events:none}
+.maq svg{width:100%;height:100%;display:block;overflow:visible}
+.maq .pz{transition:opacity .3s}
+.maq .pz.fantasma{opacity:.13}
+.maq .pz.puesta{animation:pon .5s cubic-bezier(.3,1.6,.5,1)}
+.maq .pz,.maq .pz *{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pon{0%{transform:translateY(-26px) scale(.4);opacity:0}60%{transform:translateY(2px) scale(1.12);opacity:1}100%{transform:none}}
+.tok{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2;
+ font:800 15px/1 Aleo,Georgia,serif;color:#3d2a17;text-shadow:0 1px 0 rgba(255,255,255,.6);transition:transform .25s cubic-bezier(.3,1.6,.5,1);
+ background:radial-gradient(circle at 35% 30%,#fffaf0,#e9d7b4 60%,#c9ad7e);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.7),0 3px 4px rgba(0,0,0,.4)}
+.tok.ok{background:radial-gradient(circle at 35% 30%,#8be3ae,#1f9a55 60%,#136b3a);color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.4)}
+.tok.ko{background:radial-gradient(circle at 35% 30%,#ffa58a,#d33a1f 60%,#8f2410);color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.4)}
+.tok.pa{background:radial-gradient(circle at 35% 30%,#fff3b0,#fcd100 60%,#c9a400);color:#3a2a00}
+.tok.ahora{transform:scale(1.32);z-index:3;box-shadow:0 0 0 3px #fff,0 0 0 5px #ff5900,0 0 16px 4px rgba(255,200,0,.85),0 4px 6px rgba(0,0,0,.4)}
+.tok.marca{animation:salta .4s cubic-bezier(.3,1.7,.5,1)}
+/* el reloj de arena (uno para toda la rueda) y la vuelta */
+.arena{position:absolute;left:314px;top:2px;width:42px;height:66px;z-index:4;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+.arena svg{width:100%;height:100%;display:block}
+.arena.poca{animation:tiembla .5s ease-in-out infinite}
+@keyframes tiembla{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.tiempo{position:absolute;left:308px;top:66px;width:52px;padding:3px 0 4px;font:700 12px/1 Aleo,Georgia,serif;cursor:default;font-variant-numeric:tabular-nums;z-index:4}
+.vuelta{position:absolute;left:4px;top:4px;padding:6px 10px 7px;font-size:12px;cursor:default;z-index:4}
+/* la definición, las tres fichas-palabra y «Paso» */
+.defi{position:absolute;left:4px;right:4px;top:316px;height:132px;padding:12px 16px 12px 12px;cursor:default;display:flex;gap:10px;align-items:center;justify-content:flex-start;text-align:left}
+.defi .pista{flex:none;width:76px;height:76px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 40% 35%,#fff7e8,#e6d3b2);box-shadow:inset 0 2px 4px rgba(80,50,20,.35),0 0 0 3px rgba(255,255,255,.5)}
+.defi .pista img{width:100%;height:100%;object-fit:contain;display:block}
+.defi .pista img.foto{object-fit:cover}
+.defi .txt{flex:1;min-width:0}
+.defi .cab{display:flex;align-items:center;gap:6px;font:800 13px/1 Aleo,Georgia,serif;color:#8a4a00;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.defi .cab .tok{position:static;margin:0;width:26px;height:26px;font-size:14px;text-transform:none;letter-spacing:0}
+.defi .d{font:600 14px/1.3 Aleo,Georgia,serif;color:#2b1d0e;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.defi .d.larga{font-size:13px;line-height:1.27}
+.defi.entra{animation:entraD .28s cubic-bezier(.25,1.2,.5,1)}
+@keyframes entraD{from{transform:translateX(30px);opacity:.2}}
+.ops{position:absolute;left:8px;right:8px;top:454px;display:grid;gap:4px}
+.ops .pl{border-radius:14px;min-height:44px;padding:5px 12px 6px;font-size:15.5px;line-height:1.08}
+.ops .pl b{flex:none;width:20px;height:20px;border-radius:50%;background:rgba(80,50,20,.14);font:800 11px/20px Aleo,Georgia,serif;color:#6b4a2b;text-shadow:none;margin-right:2px}
+.paso{position:absolute;left:50%;top:598px;transform:translateX(-50%);min-width:170px;min-height:40px;padding:4px 18px 6px;font-size:16px}
+.paso small{display:inline;margin:0 0 0 6px;font-size:11px}
+/* avisos */
+.flota{position:absolute;font:900 22px Aleo,Georgia,serif;color:#fcd100;text-shadow:0 2px 0 #6b4a00,0 3px 8px rgba(0,0,0,.5);pointer-events:none;white-space:nowrap;z-index:7}
+.flota.mal{color:#ffb39a;text-shadow:0 2px 0 #5c1608,0 3px 8px rgba(0,0,0,.5)}
+.sol{position:absolute;left:40px;right:40px;top:118px;z-index:8;--placa:url(aux_rect_marron.webp);background:var(--placa) center/100% 100% no-repeat;padding:14px 22px 16px;
+ font:500 13.5px/1.3 Aleo,Georgia,serif;color:#fff;text-align:center;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));text-shadow:0 -1px 0 rgba(0,0,0,.45);pointer-events:none}
+.sol .tit{display:block;font:800 17px/1.2 Aleo,Georgia,serif;color:#fcd100;margin-top:2px}
+.sol.bien{--placa:url(aux_rect_verde.webp)}
+.sol.bien .tit{color:#fff}
+.sol .seguir{display:block;margin:10px auto 0;pointer-events:auto}
+.aviso-c{position:absolute;left:50%;top:160px;transform:translate(-50%,-50%);z-index:9;pointer-events:none;white-space:nowrap;--placa:url(aux_rect_marron.webp);background:var(--placa) center/100% 100% no-repeat;
+ padding:14px 30px;color:#fcd100;font:900 26px Aleo,Georgia,serif;text-align:center;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.aviso-c small{display:block;font:700 15px Aleo,Georgia,serif;color:#e8f5ee;margin-top:4px}
+.guia{position:absolute;left:24px;right:24px;top:104px;z-index:8;--placa:url(aux_rect_verde.webp);background:var(--placa) center/100% 100% no-repeat;padding:16px 22px 18px;
+ font:500 14px/1.35 Aleo,Georgia,serif;color:#fff;text-align:center;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));text-shadow:0 -1px 0 rgba(0,0,0,.45);pointer-events:none}
+.guia b{color:#fcd100}
+.sello{position:absolute;left:50%;top:94px;width:140px;height:140px;margin-left:-70px;z-index:9;background:url(nomina_sello.webp) center/contain no-repeat;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45));pointer-events:none}
+.sello span{font:900 16px/1.05 Aleo,Georgia,serif;letter-spacing:.03em;color:#ffd9cf;text-align:center;text-shadow:0 -1px 0 rgba(80,0,0,.6),0 1px 0 rgba(255,255,255,.28)}
+/* tarjetas, pausa y giro */
+.tarjeta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(0,20,14,.55);backdrop-filter:blur(2px);z-index:20;overflow-y:auto}
+.tarjeta.tapa{background:#0b1f19;backdrop-filter:none}
+.ficha{width:100%;max-width:440px;background:#fbf6ea;border-radius:18px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);border-top:8px solid var(--naranja);margin:auto 0}
+.ficha .eti{font:800 12px Aleo,Georgia,serif;letter-spacing:1.5px;color:#c24400;text-transform:uppercase}
+.ficha .caso{font:600 18px/1.4 Aleo,Georgia,serif;color:var(--texto);margin:6px 0 10px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.giro{display:none}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){.juego .giro{display:flex;position:fixed;inset:0;z-index:30;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0d2a20;color:#fff;font:800 20px Aleo,Georgia,serif;text-align:center;padding:20px}.giro span{font-size:46px}}
+/* final */
+.final{text-align:center}
+.final .gran{font:800 56px Aleo,Georgia,serif;color:var(--verde);margin:4px 0}
+#finT:focus{outline:none}
+.final .falta{margin-top:4px;font-weight:700;color:#8a4a00}
+.estrellas{font-size:34px;letter-spacing:4px;color:var(--amarillo);text-shadow:0 1px 0 #c9a400}
+.final .escena-n{margin:12px 0 4px;text-align:left}
+.resumen{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:10px 0 2px}
+.resumen span{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 13px Aleo,Georgia,serif;color:#3d2a17;
+ background:radial-gradient(circle at 35% 30%,#fffaf0,#e9d7b4 60%,#c9ad7e);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 2px 3px rgba(0,0,0,.3)}
+.resumen span.ok{background:radial-gradient(circle at 35% 30%,#8be3ae,#1f9a55 60%,#136b3a);color:#fff}
+.resumen span.ko{background:radial-gradient(circle at 35% 30%,#ffa58a,#d33a1f 60%,#8f2410);color:#fff}
+.fallos{text-align:left;margin-top:16px}
+.fallo{background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:14px;display:flex;gap:10px;align-items:center}
+.fallo img{width:48px;height:48px;flex:none;object-fit:contain;border-radius:10px}
+.fallo b{display:block;color:var(--verde);margin-top:2px}
+.fallo small{color:var(--gris)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #fcd100;outline-offset:2px;box-shadow:0 0 0 6px #004230}
+.portada{container-type:inline-size}
+@container (min-width:640px){
+ .heroe.rue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"hm narra" "h1 narra" "tira narra" "p narra" "chips narra";column-gap:28px;align-items:start;padding:30px 30px 26px;min-height:330px}
+ .heroe.rue .hm{grid-area:hm}.heroe.rue h1{grid-area:h1;font-size:52px}.heroe.rue .tira{grid-area:tira}.heroe.rue>p{grid-area:p}.heroe.rue .chips{grid-area:chips}
+ .heroe.rue .narra{grid-area:narra;align-self:center;width:100%;max-width:440px;margin:0}
+}
+</style>
+<link rel="manifest" href="rueda.webmanifest">
+<meta name="theme-color" content="#004230">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="La rueda de la prevención">
+<link rel="apple-touch-icon" href="icono-rueda-192.png">
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== «La rueda de la prevención» (UD3 «La gestión de la prevención», CE f, g y h del RA2): el banco de letras (16-12-2026) =====
+   montar_rueda.py lo mete en la plantilla. Fuente de verdad: la UD3 de 1.º HIG tal como sale del libro (libro_unidad.py con
+   los cambios de libro/ipe1/ud03_rev_hig_ud3.py), cotejada frase a frase el 16-12-2026. Cifras de la LPRL (Ley 31/1995) y del
+   RD 39/1997 tal como las da el libro: delegados desde 6 personas; comité desde 50; servicio propio con más de 500, o desde 250
+   en el anexo I; asunción personal hasta 10, o hasta 25 con un único centro; vigilancia de la salud voluntaria por regla
+   general, gratuita, específica y confidencial (la empresa solo conoce la aptitud y las medidas); cinco fases de la gestión;
+   matriz del INSST (UD2, 2.1, a la que remite la 3.3.2).
+
+   Cada entrada: l (letra), r (respuesta), d (definición), no (dos distractores), img (pista visual), ap (apartado del libro)
+   y ud (si no es la 3). Las TRES fichas-palabra cumplen la regla de la letra: si las tres empiezan por ella, la placa dice
+   «Con la X»; si no, «Contiene la X» (las tres la contienen). Así la letra no delata la respuesta: lo prueba juegos.test.mjs.
+   Distractores: palabras de la propia unidad que pueden confundir. Comunes: sin tecnicismos de ningún ciclo (valen para las
+   26 familias). Las del sector (s: true) salen del glosario «Palabras del oficio» de la UD3 de cada ciclo. */
+
+const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'M', 'N', 'Ñ', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'X', 'Y', 'Z'];
+
+const DEFS = {
+ comun: [
+  /* A */
+  { l: 'A', r: 'Aptitud', d: 'Lo único que recibe la empresa del reconocimiento médico, junto con las medidas: apto, apto con adaptaciones o no apto.', no: ['Asunción personal', 'Autoridad sanitaria'], img: 'nomina_ficha_pergamino', ap: '3.4' },
+  { l: 'A', r: 'Asunción personal', d: 'La empresaria o el empresario se ocupa de la prevención: hasta 10 personas, o hasta 25 con un único centro de trabajo.', no: ['Asesoramiento técnico', 'Autoridad laboral'], img: 'nomina_ficha_maletin', ap: '3.2' },
+  { l: 'A', r: 'Asesoramiento técnico', d: 'Lo ofrecen gratis las Administraciones públicas a las empresas de hasta 25 personas para cumplir sus obligaciones preventivas.', no: ['Asunción personal', 'Autoridad sanitaria'], img: 'nomina_ficha_movil', ap: '3.2' },
+  /* B */
+  { l: 'B', r: 'Básico', d: 'Nivel de formación mínima en prevención: 30 horas, o 50 en las actividades del anexo I.', no: ['Bienal', 'Bonificado'], img: 'serpiente_ficha_reloj', ap: '3.2' },
+  { l: 'B', r: 'Habitual', d: 'Para asumir la prevención, la empresaria o el empresario tiene que trabajar en el centro de forma…', no: ['Obligatoria', 'Básica'], img: 'nomina_ficha_solluna', ap: '3.2' },
+  /* C */
+  { l: 'C', r: 'Comité de seguridad y salud', d: 'Órgano de consulta regular sobre prevención: se constituye desde 50 personas y se reúne cada trimestre.', no: ['Comité de empresa', 'Concierto'], img: 'nomina_ficha_plantilla', ap: '3.1.2' },
+  { l: 'C', r: 'Confidencial', d: 'Requisito de la vigilancia de la salud: a los datos médicos solo acceden el personal sanitario y la autoridad sanitaria.', no: ['Colectiva', 'Consentimiento expreso'], img: 'nomina_ficha_candado', ap: '3.4' },
+  { l: 'C', r: 'Colegiado', d: 'Así es el comité de seguridad y salud: las decisiones las toma el conjunto de sus miembros.', no: ['Confidencial', 'Comité de empresa'], img: 'serpiente_ficha_engranaje', ap: '3.1.2' },
+  /* D */
+  { l: 'D', r: 'Delegados de prevención', d: 'Representantes de la plantilla con funciones específicas en prevención; se designan por y entre los representantes del personal.', no: ['Delegado de personal', 'Daños a la salud'], img: 'nomina_ficha_megafono', ap: '3.1.1' },
+  { l: 'D', r: 'Delegado de personal', d: 'En las empresas de 6 a 30 personas, es también el delegado de prevención.', no: ['Delegados de prevención', 'Daños a la salud'], img: 'nomina_ficha_tarjeta', ap: '3.1.1' },
+  /* E */
+  { l: 'E', r: 'Evaluación de riesgos', d: 'Detecta y valora los riesgos que no se pueden evitar; se hace antes de empezar la actividad y en cada puesto.', no: ['Ejecución', 'Estructura organizativa'], img: 'nomina_ficha_grafica', ap: '3.3.2' },
+  { l: 'E', r: 'Ejecución', d: 'Cuarta fase de la gestión de la prevención: aplicar las medidas, la formación y la vigilancia de la salud.', no: ['Evaluación de riesgos', 'Especialidades'], img: 'nomina_ficha_herramientas', ap: '3.3' },
+  { l: 'E', r: 'Especialidades', d: 'Son cuatro: medicina del trabajo, seguridad en el trabajo, higiene industrial, y ergonomía y psicosociología aplicada.', no: ['Especialmente sensibles', 'Estructura organizativa'], img: 'nomina_ficha_maleta', ap: '3.2' },
+  { l: 'E', r: 'Específica', d: 'Requisito de la vigilancia de la salud: según los riesgos del puesto, no un reconocimiento general.', no: ['Exclusiva', 'Especializada'], img: 'serpiente_ficha_termometro', ap: '3.4' },
+  /* F */
+  { l: 'F', r: 'Facultades', d: 'Los medios que tienen los delegados de prevención para hacer su trabajo, como visitar los lugares de trabajo.', no: ['Fases', 'Formación'], img: 'nomina_ficha_llaves', ap: '3.1.1' },
+  { l: 'F', r: 'Fases', d: 'Son cinco en la gestión de la prevención: plan, evaluación, planificación, ejecución y control.', no: ['Facultades', 'Funciones'], img: 'nomina_ficha_escalera', ap: '3.3' },
+  { l: 'F', r: 'Formación', d: 'El RD 39/1997 organiza la mínima para ocuparse de la prevención en tres niveles: básico, intermedio y superior.', no: ['Facultades', 'Fases'], img: 'nomina_ficha_pizarra', ap: '3.2' },
+  /* G */
+  { l: 'G', r: 'Gratuita', d: 'Así es siempre la vigilancia de la salud: la paga la empresa y su coste nunca recae en la plantilla.', no: ['General', 'Grave'], img: 'nomina_ficha_paga', ap: '3.4' },
+  { l: 'G', r: 'Garantías', d: 'Los delegados de prevención tienen las mismas que el resto de la representación del personal.', no: ['Gestión', 'Gratuita'], img: 'nomina_ficha_paraguas', ap: '3.1.1' },
+  /* H */
+  { l: 'H', r: 'Historia clínica', d: 'Recoge los datos de la vigilancia de la salud y se conserva al menos cinco años desde el alta de cada proceso asistencial.', no: ['Higiene industrial', 'Habitual'], img: 'nomina_ficha_convenio', ap: '3.4' },
+  { l: 'H', r: 'Higiene industrial', d: 'Una de las cuatro especialidades preventivas, junto con la medicina del trabajo, la seguridad y la ergonomía.', no: ['Historia clínica', 'Habitual'], img: 'serpiente_ficha_matraz', ap: '3.2' },
+  /* I */
+  { l: 'I', r: 'Inspección de Trabajo', d: 'Los delegados de prevención pueden acompañarla en sus visitas y hacerle observaciones.', no: ['INSST', 'Individual'], img: 'serpiente_ficha_ojo', ap: '3.1.1' },
+  { l: 'I', r: 'Intermedio', d: 'Nivel de formación en prevención de 300 horas: permite hacer evaluaciones de riesgos y proponer medidas.', no: ['Individual', 'Importante'], img: 'nomina_ficha_libro', ap: '3.2' },
+  { l: 'I', r: 'Individual', d: 'Vigilancia de la salud con pruebas a cada persona para detectar a tiempo los daños y valorar su aptitud para el puesto.', no: ['Intermedio', 'Integrada'], img: 'serpiente_ficha_brazos', ap: '3.4' },
+  /* J */
+  { l: 'J', r: 'Servicio de prevención ajeno', d: 'Entidad especializada y acreditada que se ocupa de la prevención de la empresa mediante un concierto; la opción más frecuente en las pymes.', no: ['Personas trabajadoras designadas', 'Medicina del trabajo'], img: 'nomina_ficha_edificio', ap: '3.2' },
+  { l: 'J', r: 'Medicina del trabajo', d: 'Especialidad preventiva que, con la enfermería del trabajo, hace la vigilancia de la salud.', no: ['Seguridad en el trabajo', 'Inspección de Trabajo'], img: 'serpiente_ficha_oido', ap: '3.4' },
+  { l: 'J', r: 'Personas trabajadoras designadas', d: 'Miembros de la plantilla que la empresa elige para ocuparse de la prevención, con la formación, el tiempo y los medios necesarios.', no: ['Servicio de prevención ajeno', 'Medicina del trabajo'], img: 'nomina_ficha_tarjeta', ap: '3.2' },
+  /* L */
+  { l: 'L', r: 'Colectiva', d: 'Vigilancia de la salud que analiza los datos de toda la plantilla para descubrir problemas comunes.', no: ['Individual', 'Confidencial'], img: 'nomina_ficha_pantalla', ap: '3.4' },
+  { l: 'L', r: 'Control', d: 'Quinta fase de la gestión de la prevención: comprobar que las medidas funcionan y corregir lo que falla.', no: ['Planificación', 'Evaluación de riesgos'], img: 'nomina_ficha_regla', ap: '3.3' },
+  /* M */
+  { l: 'M', r: 'Mancomunado', d: 'Servicio de prevención que comparten empresas de un mismo edificio, sector o polígono; cuenta como propio.', no: ['Medicina del trabajo', 'Mejora continua'], img: 'serpiente_ficha_fabrica', ap: '3.2' },
+  { l: 'M', r: 'Modalidad', d: 'Cada forma de organizar la prevención: la empresa elige una, o combina varias, tras consultar a la representación de la plantilla.', no: ['Mancomunado', 'Mejora continua'], img: 'nomina_ficha_mudanza', ap: '3.2' },
+  { l: 'M', r: 'Mejora continua', d: 'Así es la gestión de la prevención: un ciclo que no se acaba nunca.', no: ['Mancomunado', 'Modalidad'], img: 'serpiente_ficha_repetir', ap: '3.3' },
+  /* N */
+  { l: 'N', r: 'Planificación', d: 'Tercera fase de la gestión de la prevención: qué medidas, quién, con qué medios y en qué plazo.', no: ['Ejecución', 'Evaluación de riesgos'], img: 'nomina_ficha_calendario', ap: '3.3.3' },
+  { l: 'N', r: 'Concierto', d: 'Contrato con el que un servicio de prevención ajeno presta el servicio a la empresa.', no: ['Consentimiento expreso', 'Competencias'], img: 'nomina_ficha_billete', ap: '3.2' },
+  /* Ñ */
+  { l: 'Ñ', r: 'Daños a la salud', d: 'Los delegados de prevención tienen derecho a ser informados de ellos y a presentarse en el lugar de los hechos.', no: ['Dañino', 'Empresas pequeñas'], img: 'serpiente_ficha_dolor', ap: '3.1.1' },
+  { l: 'Ñ', r: 'Extremadamente dañino', d: 'Gravedad de las amputaciones, las fracturas mayores, las intoxicaciones, las lesiones mortales o el cáncer.', no: ['Ligeramente dañino', 'Dañino'], img: 'serpiente_ficha_columna', ap: '3.3.2' },
+  { l: 'Ñ', r: 'Ligeramente dañino', d: 'Gravedad de los daños superficiales y las molestias: pequeños cortes, irritación de los ojos, dolor de cabeza.', no: ['Dañino', 'Extremadamente dañino'], img: 'serpiente_ficha_tirita', ap: '3.3.2' },
+  { l: 'Ñ', r: 'Dañino', d: 'Gravedad de las laceraciones, las quemaduras, las fracturas menores, la sordera, la dermatitis o el asma.', no: ['Ligeramente dañino', 'Extremadamente dañino'], img: 'serpiente_ficha_quemado', ap: '3.3.2' },
+  /* O */
+  { l: 'O', r: 'Organización de la prevención', d: 'Parte del plan de prevención que recoge la modalidad elegida y los órganos de representación.', no: ['Organización de la producción', 'Órgano paritario'], img: 'serpiente_ficha_estanteria', ap: '3.3.1' },
+  { l: 'O', r: 'Origen', d: 'Lo primero es evitar el riesgo y combatirlo en su…', no: ['Organizativa', 'Obligatoria'], img: 'serpiente_ficha_diana', ap: '3.3.3' },
+  /* P */
+  { l: 'P', r: 'Plan de prevención', d: 'Herramienta, por escrito, con la que la empresa integra la prevención en su gestión.', no: ['Planificación', 'Política'], img: 'nomina_ficha_libro', ap: '3.3.1' },
+  { l: 'P', r: 'Paritario', d: 'Así es el comité de seguridad y salud: tiene el mismo número de miembros por cada parte.', no: ['Periódico', 'Prolongado'], img: 'nomina_ficha_idiomas', ap: '3.1.2' },
+  { l: 'P', r: 'Periódica', d: 'Requisito de la vigilancia de la salud: al incorporarse, tras una ausencia larga por motivos de salud y a intervalos regulares.', no: ['Prolongada', 'Proporcionada'], img: 'serpiente_ficha_calendario', ap: '3.4' },
+  { l: 'P', r: 'Prolongada', d: 'Requisito de la vigilancia de la salud: si el riesgo lo exige, sigue después de terminar la relación laboral.', no: ['Periódica', 'Proporcionada'], img: 'serpiente_ficha_pulmones', ap: '3.4' },
+  { l: 'P', r: 'Personal sanitario', d: 'Quien hace la vigilancia de la salud, con competencia técnica, formación y capacidad acreditada; nunca la dirección.', no: ['Personas trabajadoras designadas', 'Plantilla'], img: 'serpiente_ficha_jeringa', ap: '3.4' },
+  /* Q */
+  { l: 'Q', r: 'Requisitos', d: 'Condiciones que debe cumplir la vigilancia de la salud, como ser gratuita, específica y confidencial.', no: ['Organismo equiparado', 'Equipos de protección individual'], img: 'nomina_ficha_diana', ap: '3.4' },
+  { l: 'Q', r: 'Equipos de protección individual', d: 'En el orden de la prevención van los últimos: después de evitar el riesgo, de la protección colectiva y de las medidas organizativas.', no: ['Requisitos', 'Organismo equiparado'], img: 'serpiente_ficha_guante', ap: '3.3.3' },
+  /* R */
+  { l: 'R', r: 'Riesgo grave e inminente', d: 'Ante él, los delegados de prevención pueden pedir a la representación de la plantilla que acuerde paralizar la actividad.', no: ['Riesgo importante', 'Revisión'], img: 'serpiente_ficha_alerta', ap: '3.1.1' },
+  { l: 'R', r: 'Revisión', d: 'Le toca a la evaluación de riesgos cuando cambian las condiciones de trabajo o se detectan daños a la salud.', no: ['Requisitos', 'Reconocimiento médico'], img: 'nomina_ficha_reloj', ap: '3.3.2' },
+  { l: 'R', r: 'Representantes de la empresa', d: 'Forman el comité de seguridad y salud con los delegados de prevención, en el mismo número.', no: ['Representantes del personal', 'Revisión'], img: 'nomina_ficha_chaqueta', ap: '3.1.2' },
+  /* S */
+  { l: 'S', r: 'Servicio de prevención propio', d: 'Obligatorio con más de 500 personas, o desde 250 si la actividad figura en el anexo I.', no: ['Servicio de prevención ajeno', 'Servicio de prevención mancomunado'], img: 'nomina_ficha_tejado', ap: '3.2' },
+  { l: 'S', r: 'Superior', d: 'Nivel de formación en prevención con titulación universitaria y al menos 600 horas acreditadas por una universidad.', no: ['Sanitario', 'Seguridad en el trabajo'], img: 'nomina_ficha_birrete', ap: '3.2' },
+  { l: 'S', r: 'Sin discriminación', d: 'Requisito de la vigilancia de la salud: sus resultados no pueden usarse para perjudicar a la persona.', no: ['Superior', 'Sanitaria'], img: 'serpiente_ficha_mano', ap: '3.4' },
+  /* T */
+  { l: 'T', r: 'Tiempo de trabajo efectivo', d: 'Así cuentan para los delegados de prevención las reuniones del comité, sin descontarlas de su crédito de horas.', no: ['Trimestral', 'Tiempo de descanso'], img: 'serpiente_ficha_reloj', ap: '3.1.1' },
+  { l: 'T', r: 'Voluntaria', d: 'Así es, por regla general, la vigilancia de la salud: hace falta el consentimiento de la persona.', no: ['Obligatoria', 'Gratuita'], img: 'nomina_ficha_pergamino', ap: '3.4' },
+  /* U */
+  { l: 'U', r: 'Consulta', d: 'La empresa debe hacerla a la plantilla, con la debida antelación, sobre lo que afecta a su seguridad y salud.', no: ['Facultades', 'Funciones'], img: 'nomina_ficha_idiomas', ap: '3.1' },
+  { l: 'U', r: 'Único centro de trabajo', d: 'Si la empresa tiene solo uno, la asunción personal de la prevención llega hasta 25 personas, en vez de 10.', no: ['Universitaria', 'Asunción personal'], img: 'nomina_ficha_edificio', ap: '3.2' },
+  { l: 'U', r: 'Política, objetivos y recursos', d: 'Parte del plan de prevención con los compromisos de la empresa, sus metas y sus recursos.', no: ['Estructura organizativa', 'Organización de la producción'], img: 'nomina_ficha_diana', ap: '3.3.1' },
+  /* V */
+  { l: 'V', r: 'Vigilancia de la salud', d: 'Derecho de la persona trabajadora y medida de prevención: detecta a tiempo los daños y adapta el trabajo a la persona.', no: ['Valoración del riesgo', 'Visita de la Inspección'], img: 'serpiente_ficha_termometro', ap: '3.4' },
+  { l: 'V', r: 'Visitar', d: 'Facultad de los delegados de prevención: recorrer los lugares de trabajo y comunicarse con la plantilla.', no: ['Vigilar', 'Valorar'], img: 'nomina_ficha_bota', ap: '3.1.1' },
+  { l: 'V', r: 'Vigilar', d: 'Competencia de los delegados de prevención: … y controlar que se cumple la normativa de prevención.', no: ['Visitar', 'Valorar'], img: 'serpiente_ficha_ojo', ap: '3.1.1' },
+  /* X */
+  { l: 'X', r: 'Anexo I', d: 'Lista del RD 39/1997 de actividades especialmente peligrosas: con ellas, la asunción personal no es posible.', no: ['Consentimiento expreso', 'Exclusiva'], img: 'nomina_ficha_alerta', ap: '3.2' },
+  { l: 'X', r: 'Consentimiento expreso', d: 'Sin él, nadie más que el personal sanitario y la autoridad sanitaria accede a los datos médicos de una persona.', no: ['Anexo I', 'Exclusiva'], img: 'nomina_ficha_convenio', ap: '3.4' },
+  { l: 'X', r: 'Exclusiva', d: 'Así dedica la empresa sus medios propios a la prevención cuando tiene un servicio de prevención propio.', no: ['Consentimiento expreso', 'Anexo I'], img: 'nomina_ficha_llavecoche', ap: '3.2' },
+  /* Y */
+  { l: 'Y', r: 'Ley de Prevención de Riesgos Laborales', d: 'Reconoce a la plantilla el derecho a ser consultada y a participar en todo lo que afecta a su seguridad y salud.', no: ['Comité de seguridad y salud', 'Política, objetivos y recursos'], img: 'serpiente_ficha_salvavidas', ap: '3.1' },
+  { l: 'Y', r: 'Ergonomía y psicosociología aplicada', d: 'Dos disciplinas que cuentan como una sola de las cuatro especialidades preventivas.', no: ['Medicina y enfermería del trabajo', 'Ley de Prevención de Riesgos Laborales'], img: 'serpiente_ficha_postura', ap: '3.2' },
+  /* Z */
+  { l: 'Z', r: 'Plazo', d: 'En la planificación, cada medida dice qué se hace, quién se responsabiliza, con qué medios y en qué…', no: ['Paralizar', 'Organizativa'], img: 'nomina_ficha_crono', ap: '3.3.3' },
+  { l: 'Z', r: 'Organizativa', d: 'Tipo de medida que, junto con la protección colectiva, va antes que los equipos de protección individual.', no: ['Especializada', 'Plazo'], img: 'nomina_ficha_herramientas', ap: '3.3.3' }
+ ],
+ /* Palabras del oficio (glosario de la UD3 de HIG, tal cual en el libro; imágenes: las del glosario, recortadas) */
+ HIG: [
+  { l: 'G', s: true, r: 'Ortopantomógrafo', d: 'Equipo de rayos X que gira alrededor de la cabeza del paciente y saca en una sola imagen todos los dientes y los maxilares.', no: ['Alginato', 'Jeringa carpule'], img: 'rueda_glo_HIG_ortopantomografo', ap: 'glosario' },
+  { l: 'P', s: true, r: 'Aeropulidor', d: 'Aparato que lanza un chorro de agua, aire y un polvo muy fino para quitar las manchas de los dientes; genera muchos aerosoles.', no: ['Lupas de aumento', 'Jeringa carpule'], img: 'rueda_glo_HIG_aeropulidor', ap: 'glosario' },
+  { l: 'T', s: true, r: 'Lavadora termodesinfectadora', d: 'Máquina parecida a un lavavajillas que lava y desinfecta el instrumental con agua muy caliente, para no limpiarlo a mano.', no: ['Tartrectomía', 'Escáner intraoral'], img: 'rueda_glo_HIG_termodesinfectadora', ap: 'glosario' },
+  { l: 'M', s: true, r: 'Tartrectomía', d: 'Nombre técnico de la limpieza dental: quitar el sarro de los dientes con ultrasonidos o instrumentos de mano.', no: ['Ortopantomógrafo', 'Hornos de cerámica'], img: 'rueda_glo_HIG_tartrectomia', ap: 'glosario' },
+  /* solo en la UD3 de HIG (por ahora): el «¿Sabías que…?» de la paralización (LPRL, art. 21.3) */
+  { l: 'Y', r: 'Mayoría', d: 'Así acuerdan los delegados de prevención paralizar la actividad si la representación de la plantilla no puede reunirse a tiempo.', no: ['Ley de Prevención de Riesgos Laborales', 'Comité de seguridad y salud'], img: 'nomina_ficha_plantilla', ap: '3.1.1' },
+  { l: 'N', s: true, r: 'Alginato', d: 'Polvo que, mezclado con agua, forma una pasta con la que se toma el molde de los dientes; luego queda elástica, como goma.', no: ['Escáner intraoral', 'Jeringa carpule'], img: 'rueda_glo_HIG_alginato', ap: 'glosario' }
+ ],
+ /* IFC, ITE y STI aún no tienen glosario de la UD3 nueva: palabras que salen en su UD3 (casos y «Practica») con la definición
+    de la lista «Palabras del oficio» de la UD3 (libro/ipe1/glosario/listas, 04-12-2026; «Rack» y «Fusionadora», de las de STI). Duda para José en el GUION.
+    prop: la imagen propia que falta (PROMPTS imágenes.md); mientras no esté en fuente/rueda/arte, sale la ficha img. */
+ IFC: [
+  { l: 'A', s: true, r: 'Frío industrial', d: 'Parte del oficio que monta y mantiene las instalaciones de refrigeración grandes, como las cámaras de congelación de fábricas y almacenes.', no: ['Baterías', 'Plataforma elevadora'], img: 'serpiente_ficha_copo', ap: '3.2', txt: '3.2 (caso propuesto 3.2)' },
+  { l: 'T', s: true, r: 'Baterías', d: 'Aquí no son pilas: bloques de tubos con láminas metálicas finas, como los serpentines, donde el refrigerante suelta o recoge el calor.', no: ['Frío industrial', 'Plataforma elevadora'], prop: 'rueda_IFC_baterias', img: 'serpiente_ficha_engranaje', ap: '3.1', txt: '3.1 (caso propuesto 3.1)' },
+  { l: 'R', s: true, r: 'Plataforma elevadora', d: 'Máquina con barandilla que sube a las personas, con sus herramientas y materiales, para trabajar en altura con seguridad.', no: ['Frío industrial', 'Baterías'], prop: 'rueda_plataforma', img: 'nomina_ficha_escalera', ap: '3.3', txt: '3.3 (caso propuesto 3.4)' }
+ ],
+ ITE: [
+  { l: 'A', s: true, r: 'Punto de anclaje', d: 'Pieza fija y resistente, como una anilla atornillada a la estructura, donde se engancha el arnés.', no: ['Barboquejo', 'Fusionadora'], prop: 'rueda_ITE_anclaje', img: 'serpiente_ficha_salvavidas', ap: '3.3.3', txt: '3.3.3 (caso resuelto 3.3)' },
+  { l: 'U', s: true, r: 'Barboquejo', d: 'Cinta ajustable que pasa por debajo de la barbilla y sujeta el casco para que no se caiga, sobre todo al trabajar en altura.', no: ['Punto de anclaje', 'Fusionadora'], prop: 'rueda_ITE_barboquejo', img: 'nomina_ficha_chaqueta', ap: '3.3.3', txt: '3.3.3 (caso resuelto 3.3)' },
+  { l: 'O', s: true, r: 'Fusionadora', d: 'Máquina que empalma dos fibras ópticas fundiendo sus puntas con una chispa eléctrica.', no: ['Punto de anclaje', 'Barboquejo'], prop: 'rueda_ITE_fusionadora', img: 'serpiente_ficha_rayo', ap: '3.3', txt: '3.3 (caso propuesto 3.4)' },
+  { l: 'Q', s: true, r: 'Esquirla', d: 'Trocito de vidrio que salta al cortar o pelar la fibra óptica; se clava en la piel o entra en el ojo, como una astilla.', no: ['Barboquejo', 'Equipos de protección individual'], prop: 'rueda_ITE_esquirla', img: 'serpiente_ficha_ojo', ap: '3.4', txt: '3.4 (actividad 3.16)' }
+ ],
+ STI: [
+  { l: 'R', s: true, r: 'Centro de transformación', d: 'Instalación con transformadores que convierte la alta tensión que llega de la red eléctrica en la que usa el edificio.', no: ['Rack', 'Plataforma elevadora'], prop: 'rueda_STI_transformacion', img: 'serpiente_ficha_rayo', ap: '3.2', txt: '«Practica lo que has aprendido»' },
+  { l: 'A', s: true, r: 'Rack', d: 'Armario metálico de medida normalizada donde se atornillan, uno encima de otro, servidores y equipos de red.', no: ['Centro de transformación', 'Plataforma elevadora'], img: 'nomina_ficha_rack', ap: '3.3.3', txt: '3.3 (caso propuesto 3.4)' },
+  { l: 'T', s: true, r: 'Plataforma elevadora', d: 'Máquina con barandilla que sube a las personas, con sus herramientas, para trabajar en altura, por ejemplo en un falso techo.', no: ['Centro de transformación', 'Herramientas aisladas'], prop: 'rueda_plataforma', img: 'nomina_ficha_escalera', ap: '3.3', txt: '3.3 (caso propuesto 3.5)' }
+ ]
+};
+
+/* La letra de una palabra sin tildes (la Ñ es su propia letra) */
+const sinTilde = s => String(s).toUpperCase().replace(/Ñ/g, '\u0001').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\u0001/g, 'Ñ');
+const empiezaPor = (w, l) => sinTilde(w).trim()[0] === l;
+const contiene = (w, l) => sinTilde(w).includes(l);
+/* «Con la X» si las tres fichas empiezan por la letra; si no, «Contiene la X» */
+const modoDe = e => [e.r].concat(e.no).every(w => empiezaPor(w, e.l)) ? 'Con la' : 'Contiene la';
+
+/* El banco de un ciclo: por letra, las comunes y las del sector */
+function bancoDe(c) {
+ const todas = DEFS.comun.concat(DEFS[c] || []), B = {};
+ for (const l of LETRAS) B[l] = todas.filter(e => e.l === l);
+ return B;
+}
+
+/* Apertura y cierre de la oficial de cada grupo: VACÍOS (José: un juego no se abre hasta terminar la unidad). Cuando se abra,
+   las mismas fechas en servicio_intentos/Codigo.js (APERTURAS y CIERRES) y en herramientas/juegos_importar.py (CIERRES). */
+const APERTURAS={HIG:'2026-12-16T00:00:00',IFC:'sin fecha',ITE:'sin fecha',STI:'sin fecha'};  /* José, 16-12-2026: solo 1.º HIG, del 16 al 20-12 (la 1.ª evaluación de PRL es el 22-12); IFC, ITE y STI, cerrados hasta que tengan la UD3 nueva */
+const CIERRES={HIG:'2026-12-20T23:59:59'};
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+/* ===== Partida oficial: común a todos los juegos (fase 2, 17-11-2026) =====
+   Antes estaba copiado en cada plantilla; cada arreglo había que hacerlo siete veces. Los montar_*.py lo meten donde la
+   plantilla tiene la marca de oficial (comun_montar.py). Cada juego define antes, o después, sus propios datos:
+   JUEGO, INTENTOS, CLAVE_OF, CLAVE_MEJOR, CIERRES, DIAS, MESES y arrancaOficial(código, intento); y si quiere,
+   OFI_ABAJO (por defecto «los niveles de abajo») y OFI_AVISO() (una frase más antes de «¿Empezamos?»). */
+
+const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const RX_COD=/^(1HIG|1IFC|1ITE|1STI|[12]TEST)-\d{1,2}$/;   /* solo los grupos reales (16-11-2026: alguien jugó como 1HBD en vez de 1HIG y quedó fuera de su grupo) */
+const RANKING='https://docs.google.com/spreadsheets/d/e/2PACX-1vR2cIxoYCpfiDMB0VZ3aItkmhC94xzF-Yue0JJ-DKumX5zx5oHSCCVF2esZ5qoJUclpaxrSheyDKHSu/pub?gid=1235634482&single=true&output=csv';
+const PODIO=['1','0,75','0,50'];
+/* Servicio «Juegos IPE · intentos» (Apps Script de José, juegos/servicio_intentos): cuenta AL MOMENTO y apunta cada inicio. */
+const SERVICIO='https://script.google.com/macros/s/AKfycbw56Jq-wbMnwqNgdTatBKiyfdN3TP8fM0IarXeM2YD1d79qJKXgrPpOLip2Bb0BFRhqrQ/exec';
+const grupoDe=c=>(/^[12]([A-Z]{2,5})-/.exec(c||'')||[])[1]||'';
+const normCod=c=>{const m=/^([12][A-Z]{2,5})-0*(\d{1,2})$/.exec(String(c||'').toUpperCase().replace(/\s+/g,''));return m&&RX_COD.test(m[1]+'-'+m[2])?m[1]+'-'+m[2]:''};
+/* el código tal como se guarda y se envía: siempre con dos cifras (17-11-2026: 1HIG-7 y 1HIG-07 salían como dos códigos) */
+const codOficial=c=>normCod(c)?normCod(c).replace(/-(\d)$/,'-0$1'):String(c||'').trim().toUpperCase().replace(/\s+/g,'');
+
+/* Apertura y cierre de cada grupo (José, 18-11-2026: «apertura y cierre en todos los juegos»). Cada juego pone APERTURAS y
+   CIERRES ({HIG:'2026-12-03T00:00:00',…}); sin apertura, la oficial está abierta; sin cierre, no caduca. Aquí solo se avisa
+   con la hora del móvil: quien decide es el servidor (las mismas fechas en servicio_intentos/Codigo.js). */
+const fechasDe_=n=>{try{return (n==='a'?APERTURAS:CIERRES)||{}}catch(e){return {}}};   // un juego sin APERTURAS no se rompe
+function apertura(c){const l=fechasDe_('a')[grupoDe(c)];return l?new Date(l):null}
+function plazo(c){const l=fechasDe_('c')[grupoDe(c)];return l?new Date(l):null}
+/* 'sin fecha' (25-11-2026): el juego está dado de alta pero la oficial sigue cerrada hasta que José ponga la fecha */
+const sinFecha=c=>fechasDe_('a')[grupoDe(c)]==='sin fecha';
+const sinAbrir=c=>{if(sinFecha(c))return true;const a=apertura(c);return !!a&&!isNaN(a)&&new Date()<a};
+const fechaTxt=(f,hora)=>`el ${DIAS[f.getDay()]} ${f.getDate()} de ${MESES[f.getMonth()]}`+
+ (hora||f.getHours()||f.getMinutes()?` a las ${String(f.getHours()).padStart(2,'0')}:${String(f.getMinutes()).padStart(2,'0')}`:'');
+function textoPlazo(c){const a=apertura(c),f=plazo(c);
+ if(sinFecha(c))return '⏰ La partida oficial de tu grupo aún no tiene fecha: tu profe te avisará cuando se abra. Mientras tanto, entrena todo lo que quieras.';
+ if(a&&new Date()<a)return `⏰ La partida oficial de tu grupo se abre ${fechaTxt(a)}${f?' y se podrá jugar hasta '+fechaTxt(f,1):''}. Mientras tanto, entrena todo lo que quieras.`;
+ if(!f)return '';
+ const fecha=fechaTxt(f,1);
+ return new Date()>f?`⏰ El plazo de tu grupo terminó ${fecha}. Puedes seguir entrenando, pero la partida oficial ya no cuenta para nota.`:`⏰ Plazo de tu grupo: hasta ${fecha}.`}
+const avisoSinAbrir=(c,abajo,l)=>{const a=l?new Date(l):apertura(c);   // l: la fecha que manda el servidor
+ return 'La partida oficial de tu grupo todavía no está abierta'+(a&&!isNaN(a)?': se abre '+fechaTxt(a):'')+'.\n\nMientras tanto puedes entrenar en '+abajo+' todo lo que quieras.'};
+
+/* récord oficial POR CÓDIGO (16-11-2026: en un dispositivo compartido salía la puntuación de otra persona). El récord antiguo era del
+   dispositivo: solo se le asigna a este código si en el dispositivo no ha jugado partidas oficiales ningún otro código. */
+function mejorDe(c){c=normCod(c);if(!c)return 0;const v=ls.get(CLAVE_MEJOR+'_'+c,null);if(v!==null)return +v||0;const viejo=+ls.get(CLAVE_MEJOR,0);if(!viejo)return 0;
+ let mio=false,otro=false;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.indexOf(CLAVE_OF+'_')!==0||!(+localStorage.getItem(k)>0))continue;if(k===CLAVE_OF+'_'+c)mio=true;else otro=true}}catch(e){}
+ return mio&&!otro?viejo:0}
+const ponMejor=(c,v)=>{if(normCod(c))ls.set(CLAVE_MEJOR+'_'+normCod(c),v)};
+
+/* ===== Intentos por CÓDIGO y en todos los dispositivos (José, 9-11-2026: «que avise y se bloquee un 4.º intento») ===== */
+function locales(c){
+ const k=CLAVE_OF+'_'+normCod(c), v=ls.get(k,null);
+ if(v!==null)return +v||0;
+ return normCod(ls.get('ipe_codigo',''))===normCod(c)?+ls.get(CLAVE_OF,0):0;   // contador antiguo (por dispositivo)
+}
+function ponLocales(c,n){ls.set(CLAVE_OF+'_'+normCod(c),n)}
+const pendientes=c=>enCola().filter(t=>normCod(t.cod||(/\|\s*([0-9A-Z]+-\d+)\s*\|/i.exec(t)||[])[1])===normCod(c)).length;
+/* 18-11-2026: 28 s de espera (el servicio puede tardar 15 s en apuntar si hay cola) y, para «inicio», un id del clic: si se
+   reintenta, el servicio devuelve el mismo intento en vez de gastar otro */
+async function pideServicio(a,c,rid){
+ try{
+  const ctl=new AbortController(),tt=setTimeout(()=>ctl.abort(),28000);
+  const r=await fetch(SERVICIO+'?a='+a+'&j='+encodeURIComponent(JUEGO)+'&cod='+encodeURIComponent(normCod(c))+(rid?'&rid='+rid:'')+'&t='+Date.now(),{signal:ctl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()});
+  clearTimeout(tt);
+  return typeof r.n==='number'?r:r&&r.error==='datos'?{sinJuego:true}:null;   // 19-11-2026: el servidor aún no tiene este juego ≠ sin conexión
+ }catch(e){return null}
+}
+/* 18-11-2026: con conexión manda el servidor (si José devuelve un intento borrando su fila, el móvil ya no lo bloquea) */
+async function intentosDe(c){const r=await pideServicio('consulta',c),l=locales(c);return r&&r.sinJuego?{n:l,sinJuego:true}:{n:r===null?l:r.n,sin:r===null}}
+const noPreparada=abajo=>'La partida oficial de este juego todavía no está preparada en el servidor. Tu profe te avisará cuando se abra.\n\nMientras tanto puedes entrenar en '+abajo+' todo lo que quieras.';
+function pintaOfi(n,estado){
+ const b=document.getElementById('ofi');if(!b)return;
+ if(estado==='mirando'){b.disabled=true;b.textContent='Comprobando tus intentos…';return}
+ if(estado==='sinred'){b.disabled=false;b.textContent='Sin conexión · pulsa para reintentar';return}   // 18-11-2026: antes se quedaba desactivado
+ if(estado==='sinjuego'){b.disabled=false;b.textContent='Partida oficial aún no preparada · entrena abajo';return}
+ if(estado==='libre'){b.disabled=false;b.textContent='Partida oficial';return}
+ b.disabled=n>=INTENTOS;
+ const ic=document.getElementById('cod'),f=ic&&plazo(ic.value);   // 18-11-2026: aviso con la hora del móvil; quien decide es el servidor
+ const a=ic&&sinAbrir(ic.value)&&apertura(ic.value);
+ b.textContent=n>=INTENTOS?'🔒 Has agotado tus 3 intentos oficiales':ic&&sinFecha(ic.value)?'Partida oficial aún sin fecha · entrena abajo':a?'Se abre '+fechaTxt(a)+' · entrena abajo':f&&new Date()>f?'Plazo cerrado · puedes entrenar abajo':'Partida oficial · intento '+(n+1)+' de '+INTENTOS;
+}
+let tOfi=0;
+/* 19-11-2026: la portada consultaba el servicio en cada vuelta al menú (cada consulta lee las hojas enteras; con un grupo entrenando se
+   acerca al límite de Apps Script). Se recuerda 60 s; «Partida oficial» siempre pregunta de nuevo */
+const INT_MEM={};
+let ofiEnMarcha=false;   // 18-11-2026: mientras se comprueba y se apunta un intento, nada vuelve a activar el botón (dos oficiales a la vez)
+function revisaOfi(){
+ if(ofiEnMarcha)return;
+ clearTimeout(tOfi);
+ {const i=document.getElementById('cod');if(i&&normCod(i.value))pintaOfi(0,'mirando')}
+ tOfi=setTimeout(async()=>{
+  const i=document.getElementById('cod');if(!i)return;
+  const c=i.value;if(!normCod(c)){pintaOfi(0,'libre');return}
+  const k=normCod(c),m=INT_MEM[k];
+  const r=m&&Date.now()-m.t<60000?m.r:(pintaOfi(0,'mirando'),await intentosDe(c));
+  if(!r.sin)INT_MEM[k]={t:m&&m.r===r?m.t:Date.now(),r};
+  if(document.getElementById('cod')===i&&i.value===c)pintaOfi(r.n,r.sinJuego?'sinjuego':r.sin?'sinred':'');
+ },400);
+}
+async function empiezaOficial(c){
+ if(ofiEnMarcha)return;ofiEnMarcha=true;
+ /* 19-11-2026 (revisión total, común): mientras se comprueba y se apunta el intento (hasta 28 + 28 s) la página no responde. Antes se
+    podía entrar a entrenar y la oficial llegaba encima (en Señales, un reloj del entrenamiento seguía vivo y hundía la oficial). Los
+    diálogos van fuera de #app y siguen funcionando */
+ const app=document.getElementById('app');if(app)app.inert=true;
+ try{return await empiezaOficial_(c)}finally{ofiEnMarcha=false;if(app)app.inert=false}
+}
+async function empiezaOficial_(c){
+ const abajo=typeof OFI_ABAJO!=='undefined'?OFI_ABAJO:'los niveles de abajo', aviso=typeof OFI_AVISO!=='undefined'?OFI_AVISO():'';
+ const yaJugadas='Con el código '+c+' ya se han jugado las '+INTENTOS+' partidas oficiales (en este o en otro dispositivo). Una más no contaría para nota, así que no se puede empezar.\n\nPuedes seguir entrenando en '+abajo+'.';
+ const b=document.getElementById('ofi');b.disabled=true;b.textContent='Comprobando tus intentos…';
+ const r=await intentosDe(c);pintaOfi(r.n,r.sinJuego?'sinjuego':r.sin?'sinred':'');
+ if(r.sinJuego){dialogo(noPreparada(abajo));return}
+ if(r.sin){dialogo('Para la partida oficial necesitas conexión a internet: así el juego comprueba cuántos intentos llevas de verdad.\n\nConéctate y vuelve a pulsar «Partida oficial». Mientras tanto puedes entrenar en '+abajo+'.');return}
+ if(r.n>=INTENTOS){dialogo(yaJugadas);return}
+ if(sinAbrir(c)){dialogo(avisoSinAbrir(c,abajo));return}
+ if(!(await dialogo('Vas a gastar el intento '+(r.n+1)+' de '+INTENTOS+' con el código '+c+'.\n\n'+aviso+'¿Empezamos?',{si:'Sí, empezar',no:'Ahora no'})))return;
+ /* el intento se apunta en el servicio AL EMPEZAR: si se abandona, también cuenta */
+ const b2=document.getElementById('ofi');if(b2){b2.disabled=true;b2.textContent='Apuntando tu intento…'}
+ const rid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ let ini=await pideServicio('inicio',c,rid);
+ if(!ini){if(b2)b2.textContent='Reintentando…';ini=await pideServicio('inicio',c,rid)}   // mismo clic: no gasta otro intento
+ if(ini&&ini.sinJuego){pintaOfi(r.n,'sinjuego');dialogo(noPreparada(abajo));return}
+ if(!ini){pintaOfi(r.n,'sinred');dialogo('No se ha podido conectar para apuntar tu intento. Comprueba la conexión a internet y vuelve a pulsar «Partida oficial».');return}
+ if(!ini.ok&&ini.sinabrir){pintaOfi(ini.n);dialogo(avisoSinAbrir(c,abajo,ini.abre));return}
+ if(!ini.ok&&ini.cerrado){pintaOfi(ini.n);dialogo('El plazo de tu grupo ya ha terminado: la partida oficial no cuenta para nota. Puedes seguir entrenando en '+abajo+'.');return}
+ if(!ini.ok){pintaOfi(ini.n);dialogo(yaJugadas);return}
+ ls.set('ipe_codigo',c);ponLocales(c,ini.n);ls.set(claveRef(c,ini.n),ini.ref||'');   // fase 3: el resultado tendrá que traer este «ref»
+ OFI_VIVA=true;OFI_REF={cod:normCod(c),n:ini.n,ref:ini.ref||''};try{if(!history.state||!history.state.ofi)history.pushState({ofi:1},'')}catch(e){}   // desde aquí, la oficial no se pierde con un gesto
+ arrancaOficial(c,ini.n,ini.ref||'',!!ini.lento);   // 25-11-2026 (José): sin vía sin vista en ningún juego; el servidor puede seguir mandando sinVista, se ignora   // 18-11-2026: el ref viaja también en memoria (si el almacenamiento está lleno o bloqueado, no se pierde)
+ /* 19-11-2026: ini.lento = «más tiempo» que el servidor da a los códigos que apunta el profe (solo en los juegos que lo tienen) */
+}
+
+/* ===== Subida de nota ===== */
+const extraDe=e=>e>=3?'0,50':e>=2?'0,25':e>=1?'0,10':'0';
+/* José, 17-11-2026: la subida sale de la MEDIA de estrellas de los niveles, redondeada hacia abajo (antes, del peor nivel) */
+const mediaEst=a=>Math.floor(a.reduce((s,e)=>s+(+e||0),0)/a.length+1e-9);
+
+/* ===== Envío del resultado (fase 3, 17-11-2026): al servicio, no al formulario. Va con el «ref» que dio el servicio al
+   empezar; el servicio comprueba puntos y duración y lo apunta en la hoja. Si no hay red, se guarda en el dispositivo y se
+   envía solo al volver la conexión (o la próxima vez que se abra el juego). ===== */
+const COLA=()=>'cola_envios_'+JUEGO;
+const claveRef=(c,n)=>'ofi_ref_'+JUEGO+'_'+normCod(c)+'_'+n;
+/* true = apuntado; 'rechazado' = el servicio no lo acepta (no se reintenta); false = sin conexión (se reintenta) */
+async function manda(e){
+ if(typeof e==='string')e={txt:e,cod:(/\|\s*([0-9A-Z]+-\d+)\s*\|/i.exec(e)||[])[1]||'',ref:''};   // envíos guardados antes de la fase 3
+ try{
+  const ctl=new AbortController(),tt=setTimeout(()=>ctl.abort(),30000);   // 19-11-2026: 30 s (con 30 envíos a la vez, el servicio puede tardar 15 s solo en dar turno)
+  const r=await fetch(SERVICIO+'?a=resultado&j='+encodeURIComponent(JUEGO)+'&cod='+encodeURIComponent(normCod(e.cod))+'&ref='+encodeURIComponent(e.ref||'')+'&l='+encodeURIComponent(e.txt)+(e.nv?'&nv='+encodeURIComponent(e.nv):''),{signal:ctl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()});
+  clearTimeout(tt);
+  return r.ok?true:r.error?'rechazado':false;
+ }catch(x){return false}
+}
+function enCola(){try{return JSON.parse(localStorage.getItem(COLA())||'[]')}catch(e){return[]}}
+function guardaCola(c){try{localStorage.setItem(COLA(),JSON.stringify(c))}catch(e){}}
+let vaciando=false;
+async function vaciaCola(){
+ if(vaciando)return;vaciando=true;   // 17-11-2026: «online» y el arranque a la vez podían mandar dos veces lo mismo
+ try{const c=enCola();if(!c.length)return;
+  /* 18-11-2026: al terminar se vuelve a leer la cola y se quita solo lo enviado (antes se perdía lo que entraba mientras tanto) */
+  const hechos=new Set();for(const t of c){if(EN_VUELO.has(JSON.stringify(t)))continue;if((await manda(t))!==false)hechos.add(JSON.stringify(t))}
+  guardaCola(enCola().filter(t=>!hechos.has(JSON.stringify(t))))}finally{vaciando=false}
+}
+/* 19-11-2026: lo que queda en la cola se reintenta también en esta misma visita, cada vez más espaciado (antes, solo al volver
+   la conexión o al abrir otra vez el juego); el servicio responde «ok» si ese resultado ya le había llegado */
+function reintenta(){[20000,60000,180000].forEach(ms=>setTimeout(vaciaCola,ms))}
+addEventListener('online',vaciaCola);addEventListener('online',()=>revisaOfi());setTimeout(vaciaCola,1500);
+function fallosTxt(d){                // los fallos de la partida oficial, para el informe de errores del profesor
+ const l=[...new Set((Array.isArray(d)?d:(d&&d.fallos)||[]).map(x=>String(x).replace(/[|\n\r]/g,' ').replace(/\s+/g,' ').trim().slice(0,60)).filter(Boolean))].slice(0,25);
+ return l.length?' | fallos: '+l.join('; '):'';
+}
+const ahora=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`};
+const EN_VUELO=new Set();   // lo que está mandando envia(): vaciaCola no lo manda a la vez
+function envia(d){
+ const est=d.est||[d.n1,d.n2,d.n3];
+ const txt=`${JUEGO} | ${d.codigo} | intento ${d.intento} | jugada ${ahora()} | ${est.map((e,i)=>'N'+(i+1)+' '+e).join(' | ')}${fallosTxt(d)} | ${d.puntos} pts | +${d.extra}`;
+ const nv=Array.isArray(d.niveles)&&d.niveles.length?d.niveles.map(x=>[x.p,x.s,x.a].map(v=>Math.round(+v||0)).join(',')).join(';'):'';   // puntos, segundos y aciertos de cada nivel (18-11-2026)
+ const mem=OFI_REF&&OFI_REF.cod===normCod(d.codigo)&&OFI_REF.n==d.intento?OFI_REF.ref:'';   // el justificante también en memoria, en todos los juegos
+ const e={txt,cod:d.codigo,ref:d.ref||mem||ls.get(claveRef(d.codigo,d.intento),''),nv};
+ /* 19-11-2026 (revisión total, común): primero a la cola y luego se manda; al llegar respuesta se quita. Antes solo se guardaba si fallaba,
+    y si se cerraba la app durante el envío (hasta 30 s) el resultado se perdía con el intento gastado. El servicio ignora un reenvío */
+ const k=JSON.stringify(e);EN_VUELO.add(k);{const c=enCola();c.push(e);guardaCola(c)}
+ return manda(e).then(ok=>{
+  EN_VUELO.delete(k);
+  if(!OFI_REF||!e.ref||OFI_REF.ref===e.ref)OFI_VIVA=false;   // la respuesta de una oficial anterior no desprotege la que está en marcha
+  if(ok!==false)guardaCola(enCola().filter(t=>JSON.stringify(t)!==k));else reintenta();
+  return ok});
+}
+/* 19-11-2026 (revisión total, común): cierre de la oficial igual en todos los juegos. «Tu mejor» y el puesto, solo si el servicio no
+   rechaza el resultado (antes se apuntaban antes de saberlo); y sin error si ya no está la pantalla del resultado */
+function cierraOficial(d,pref){
+ /* 22-11-2026: un juego puede ordenar su podio por otra cosa que los puntos (RANK_VAL: el Muro, aciertos y luego puntos, igual que la
+    hoja «Ranking»); RANK_TXT dice cómo se lee ese valor. Sin ellos, los puntos de siempre */
+ const val=typeof RANK_VAL==='function'?RANK_VAL(d):(+d.puntos||0);
+ const antes=mejorDe(d.codigo),mejor=Math.max(antes,val);
+ return envia(d).then(ok=>{
+  const e=document.getElementById('envio');if(e)e.textContent=textoEnvio(ok);
+  if(ok!=='rechazado'){
+   ponMejor(d.codigo,mejor);if(!antes)ls.set(pref+'_primer_envio',Date.now());
+   puesto(d.codigo,mejor,true).then(r=>{const q=document.getElementById('puesto');if(q)q.innerHTML=textoPuesto(r,mejor)});
+  }else{const q=document.getElementById('puesto');if(q)q.textContent=''}
+  return ok;
+ });
+}
+
+/* lo que ve el alumno al terminar */
+function textoEnvio(ok){
+ return ok===true?'✔ Resultado enviado a tu profe.':ok==='rechazado'?'⚠ Este resultado no se ha podido aceptar. Tu profe lo revisará.':
+  '⚠ Se ha cortado la conexión y tu resultado no ha llegado todavía. Se queda guardado en este dispositivo y se enviará solo en cuanto vuelva internet: vuelve a abrir el juego con conexión.';
+}
+
+/* ===== Puesto en el ranking del grupo (tabla pública con grupo, puntos y juego; sin códigos ni nombres) ===== */
+let RANK_MEM=null;   // 19-11-2026: la clasificación se recuerda 60 s (antes se descargaba en cada vuelta al menú)
+async function puesto(codigo,pts,nuevo){
+ try{
+  let txt=!nuevo&&RANK_MEM&&Date.now()-RANK_MEM.t<60000?RANK_MEM.txt:null;
+  if(txt===null){
+   const ctl=new AbortController(),tt=setTimeout(()=>ctl.abort(),10000);   // 17-11-2026: sin esto podía quedarse en «Consultando…»
+   txt=await fetch(RANKING+'&t='+Date.now(),{signal:ctl.signal}).then(r=>r.text());clearTimeout(tt);RANK_MEM={t:Date.now(),txt};
+  }
+  const g=grupoDe(codigo), sinJuego=JUEGO==='UD2 Señales';   // las primeras filas (solo Señales) no tenían la columna del juego
+  const lista=txt.split(/\r?\n/).slice(1).map(l=>l.split(',')).filter(f=>f[0]===g&&(sinJuego&&!f[2]||(f[2]||'').trim()===JUEGO)).map(f=>parseInt(String(f[1]||'').replace(/\D/g,''),10)||0);   // 18-11-2026: «12.345» (con punto de miles) también se lee bien
+  const pos=1+lista.filter(x=>x>pts).length, total=Math.max(lista.length+(nuevo?1:0),pos);
+  const empate=Math.max(0,lista.filter(x=>x===pts).length-(nuevo?0:1));   // 19-11-2026: otras personas con los mismos puntos
+  return {pos,total,empate};
+ }catch(e){return null}
+}
+const recien=()=>Date.now()-(+ls.get(CLAVE_OF.replace(/_oficiales$/,'')+'_primer_envio',0))<10*60*1000;
+function textoPuesto(r,pts){
+ if(!r)return 'No se ha podido consultar la clasificación. Inténtalo más tarde desde el menú.';
+ const emp=r.empate?` (empatas con ${r.empate===1?'otra persona':r.empate+' personas'}; a igualdad de puntos, cuenta quien llegó antes)`:'';
+ const podio=r.pos<=3?`<br><b>¡Estás en el podio!</b> Si sigues ahí cuando se cierre el plazo, la nota del criterio sube <b>+${PODIO[r.pos-1]}</b>.`:'';
+ return `🏆 Vas <b>${r.pos}.º de ${r.total}</b> en tu grupo con tu mejor partida (${typeof RANK_TXT==='function'?RANK_TXT(pts):pts+' puntos'})${emp}.${podio}<br><small>Clasificación provisional: se actualiza cada pocos minutos.</small>`;
+}
+
+/* ===== Que la partida oficial no se pierda con un gesto (18-11-2026, todos los juegos) =====
+   Desde «Sí, empezar» hasta el envío del resultado: aviso al recargar o cerrar, y el «atrás» de Android o del navegador no
+   sale de la página (si el juego define PAUSA_JUEGO(), además la pausa). Tirar hacia abajo ya no recarga (comun.js). */
+var OFI_VIVA=false,OFI_REF=null;
+addEventListener('beforeunload',e=>{if(OFI_VIVA){e.preventDefault();e.returnValue=''}});
+addEventListener('popstate',()=>{if(!OFI_VIVA)return;try{history.pushState({ofi:1},'')}catch(e){}if(typeof PAUSA_JUEGO==='function')PAUSA_JUEGO()});
+
+function arrancaOficial(c,n,ref,mas){presentaNivel(1,{codigo:c,intento:n,ref:ref||'',lento:!!mas,est:[],pts:0,niveles:[],fallos:[]})}   // lo llama empiezaOficial (oficial.js); mas: «más tiempo» que concede el servidor
+
+const $cod0=()=>(ls.get('ipe_codigo','')||'').toUpperCase();
+const INTENTOS=3;
+const JUEGO='UD3 La rueda de la prevención';
+const CLAVE_OF='rueda_oficiales';
+const CLAVE_MEJOR='rueda_mejor';
+const OFI_ABAJO='el entrenamiento de abajo';
+const OFI_AVISO=()=>tutoPendiente()?'Aún no has entrenado en este dispositivo: si es tu primera vez, prueba antes una rueda de entrenamiento (la primera te enseña a jugar).\n\n':'';
+const ARTE=["rueda_glo_HIG_aeropulidor.webp", "rueda_glo_HIG_alginato.webp", "rueda_glo_HIG_ortopantomografo.webp", "rueda_glo_HIG_tartrectomia.webp", "rueda_glo_HIG_termodesinfectadora.webp"];   // montar_rueda.py: las imágenes propias que ya existen (las del glosario y, cuando estén, las de PROMPTS imágenes.md)
+
+/* ===== El juego ===== */
+const $=s=>document.querySelector(s), app=$('#app');
+const baraja=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const CICLOS=['HIG','IFC','ITE','STI'];
+const rec=n=>+ls.get('rueda_record_'+n,0)||0;
+const guarda=(n,p)=>{if(p>rec(n))ls.set('rueda_record_'+n,p)};
+const hayElenco=()=>typeof ELENCO!=='undefined'&&typeof personaje==='function'&&typeof presenta==='function';
+const cicloArte=()=>{const c=grupoDe(ls.get('ipe_codigo',''));return CICLOS.includes(c)?c:hayElenco()?cicloJugador():'HIG'};
+const fondoDe=c=>hayElenco()?fondoPuesto(c||cicloArte()):'muro_nivel_2_'+(c||cicloArte())+'.webp';
+const fondoSala=c=>`muro_nivel_3_${c||cicloArte()}.webp`;   // el archivo de cada ciclo (la escena que hizo José para el Muro): detrás de la rueda
+const im=k=>/\.(webp|jpg|png)$/.test(k)?k:k+'.webp';
+const tiene=k=>ARTE.includes(k+'.webp')?k+'.webp':ARTE.includes(k+'.jpg')?k+'.jpg':'';
+/* la pista visual: la imagen propia si ya existe (prop); si no, la ficha de plastilina que ya hay */
+const pista=e=>(e.prop&&tiene(e.prop))||tiene(e.img)||im(e.img);
+const esFoto=e=>/^rueda_/.test(pista(e));
+
+/* Pictogramas propios (sin emojis) */
+const ICO={
+ pausa:'<rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/>',
+ altavoz:'<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>',
+ mudo:'<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>',
+ mano:'<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.6L4 14.5a1.5 1.5 0 0 1 2.4-1.8L9 15"/>',
+ racha:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.3 3 2.5 3-1.5-3-.5-6 0-8z" fill="currentColor"/>',
+ arena:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+ paso:'<path d="M5 12h12M13 7l5 5-5 5"/>',
+ casa:'<path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>'
+};
+const ico=(n,cl)=>`<svg class="ico${cl?' '+cl:''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]||''}</svg>`;
+
+/* Un solo nivel: la rueda entera. N = letras de la rueda (fijas: así las estrellas y el tope del servidor son iguales para todo el mundo).
+   t0: segundos de arena para toda la rueda (el doble con «más tiempo»); v: segundos para sumar rapidez en cada letra */
+const NIVELES=[
+ {n:1,titulo:'La rueda de la prevención',ce:'f, g y h',N:25,t0:240,v:6,ap:'3.1-3.4',
+  drama:'En {lugar} se monta la <strong>sala de prevención</strong>. Gira la rueda: cada letra trae una <strong>definición de la unidad</strong> y tres palabras de plastilina. Toca la buena y se coloca una pieza en la maqueta. Si dudas, <strong>paso</strong>: la letra vuelve al final. Un solo reloj de arena para toda la rueda.'}
+];
+const EST={1:[23,20,16]};   // aciertos para ★★★, ★★ y ★ (al azar, menos del 1 % saca ★: lo prueba juegos.test.mjs)
+const estrellas=(a,n)=>{const e=EST[n];return a>=e[0]?3:a>=e[1]?2:a>=e[2]?1:0};
+const PUNTOS={acierto:100,fallo:-50,rapido:20};
+let st={}, raf=0;
+
+/* el reparto común: la protagonista abre la historia y la persona compañera de ciclo la ayuda */
+function narra(cont,texto,animo,html,compacto,c,q){
+ if(!cont||!hayElenco())return null;
+ const el=presenta(cont,{quien:q||'vet',ciclo:c||cicloArte(),texto,animo,compacto});if(!el)return null;
+ if(html)el.querySelector('.pres-txt').innerHTML=html;
+ return el;
+}
+const lugar=c=>hayElenco()?personaje(c||cicloArte(),'prota').lugar:'tu empresa';
+
+/* ===== Lo que sale en cada partida ===== */
+/* una definición por letra: tres palabras del oficio de tu ciclo (o todas si hay menos) y el resto, comunes; pistas casi todas distintas */
+function ruedaPartida(c){
+ const B=bancoDe(c),sec=LETRAS.filter(l=>B[l].some(e=>e.s));
+ let mejor=null,ms=-1;
+ for(let k=0;k<300;k++){
+  const conS=new Set(baraja(sec).slice(0,Math.min(3,sec.length)));
+  const s=LETRAS.map(l=>{const es=B[l].filter(e=>conS.has(l)?e.s:!e.s);return baraja(es.length?es:B[l])[0]});
+  const n=new Set(s.map(e=>e.img)).size;
+  if(n>ms){ms=n;mejor=s}
+  if(n>=23)break;
+ }
+ return mejor;
+}
+
+/* ===== Portada ===== */
+const lento=()=>ls.get('rueda_lento','')==='1';
+function portada(){
+ parar();app.classList.remove('jugando');app.style.removeProperty('--fondo');
+ const c=cicloArte(),muestra='ABCDEFGH'.split(''),col=['ok','ok','pa','ok','ko','','ok',''];
+ app.innerHTML=`<div class="portada">
+  <div class="heroe rue" id="heroe" style="--brillo:rgba(252,209,0,.3);--fondoP:url(${fondoDe(c)})">
+   <div class="hm">IPE I · Unidad 3 · La gestión de la prevención</div>
+   <h1>La rueda<br><span>de la prevención</span></h1>
+   <div class="tira" aria-hidden="true">${muestra.map((l,i)=>`<span class="${col[i]}">${l}</span>`).join('')}</div>
+   <div class="narra" id="narraP"></div>
+   <p>Veinticinco letras, veinticinco definiciones de la unidad y un solo reloj de arena. Elige la palabra buena entre tres y cada acierto pone una pieza en la sala de prevención. ¿La dejas en regla?</p>
+   <div class="chips"><span>25 letras</span><span>Tres palabras</span><span>Paso</span><span>Reloj de arena</span></div>
+  </div>
+  <div class="oficial">
+   <label for="cod"><b>Tu código de lista</b> <span>(te lo da tu profe; p. ej. 1HIG-07). No escribas tu nombre.</span></label>
+   <input id="cod" maxlength="9" autocomplete="off" autocapitalize="characters" placeholder="1HIG-07" value="${ls.get('ipe_codigo','')}">
+   <button class="btn p" id="ofi" ${normCod($cod0())?'disabled':''}>${normCod($cod0())?'Comprobando tus intentos…':'Partida oficial'}</button>
+   ${tutoPendiente()?'<div class="primera">¿Primera vez? Antes, entrena una rueda: la primera te enseña a jugar.</div>':''}
+   <div class="aviso-of" id="plazo" style="${textoPlazo($cod0())?'':'display:none'}">${textoPlazo($cod0())}</div>
+   <small>La partida oficial es una rueda completa y cuenta para nota. Cuenta tu mejor intento. Solo valen tus 3 primeras partidas oficiales, juegues en el dispositivo que juegues. Para la partida oficial necesitas conexión a internet. Los tres mejores de cada grupo suben +1, +0,75 y +0,50.</small>
+  </div>
+  ${mejorDe(ls.get('ipe_codigo',''))?`<div class="aviso-of" id="puesto">Consultando tu puesto en la clasificación…</div>`:''}
+  <h2 class="serif entreno">Entrena cuando quieras</h2>
+  <label class="lento"><input type="checkbox" id="lento" ${lento()?'checked':''}><span><b>Más tiempo para leer</b> · el doble de arena y, si fallas, sigues cuando hayas leído la respuesta (sin puntos de rapidez). Solo al entrenar.</span></label>
+  ${NIVELES.map(l=>`<button class="nivel" data-n="${l.n}"><span class="n" style="background:#0d6b4f">${ico('arena')}</span><span><b>Jugar una rueda</b><span>25 letras de la UD3: representación, organización, gestión y vigilancia de la salud.</span><br><span class="record">Tu récord: ${rec(l.n)} puntos</span></span></button>`).join('')}
+ </div><div class="pie">LPRL (arts. 14, 16, 22 y 33 a 39), RD 39/1997 (arts. 2 a 37 y anexo I) y matriz del INSST<br><small>© José Carlos González Acedo. Todos los derechos reservados.</small></div>`;
+ $('#lento').onchange=e=>ls.set('rueda_lento',e.target.checked?'1':'');
+ app.querySelectorAll('.nivel').forEach(b=>b.onclick=()=>presentaNivel(+b.dataset.n));
+ $('#cod').oninput=()=>{revisaOfi();const t=textoPlazo($('#cod').value.trim().toUpperCase().replace(/\s+/g,''));const d=$('#plazo');d.innerHTML=t;d.style.display=t?'':'none';
+  const g=grupoDe(codOficial($('#cod').value));if(CICLOS.includes(g)&&g!==st.cicloP)pintaHeroe(g)};
+ pintaHeroe(c);
+ if(mejorDe(ls.get('ipe_codigo','')))puesto(ls.get('ipe_codigo',''),mejorDe(ls.get('ipe_codigo','')),recien()).then(r=>{const d=$('#puesto');if(d)d.innerHTML=textoPuesto(r,mejorDe(ls.get('ipe_codigo','')))});
+ $('#ofi').onclick=()=>{
+  const c=codOficial($('#cod').value);
+  if(!RX_COD.test(c)){dialogo('Ese código no es de ningún grupo. Escríbelo tal cual te lo dio tu profe: curso, letras de tu grupo (HIG, IFC, ITE o STI), guion y tu número de lista. Por ejemplo: 1HIG-07.');$('#cod').classList.add('error');$('#cod').focus();return}
+  {const f=plazo(c);if(f&&new Date()>f){dialogo('El plazo de tu grupo ya ha terminado: la partida oficial no cuenta para nota. Puedes seguir entrenando en el entrenamiento de abajo.');return}}
+  empiezaOficial(c);
+ };
+ revisaOfi();
+}
+function pintaHeroe(c){
+ st.cicloP=c;const h=$('#heroe');if(h)h.style.setProperty('--fondoP',`url(${fondoDe(c)})`);
+ narra($('#narraP'),'En mi empresa estamos montando la sala de prevención: la mesa del comité, la matriz de riesgos, el armario con candado… Cada palabra que aciertes pone una pieza. ¿Me ayudas a completar la rueda?','piensa','',true,c,'prota');
+}
+
+/* ===== Presentación ===== */
+const PRECARGADAS=[];
+function precarga(items){for(const x of new Set(items.map(pista))){const i=new Image();i.src=x;PRECARGADAS.push(i)}}
+function presentaNivel(n,oficial){
+ parar();app.classList.remove('jugando');
+ const l=NIVELES[n-1],c=cicloArte(),items=ruedaPartida(c);precarga(items);st.prep=items;
+ const drama=l.drama.split('{lugar}').join(lugar(c)),lt=oficial?!!oficial.lento:lento(),seg=l.t0*(lt?2:1);
+ app.innerHTML=`<div class="intro">
+  <div class="marca">${oficial?'Partida oficial · ':''}Rueda completa · CE ${l.ce}</div>
+  <h1>${l.titulo}</h1>
+  <div class="escena-n" id="escenaN" style="--fondo:url(${fondoDe(c)})"><div class="drama" style="color:#fff">${drama}</div></div>
+  <div class="reglas"><b>Cómo se juega</b>
+  <ul class="cortas">
+   <li>${ico('mano')}<span><b>Lee la definición y toca la palabra.</b> «Con la C»: empieza por C. «Contiene la C»: la lleva dentro. En el ordenador, teclas 1 a 3.</span></li>
+   <li>${ico('paso')}<span>¿Dudas? <b>Paso</b> (tecla 4): la letra se queda amarilla y vuelve al final de la rueda.</span></li>
+   <li>${ico('arena')}<span><b>Un reloj de arena</b> para toda la rueda: ${Math.round(seg/60)} minutos. Cuando se acaba, lo que quede sin contestar no puntúa.</span></li>
+   <li>${ico('casa')}<span>Cada acierto pone una pieza en la sala de prevención. Con la rueda en verde, ¡en regla!</span></li>
+  </ul>
+  <details><summary>Puntos y estrellas</summary><ul>
+   <li>Acierto: <b>+100</b>; desde el 3.º seguido, <b>×2</b> («Paso» no corta la racha). Si contestas en menos de ${lt&&!oficial?'—':l.v+' s'}${lt&&!oficial?' (con más tiempo no hay rapidez)':''}, hasta <b>+20</b> más.</li>
+   <li>Fallo: <b>−50</b> y se corta la racha; la letra se queda en rojo y ves la palabra buena.</li>
+   <li>Estrellas por aciertos de ${l.N}: ★★★ con ${EST[n][0]}, ★★ con ${EST[n][1]} y ★ con ${EST[n][2]}.</li>
+  </ul></details></div>
+  <div class="btns"><button class="btn p" id="vamos">▶ ¡Gira la rueda!</button><button class="btn s" id="menu">${oficial?'Abandonar la partida oficial':'Volver al menú'}</button></div>
+ </div>`;
+ narra($('#escenaN'),'','neutro',drama);
+ $('#vamos').onclick=()=>empieza(oficial);
+ $('#menu').onclick=async()=>{if(oficial&&!(await dialogo('¿Seguro? El intento '+oficial.intento+' de '+INTENTOS+' ya está gastado y esta partida no contará para nota.',{si:'Sí, salir',no:'Seguir jugando'})))return;if(oficial)OFI_VIVA=false;portada()};
+}
+
+/* ===== Motor ===== */
+const W=360,H=640;
+const TUTO='rueda_tutorial';
+const tutoPendiente=()=>!ls.get(TUTO,'');
+function parar(){cancelAnimationFrame(raf);raf=0;if(st.obs)st.obs.disconnect();removeEventListener('keydown',tecla);
+ document.removeEventListener('visibilitychange',oculta);removeEventListener('blur',oculta);removeEventListener('pagehide',oculta);st.esperas=[]}
+function pantalla(oficial){
+ parar();
+ app.style.zoom='';app.style.maxWidth='';app.style.minHeight='';
+ app.classList.add('jugando');app.style.setProperty('--fondo',`url(${fondoSala()})`);
+ app.innerHTML=`<div class="juego">
+  <div class="hud" id="hud"><span class="pl m" id="hp">0 pts</span><span class="pl m" id="ha">0/25</span><span class="pl n racha" id="hr"></span>
+   <span class="ctl"><button type="button" class="pl m" id="bpa" aria-label="Pausa">${ico('pausa')}</button><button type="button" class="pl m" id="bso" aria-label="Quitar el sonido"></button></span></div>
+  <div class="marco" id="marco"><div class="lienzo" id="lienzo"><div class="esc" id="esc" style="--fondo:url(${fondoSala()})"></div></div></div>
+  <div class="sr" id="avisoSR" role="status" aria-live="polite"></div>
+  <div class="giro" aria-live="assertive"><span aria-hidden="true">↻</span>Gira el móvil: se juega en vertical</div>
+ </div>`;
+ st.obs=new ResizeObserver(ajusta);st.obs.observe($('#marco'));ajusta();
+ const suelta=(b,e)=>{if(e.detail)b.blur()};
+ $('#bpa').onclick=e=>{suelta(e.currentTarget,e);if(!reanuda())pausaManual()};
+ {const bs=$('#bso'),pinta=()=>{bs.innerHTML=ico(window.SILENCIO?'mudo':'altavoz');bs.setAttribute('aria-label',window.SILENCIO?'Poner el sonido':'Quitar el sonido')};
+  pinta();bs.onclick=e=>{suelta(bs,e);window.SILENCIO=!window.SILENCIO;ls.set('ipe_silencio',window.SILENCIO?'1':'0');pinta()}}
+ addEventListener('keydown',tecla);
+ document.addEventListener('visibilitychange',oculta);addEventListener('blur',oculta);addEventListener('pagehide',oculta);
+ if(!oficial)guardaAtras();
+ return $('#esc');
+}
+function ajusta(){
+ const m=$('#marco'),lz=$('#lienzo'),e=$('#esc');if(!m||!lz||!e)return;
+ const r=m.getBoundingClientRect();if(r.width<10||r.height<10)return;
+ const k=Math.min(r.width/W,r.height/H);
+ lz.style.width=Math.floor(W*k)+'px';lz.style.height=Math.floor(H*k)+'px';e.style.transform=`scale(${k})`;st.k=k;
+ {const h=$('#hud');if(h)h.style.maxWidth=Math.max(W*k,340)+'px'}
+}
+function decir(t){const s=$('#avisoSR');if(s)s.textContent=t}
+
+/* ---------- la maqueta: la sala de prevención, en plastilina (SVG). Cada acierto pone la pieza siguiente (orden o) ---------- */
+const C3=(a,b,c)=>`fill="${a}" stroke="${b}" stroke-width="${c||1.6}"`;
+const SILLA=(x,y,col,os,d)=>`<g class="pz" data-o="${d}"><rect x="${x}" y="${y}" width="16" height="9" rx="3" ${C3(col,os)}/><rect x="${x+1}" y="${y-11}" width="14" height="12" rx="4" ${C3(col,os)}/><path d="M${x+3} ${y+9}v7M${x+13} ${y+9}v7" stroke="${os}" stroke-width="2.6" stroke-linecap="round"/></g>`;
+const MAQUETA=`<svg viewBox="0 0 240 240" aria-hidden="true">
+ <defs>
+  <filter id="pla" x="-10%" y="-10%" width="120%" height="125%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/>
+   <feSpecularLighting in="b" surfaceScale="2.6" specularConstant=".5" specularExponent="16" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting>
+   <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".9" k4="0" result="l"/>
+   <feDropShadow dx="0" dy="1.6" stdDeviation="1.2" flood-color="#3a2200" flood-opacity=".38"/></filter>
+  <clipPath id="redondo"><circle cx="120" cy="120" r="116"/></clipPath>
+  <linearGradient id="gPared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf1dc"/><stop offset="1" stop-color="#ead8b4"/></linearGradient>
+  <linearGradient id="gSuelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98d55"/><stop offset="1" stop-color="#9c6536"/></linearGradient>
+ </defs>
+ <g clip-path="url(#redondo)" filter="url(#pla)">
+  <rect x="0" y="0" width="240" height="40" fill="#f4ead6"/>
+  <polygon points="0,0 36,30 36,140 0,200" fill="#e2cda4"/><polygon points="240,0 204,30 204,140 240,200" fill="#e2cda4"/>
+  <rect x="36" y="30" width="168" height="110" fill="url(#gPared)"/>
+  <polygon points="36,140 204,140 240,200 240,240 0,240 0,200" fill="url(#gSuelo)"/>
+  <path d="M36 140h168" stroke="#a7784a" stroke-width="3"/>
+  <path d="M18 170 h204 M8 196 h224" stroke="#8a5a30" stroke-width="1" opacity=".35"/>
+  <g class="pz" data-o="1"><rect x="44" y="42" width="42" height="36" rx="4" ${C3('#fffaf0','#b9a27c',2.4)}/><rect x="48" y="46" width="34" height="28" rx="2" fill="#a9dcf0"/><path d="M65 46v28M48 60h34" stroke="#fffaf0" stroke-width="3"/></g>
+  <g class="pz" data-o="2"><rect x="98" y="40" width="40" height="40" rx="4" ${C3('#fffaf0','#8a6a48',2)}/>
+   <rect x="102" y="44" width="10" height="10" rx="2" fill="#f2c94c"/><rect x="113" y="44" width="10" height="10" rx="2" fill="#f2994a"/><rect x="124" y="44" width="10" height="10" rx="2" fill="#d33a1f"/>
+   <rect x="102" y="55" width="10" height="10" rx="2" fill="#6fcf97"/><rect x="113" y="55" width="10" height="10" rx="2" fill="#f2c94c"/><rect x="124" y="55" width="10" height="10" rx="2" fill="#f2994a"/>
+   <rect x="102" y="66" width="10" height="10" rx="2" fill="#27ae60"/><rect x="113" y="66" width="10" height="10" rx="2" fill="#6fcf97"/><rect x="124" y="66" width="10" height="10" rx="2" fill="#f2c94c"/></g>
+  <g class="pz" data-o="20"><rect x="100" y="86" width="36" height="22" rx="3" ${C3('#fff4d0','#b08a3c',2)}/><path d="M106 93h18M106 99h12" stroke="#b08a3c" stroke-width="2" stroke-linecap="round"/><circle cx="128" cy="100" r="5" fill="#ff5900"/></g>
+  <g class="pz" data-o="4"><circle cx="152" cy="50" r="10" ${C3('#fffaf0','#3d2a17',2.2)}/><path d="M152 44v6l4 3" stroke="#3d2a17" stroke-width="2" stroke-linecap="round" fill="none"/></g>
+  <g class="pz" data-o="5"><rect x="142" y="66" width="24" height="28" rx="3" ${C3('#c8915a','#8a5a30',2)}/><rect x="146" y="70" width="8" height="10" fill="#fffaf0"/><rect x="156" y="72" width="7" height="8" fill="#fcd100"/><rect x="147" y="82" width="14" height="8" fill="#b8e0c8"/></g>
+  <g class="pz" data-o="19"><polygon points="10,48 30,54 30,80 10,76" ${C3('#fffaf0','#8a6a48',1.6)}/><polygon points="10,48 30,54 30,60 10,55" fill="#d33a1f"/><path d="M14 64l12 3M14 70l12 3" stroke="#8a6a48" stroke-width="1.6"/></g>
+  <g class="pz" data-o="0"><rect x="172" y="70" width="26" height="70" rx="3" ${C3('#8a5a35','#5c3a1e',2.2)}/><rect x="176" y="76" width="18" height="24" rx="2" fill="#a06a40"/><circle cx="193" cy="108" r="2.6" fill="#fcd100"/></g>
+  <g class="pz" data-o="12"><rect x="42" y="88" width="48" height="50" rx="3" ${C3('#b57a45','#7a4e28',2)}/><path d="M44 104h44M44 120h44" stroke="#7a4e28" stroke-width="3"/></g>
+  <g class="pz" data-o="13"><rect x="46" y="90" width="7" height="13" rx="1.5" fill="#0d6b4f"/><rect x="54" y="91" width="7" height="12" rx="1.5" fill="#ff5900"/><rect x="62" y="90" width="7" height="13" rx="1.5" fill="#fcd100"/><rect x="47" y="106" width="7" height="13" rx="1.5" fill="#2d6cdf"/><rect x="55" y="106" width="7" height="13" rx="1.5" fill="#0d6b4f"/><rect x="72" y="124" width="14" height="13" rx="2" fill="#fffaf0" stroke="#b9a27c"/></g>
+  <g class="pz" data-o="21"><path d="M120 0v16" stroke="#5c3a1e" stroke-width="2"/><path d="M106 26q14-16 28 0z" ${C3('#0d6b4f','#06402a',1.6)}/><circle cx="120" cy="28" r="3" fill="#fff3a0"/></g>
+  <g class="pz" data-o="23"><ellipse cx="120" cy="178" rx="70" ry="20" ${C3('#5aa77f','#3c7a5a',2)}/><ellipse cx="120" cy="178" rx="56" ry="14" fill="none" stroke="#fcd100" stroke-width="2" stroke-dasharray="5 4"/></g>
+  <g class="pz" data-o="10"><rect x="8" y="98" width="26" height="80" rx="3" ${C3('#7f94a6','#51667a',2)}/><path d="M10 124h22M10 150h22" stroke="#51667a" stroke-width="2"/><rect x="17" y="110" width="8" height="3" rx="1.5" fill="#dfe6ec"/><rect x="17" y="136" width="8" height="3" rx="1.5" fill="#dfe6ec"/><rect x="17" y="162" width="8" height="3" rx="1.5" fill="#dfe6ec"/></g>
+  <g class="pz" data-o="11"><path d="M17 118v-5a4 4 0 0 1 8 0v5" fill="none" stroke="#6b6b6b" stroke-width="2.4"/><rect x="14" y="117" width="14" height="11" rx="2.5" ${C3('#fcd100','#b08a00',1.4)}/></g>
+  ${SILLA(56,148,'#0d6b4f','#06402a',6)}${SILLA(168,148,'#ff5900','#a83a00',7)}
+  <g class="pz" data-o="14"><rect x="76" y="160" width="88" height="14" rx="6" ${C3('#a86a3a','#6e4220',2.2)}/><path d="M84 174v14M156 174v14" stroke="#6e4220" stroke-width="5" stroke-linecap="round"/></g>
+  <g class="pz" data-o="15"><rect x="96" y="152" width="22" height="14" rx="2" ${C3('#fffaf0','#b9a27c',1.4)}/><rect x="96" y="152" width="22" height="4" fill="#0d6b4f"/><path d="M99 160h14M99 163h10" stroke="#b9a27c" stroke-width="1.4"/></g>
+  <g class="pz" data-o="24"><rect x="128" y="146" width="24" height="15" rx="2" ${C3('#3d4a52','#20292e',1.6)}/><rect x="131" y="149" width="18" height="10" fill="#8fd3f0"/><rect x="124" y="160" width="32" height="5" rx="2" fill="#5b6b70"/></g>
+  ${SILLA(56,176,'#0d6b4f','#06402a',8)}${SILLA(168,176,'#ff5900','#a83a00',9)}
+  <g class="pz" data-o="16"><path d="M214 92v84" stroke="#7a4e28" stroke-width="4" stroke-linecap="round"/><path d="M204 182h20" stroke="#7a4e28" stroke-width="5" stroke-linecap="round"/><path d="M206 96l8-4 8 4" stroke="#7a4e28" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <g class="pz" data-o="17"><path d="M203 94a11 9 0 0 1 22 0z" ${C3('#fcd100','#b08a00',1.6)}/><rect x="201" y="92" width="26" height="4" rx="2" fill="#e6be00"/></g>
+  <g class="pz" data-o="18"><path d="M205 108h18l2 26h-22z" ${C3('#ff8a00','#b35c00',1.6)}/><path d="M204 118h20M204 126h20" stroke="#e8f0f0" stroke-width="3"/></g>
+  <g class="pz" data-o="22"><path d="M22 190h18l-3 22h-12z" ${C3('#5b6b70','#3a474c',1.6)}/><path d="M24 196h14" stroke="#3a474c" stroke-width="1.4"/></g>
+  <g class="pz" data-o="3"><path d="M196 214h20l-3 18h-14z" ${C3('#c2573a','#8a3a24',1.6)}/><path d="M206 214c-2-12-10-16-14-16 6 4 8 10 8 16M206 214c0-14 6-20 12-22-4 6-6 14-6 22M206 214c-6-10-2-22 0-26 2 6 2 16 0 26" fill="#2f9a5b" stroke="#1d6b3d" stroke-width="1.2"/></g>
+ </g>
+</svg>`;
+/* las 25 piezas, en el orden en que salen (o = 0 a 24) y lo que son, para el lector de pantalla */
+const PIEZAS=['la puerta','la ventana','la matriz de riesgos','una planta','el reloj','el tablón de avisos','una silla verde de la plantilla','una silla naranja de la empresa','otra silla verde','otra silla naranja',
+ 'el armario de los reconocimientos','su candado','la estantería','las carpetas del plan','la mesa del comité','el plan de prevención','el perchero de los EPI','el casco','el chaleco','el calendario','el diploma de formación','la lámpara','la papelera','la alfombra','el ordenador'];
+function pintaMaqueta(){
+ const m=$('#maq');if(!m)return;m.innerHTML=MAQUETA;
+ m.querySelectorAll('.pz').forEach(g=>g.classList.add('fantasma'));
+}
+function ponPieza(){
+ const o=st.piezas++,g=document.querySelector(`#maq .pz[data-o="${o}"]`);if(!g)return;
+ g.classList.remove('fantasma');if(!MOV_REDUCIDO){g.classList.remove('puesta');void g.getBBox();g.classList.add('puesta')}
+}
+
+/* ---------- el reloj de arena (SVG de plastilina): q = arena que queda arriba (1 a 0) ---------- */
+const ARENA=`<svg viewBox="0 0 42 66" aria-hidden="true">
+ <defs><clipPath id="arA"><path d="M9 8h24c0 10-8 15-10.4 25h-3.2C17 23 9 18 9 8z"/></clipPath><clipPath id="arB"><path d="M19.4 33h3.2C25 43 33 48 33 58H9c0-10 8-15 10.4-25z"/></clipPath>
+  <linearGradient id="arG" x1="0" x2="1"><stop offset="0" stop-color="#f7cf6a"/><stop offset=".5" stop-color="#f2b84b"/><stop offset="1" stop-color="#d9952e"/></linearGradient></defs>
+ <path d="M9 8h24c0 10-8 15-10.4 25C25 43 33 48 33 58H9c0-10 8-15 10.4-25C17 23 9 18 9 8z" fill="rgba(230,245,255,.35)" stroke="#fffaf0" stroke-width="2.4" stroke-linejoin="round"/>
+ <rect id="arArr" x="0" y="8" width="42" height="25" fill="url(#arG)" clip-path="url(#arA)"/>
+ <rect id="arAba" x="0" y="58" width="42" height="0" fill="url(#arG)" clip-path="url(#arB)"/>
+ <path id="arHilo" d="M21 33v24" stroke="#f2b84b" stroke-width="1.6" stroke-dasharray="2 2"/>
+ <path d="M12 12c1 6 4 9 6 12" stroke="#fff" stroke-width="1.6" opacity=".7" fill="none" stroke-linecap="round"/>
+ <rect x="3" y="1" width="36" height="8" rx="4" fill="#9c6536" stroke="#6e4220" stroke-width="1.6"/><rect x="3" y="57" width="36" height="8" rx="4" fill="#9c6536" stroke="#6e4220" stroke-width="1.6"/>
+ <path d="M6 9v48M36 9v48" stroke="#7a4e28" stroke-width="2.6" stroke-linecap="round"/>
+</svg>`;
+function pintaArena(q,corre){
+ const a=$('#arArr'),b=$('#arAba'),h=$('#arHilo');if(!a)return;
+ const qa=(Math.ceil(q*200)/200);if(st.qPint===qa&&st.hPint===corre)return;st.qPint=qa;st.hPint=corre;
+ const arr=25*Math.sqrt(qa),aba=25*Math.sqrt(1-qa);
+ a.setAttribute('y',(33-arr).toFixed(2));a.setAttribute('height',arr.toFixed(2));
+ b.setAttribute('y',(58-aba).toFixed(2));b.setAttribute('height',aba.toFixed(2));
+ h.style.display=corre&&qa>0?'':'none';
+ const z=$('#arena');if(z){const poca=qa<.15&&qa>0;if(poca!==z.classList.contains('poca'))z.classList.toggle('poca',poca)}
+}
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+/* estado nuevo */
+function nuevoEstado(oficial,items){
+ const l=NIVELES[0],lt=oficial?!!oficial.lento:lento();
+ st=Object.assign({l,n:1,c:cicloArte(),lento:lt,oficial:oficial||null,items,pos:-1,cola:items.map((e,i)=>i),marca:items.map(()=>0),vuelta:1,
+  pts:0,aciertos:0,dec:0,racha:0,maxR:0,fallos:[],piezas:0,tj:0,te:0,arena:l.t0*(lt?2:1),gastada:0,t:performance.now(),pausa:false,fin:false,obs:st.obs,k:st.k,esperas:[],tDec:0,
+  tuto:!oficial&&tutoPendiente()});
+}
+function arranca(){st.inicio=performance.now();raf=requestAnimationFrame(bucle);if(MQ_GIRO.matches)pausaManual()}
+/* puntos de un acierto: racha ×2 desde el 3.º seguido y rapidez hasta +20 (contada desde que sale la letra) */
+function puntosAcierto(){
+ st.racha++;st.maxR=Math.max(st.maxR,st.racha);const s=Math.max(0,st.tj-st.tDec-.3),v=st.l.v,x=st.racha>=3?2:1;
+ const rap=!st.fPausa&&(!st.lento||st.oficial)&&!st.tutoLetra&&s<v?Math.round(PUNTOS.rapido*(1-s/v)):0;
+ return {p:PUNTOS.acierto*x+rap,x};
+}
+function suma(p){st.pts+=p;hud()}
+function hud(){
+ const e=(id,t)=>{const x=document.getElementById(id);if(x&&x.textContent!==t)x.textContent=t};
+ e('hp',String(st.pts).replace('-','−')+' pts');e('ha',st.aciertos+'/'+st.items.length);
+ const r=$('#hr');if(r){const si=st.racha>=3;if(si!==r.classList.contains('si'))r.classList.toggle('si',si);if(si)r.innerHTML=ico('racha')+' ×2'}
+}
+function flota(t,pos,mal){
+ const e=$('#esc');if(!e)return;const d=document.createElement('div');d.className='flota'+(mal?' mal':'');d.textContent=t;d.style.left=(pos.x-30)+'px';d.style.top=(pos.y-40)+'px';e.appendChild(d);
+ d.animate([{transform:'translateY(0) scale(.7)'},{transform:'translateY(-12px) scale(1.1)',opacity:1,offset:.25},{transform:'translateY(-46px) scale(1)',opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>d.remove();
+}
+function aviso(t,sub,ms){
+ const e=$('#esc');if(!e)return;let a=$('#avisoC');if(a)a.remove();
+ a=document.createElement('div');a.id='avisoC';a.className='aviso-c';a.innerHTML=t+(sub?`<small>${sub}</small>`:'');e.appendChild(a);
+ a.animate([{transform:'translate(-50%,-50%) scale(.6)'},{transform:'translate(-50%,-50%) scale(1.08)',offset:.2},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.8},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],{duration:ms||1200}).onfinish=()=>a.remove();
+}
+/* la palabra buena, en una placa sobre la maqueta; con «Más tiempo para leer», hasta pulsar «Seguir» */
+function solucion(tit,txt,bien,ms){
+ quitaSol();const e=$('#esc');if(!e)return;
+ const d=document.createElement('div');d.id='sol';d.className='sol'+(bien?' bien':'');d.innerHTML=`${txt}<span class="tit">${tit}</span>`;e.appendChild(d);
+ if(!MOV_REDUCIDO)d.animate([{transform:'scale(.9)',opacity:.3},{transform:'none',opacity:1}],{duration:160});
+ if(!bien&&!st.lento)st.leeHasta=st.te+ms/1000;
+ st.tSol=espera(()=>{if(d.isConnected&&!st.alFallo)d.remove()},ms);
+}
+function quitaSol(){const d=$('#sol');if(d)d.remove();quita(st.tSol)}
+function trasFallo(fn,ms){
+ if(!st.lento){st.tSig=espera(fn,ms);return}
+ quita(st.tSol);st.alFallo=fn;st.leeHasta=1e9;const d=$('#sol');
+ if(d){const b=document.createElement('button');b.type='button';b.className='pl v seguir';b.textContent='Seguir ▶';b.onclick=e=>{e.stopPropagation();seguirFallo()};d.appendChild(b);b.focus({preventScroll:true})}
+ else{st.alFallo=null;st.leeHasta=0;st.tSig=espera(fn,ms)}
+}
+function seguirFallo(){const fn=st.alFallo;if(!fn||st.pausa)return;st.alFallo=null;st.leeHasta=0;quitaSol();fn()}
+/* esperas en tiempo de juego: con la pausa se paran */
+function espera(fn,ms){const e={at:(st.te||0)+ms/1000,fn};(st.esperas||(st.esperas=[])).push(e);return e}
+function quita(e){if(e&&st.esperas)st.esperas=st.esperas.filter(x=>x!==e)}
+function bucle(t){
+ raf=requestAnimationFrame(bucle);
+ const dt=Math.min(.25,Math.max(0,(t-st.t)/1000));st.t=t;
+ if(st.pausa)return;
+ st.te=(st.te||0)+dt;
+ if(st.esperas&&st.esperas.length){const ya=st.esperas.filter(e=>e.at<=st.te);if(ya.length){st.esperas=st.esperas.filter(e=>e.at>st.te);ya.forEach(e=>e.fn())}}
+ if(st.fin)return;
+ st.tj+=dt;
+ /* la arena corre siempre, salvo en la pausa, mientras se lee la palabra buena tras un fallo y antes de la primera respuesta del tutorial */
+ const corre=!st.tuto&&st.te>=(st.leeHasta||0);
+ if(corre){const antes=st.arena-st.gastada;st.gastada+=dt;const r=st.arena-st.gastada;
+  if(r<=10&&Math.ceil(r)!==Math.ceil(antes)&&r>0){sfx('tic');if(r<=5)vibrar(8)}
+  }
+ else st.tDec+=dt;   // tampoco cuenta para la rapidez
+ const r=Math.max(0,st.arena-st.gastada);
+ pintaArena(r/st.arena,corre);
+ {const tx=$('#tiempo'),s=mmss(r);if(tx&&tx.textContent!==s)tx.textContent=s}
+ if(r<=0)sinArena();
+}
+const empieza=oficial=>empiezaRueda(oficial);
+
+/* ---------- la rueda ---------- */
+const CX=180,CY=160,RR=132;
+const posLetra=i=>{const a=-Math.PI/2+i*2*Math.PI/25;return {x:CX+RR*Math.cos(a),y:CY+RR*Math.sin(a)}};
+function empiezaRueda(oficial){
+ const esc=pantalla(oficial);
+ nuevoEstado(oficial,st.prep||ruedaPartida(cicloArte()));st.prep=null;
+ esc.insertAdjacentHTML('beforeend',`<div class="disco"></div><div class="maq" id="maq"></div>
+  ${st.items.map((e,i)=>{const p=posLetra(i);return `<div class="tok" id="t${i}" style="left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px">${e.l}</div>`}).join('')}
+  <div class="arena" id="arena">${ARENA}</div><div class="pl m tiempo" id="tiempo">${mmss(st.arena)}</div><div class="pl y vuelta" id="vuelta">1.ª vuelta</div>
+  <div class="pl c defi" id="defi"></div><div class="ops" id="ops"></div>
+  <button type="button" class="pl y paso" id="paso">Paso<small>(vuelve al final)</small></button>`);
+ pintaMaqueta();
+ $('#paso').onclick=e=>{e.stopPropagation();paso()};
+ siguiente();arranca();
+ if(st.tuto){const g=document.createElement('div');g.className='guia';g.id='guia';
+  g.innerHTML='<b>Así se juega</b><br>Lee la definición de abajo y toca la palabra que le corresponde. Si dudas, <b>Paso</b>: la letra vuelve al final.<br>La arena empieza a caer cuando contestes la primera.';esc.appendChild(g)}
+}
+function siguiente(){
+ if(st.fin)return;
+ st.ocupada=false;quitaSol();
+ if(!st.cola.length){st.vivo=false;return terminaRueda(true)}
+ const i=st.cola.shift();if(st.pos>=0&&i<st.pos&&st.marca.some(m=>m===3)){st.vuelta++;const v=$('#vuelta');if(v){v.textContent=st.vuelta+'.ª vuelta';v.classList.remove('marca');void v.offsetWidth;sfx('barrido')}}
+ st.pos=i;const e=st.items[i];st.e=e;st.ops=baraja([e.r].concat(e.no));
+ document.querySelectorAll('.tok.ahora').forEach(t=>t.classList.remove('ahora'));{const t=$('#t'+i);if(t)t.classList.add('ahora')}
+ const modo=modoDe(e),d=$('#defi');d.classList.remove('entra');void d.offsetWidth;d.classList.add('entra');
+ d.innerHTML=`<div class="pista"><img src="${pista(e)}" alt="" class="${esFoto(e)?'foto':'obj'}"></div><div class="txt"><div class="cab">${modo}<span class="tok">${e.l}</span></div><div class="d${e.d.length>118?' larga':''}">${e.d}</div></div>`;
+ const o=$('#ops');o.innerHTML=st.ops.map((w,j)=>`<button type="button" class="pl c" data-j="${j}"><b>${j+1}</b>${w}</button>`).join('');
+ o.querySelectorAll('.pl').forEach(b=>b.onclick=ev=>{ev.stopPropagation();elige(+b.dataset.j)});
+ $('#paso').disabled=false;
+ st.tDec=st.tj;st.fPausa=false;st.tLlega=performance.now();st.vivo=true;st.tutoLetra=st.tuto;hud();
+ decir(`${modo} ${e.l}: ${e.d} Opciones: ${st.ops.map((w,j)=>(j+1)+', '+w).join('; ')}. O paso.`);
+}
+function marcaLetra(i,cl){const t=$('#t'+i);if(!t)return;t.classList.remove('ahora','pa','ok','ko','marca');void t.offsetWidth;if(cl)t.classList.add(cl);t.classList.add('marca')}
+function finTuto(){if(!st.tuto)return;st.tuto=false;ls.set(TUTO,'1');const g=$('#guia');if(g)g.remove();setTimeout(()=>{if(!st.fin)aviso('¡Cae la arena!','',900)},700)}
+function elige(j){
+ if(st.ocupada||st.pausa||st.fin||!st.e)return;
+ st.ocupada=true;st.vivo=false;const e=st.e,i=st.pos,ok=st.ops[j]===e.r,bs=[...document.querySelectorAll('#ops .pl')];
+ bs.forEach((b,k)=>{b.disabled=true;b.classList.add(k===j?(ok?'bien':'malo'):st.ops[k]===e.r?'era':'apagada')});$('#paso').disabled=true;
+ const p=posLetra(i);st.dec++;
+ if(ok){st.aciertos++;st.marca[i]=1;const {p:pt,x}=puntosAcierto();suma(pt);sfx('acierto',Math.min(st.racha-1,9));vibrar(12);flota('+'+pt+(x>1?' ×2':''),{x:Math.min(300,Math.max(60,p.x)),y:p.y+10},false);
+  marcaLetra(i,'ok');ponPieza();if(st.racha===3)aviso('¡Racha!','cada acierto vale el doble',900);
+  decir('Correcto: '+e.r+'. Se coloca '+(PIEZAS[st.piezas-1]||'una pieza')+'.');finTuto();st.tSig=espera(siguiente,560);return}
+ st.marca[i]=2;st.racha=0;suma(PUNTOS.fallo);flota('−50',{x:Math.min(300,Math.max(60,p.x)),y:p.y+10},true);sfx('fallo');vibrar([30,40,30]);sacudir(bs[j],8);marcaLetra(i,'ko');
+ st.fallos.push({e,s:'Elegiste «'+st.ops[j]+'»'});
+ solucion('«'+e.r+'»','Era',false,1500);decir('No. Era '+e.r+'.');finTuto();
+ trasFallo(siguiente,1500);
+}
+function paso(){
+ if(st.ocupada||st.pausa||st.fin||!st.e)return;
+ const i=st.pos;st.marca[i]=3;st.cola.push(i);marcaLetra(i,'pa');sfx('barrido');vibrar(6);
+ decir('Paso. La '+st.e.l+' vuelve al final.');finTuto();
+ if(st.cola.length===1){aviso('Solo queda la '+st.e.l,'',900)}
+ st.ocupada=true;st.vivo=false;st.tSig=espera(siguiente,220);
+}
+/* se acaba la arena: lo que queda sin contestar no puntúa (va al repaso) */
+function sinArena(){
+ if(st.fin||st.sinArena)return;st.sinArena=true;st.vivo=false;st.ocupada=true;quitaSol();st.alFallo=null;
+ for(const i of new Set([st.pos].concat(st.cola)))if(st.marca[i]===0||st.marca[i]===3){st.fallos.push({e:st.items[i],s:'Sin contestar: se acabó la arena'});st.marca[i]=4;marcaLetra(i,'')}
+ st.cola=[];sfx('alarma');aviso('¡Se acabó la arena!',`${st.aciertos} de ${st.l.N}`,1300);
+ st.tSig=espera(()=>terminaRueda(false),1350);
+}
+function terminaRueda(completa){
+ if(st.fin)return;st.fin=true;st.vivo=false;st.pts=Math.max(0,st.pts);quitaSol();
+ document.querySelectorAll('.tok.ahora').forEach(t=>t.classList.remove('ahora'));
+ const est=estrellas(st.aciertos,st.n);
+ if(st.oficial){registraNivel(est);st.oficial.envio=enviaOficial(st.oficial)}
+ const s=document.createElement('div');s.className='sello';s.innerHTML=`<span>${est===3?'EN<br>REGLA':completa?'CASI EN<br>REGLA':'SIN<br>TERMINAR'}</span>`;$('#esc').appendChild(s);
+ s.animate([{transform:'rotate(-14deg) scale(2.4)',opacity:0},{transform:'rotate(-14deg) scale(.94)',opacity:1,offset:.7},{transform:'rotate(-14deg) scale(1)',opacity:1}],{duration:MOV_REDUCIDO?1:320,fill:'forwards'});
+ sfx('golpe');
+ if(est===3){sfx('fanfarria');vibrar([30,50,30,50,60])}else sfx('premio');
+ setTimeout(()=>final(est),1500);
+}
+
+/* ---------- pausa sin atajos (como en los otros juegos): la 1.ª pausa deja la letra igual, sin rapidez; desde la 2.ª, al seguir,
+   la letra a la vista cuenta como «sin responder» (ni acierto ni −50, corta la racha, se queda en rojo y va al repaso) ---------- */
+function enPausa(){
+ st.sinRap=false;if(!st.vivo||st.ocupada||st.tuto||st.fin)return;
+ st.fPausa=st.sinRap=true;
+ if(st.pausaGratis)st.saltaAlSeguir=true;else st.pausaGratis=true;
+}
+function sinResponder(){
+ st.saltaAlSeguir=false;if(!st.vivo||st.ocupada||st.fin)return;st.ocupada=true;st.vivo=false;
+ const e=st.e,i=st.pos;st.marca[i]=2;st.racha=0;st.dec++;marcaLetra(i,'ko');hud();
+ document.querySelectorAll('#ops .pl').forEach((b,k)=>{b.disabled=true;b.classList.add(st.ops[k]===e.r?'era':'apagada')});
+ st.fallos.push({e,s:'Sin responder (pausa)'});
+ solucion('«'+e.r+'»','Sin responder (pausa): solo la primera pausa es gratis. Era',false,1600);trasFallo(siguiente,1600);
+}
+
+/* ===== Teclado, pausa, giro y «atrás» ===== */
+function tecla(e){
+ if(e.key==='p'||e.key==='P'||e.key==='Escape'){e.preventDefault();if(!reanuda())pausaManual();return}
+ if(document.getElementById('velo')){if(e.key===' '){e.preventDefault();reanuda()}return}
+ if(st.alFallo){if(!e.repeat&&/^( |Enter)$/.test(e.key)){e.preventDefault();seguirFallo()}return}
+ if(e.target&&e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+ if(e.repeat||performance.now()-(st.tLlega||0)<150)return;   // la tecla dejada pulsada no decide a ciegas la letra siguiente
+ if(/^[1-3]$/.test(e.key)){e.preventDefault();elige(+e.key-1)}
+ else if(e.key==='4'){e.preventDefault();paso()}
+}
+const jugando=()=>app.classList.contains('jugando')&&!!$('#marco');
+function oculta(e){if(!(document.hidden||e&&(e.type==='blur'||e.type==='pagehide'))||!jugando())return;if(!st.fin)pausa(true)}
+function pausaManual(){if(!jugando()||document.getElementById('velo')||st.fin)return;pausa(true)}
+function reanuda(){const v=document.getElementById('velo');if(!v)return false;v.remove();const f=st.alSeguir;st.alSeguir=null;if(f)f();return true}
+function pausa(si){
+ if(si){if(st.pausa)return;st.pausa=true;enPausa();app.classList.add('pausado');document.getAnimations&&document.getAnimations().forEach(a=>{try{a.pause()}catch(x){}});menuPausa(()=>pausa(false))}
+ else{st.pausa=false;app.classList.remove('pausado');document.getAnimations&&document.getAnimations().forEach(a=>{try{a.play()}catch(x){}});const v=document.getElementById('velo');if(v)v.remove();st.alSeguir=null;st.t=performance.now();if(st.saltaAlSeguir)sinResponder()}
+}
+function menuPausa(alSeguir){
+ const m=$('#marco');if(!m)return;const of=st.oficial;
+ const d=document.createElement('div');d.id='velo';d.className='tarjeta tapa';
+ d.innerHTML=`<div class="ficha" role="dialog" aria-modal="true" aria-labelledby="veloT" style="text-align:center"><div class="eti" id="veloT">Pausa</div><div class="caso">La arena está parada y el juego, tapado.${st.saltaAlSeguir?' Al seguir, la letra que tenías a la vista contará como sin responder: solo la primera pausa es gratis.':st.sinRap?' Es tu pausa gratis: la letra te espera igual, pero ya no suma rapidez.':''}</div>
+  <div class="btns" style="margin-top:6px"><button type="button" class="btn p" data-pausa="sigue">▶ Seguir</button><button type="button" class="btn s" data-pausa="sal">Salir al menú</button></div>
+  ${of?`<p class="libro" style="margin:10px 0 0">Si sales, el intento ${of.intento} de ${INTENTOS} cuenta como jugado y no contará para nota.</p>`:''}</div>`;
+ m.appendChild(d);st.alSeguir=alSeguir;
+ const b=d.querySelector('[data-pausa="sigue"]');b.onclick=reanuda;d.querySelector('[data-pausa="sal"]').onclick=salirPartida;b.focus({preventScroll:true});
+ d.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const bs=[...d.querySelectorAll('button')],i=bs.indexOf(document.activeElement);e.preventDefault();bs[(i+(e.shiftKey?-1:1)+bs.length)%bs.length].focus()});
+}
+async function salirPartida(){
+ const of=st.oficial;
+ if(of&&!(await dialogo('¿Seguro? El intento '+of.intento+' de '+INTENTOS+' ya está gastado y esta partida no contará para nota.',{si:'Sí, salir',no:'Seguir jugando'})))return;
+ if(of)OFI_VIVA=false;
+ st.fin=true;app.classList.remove('pausado');portada();
+}
+const MQ_GIRO=matchMedia('(orientation:landscape) and (max-height:500px) and (pointer:coarse)');
+{const f=()=>{if(MQ_GIRO.matches)pausaManual()};MQ_GIRO.addEventListener?MQ_GIRO.addEventListener('change',f):MQ_GIRO.addListener(f)}
+const PAUSA_JUEGO=()=>oculta({type:'blur'});
+function guardaAtras(){try{if(!history.state||!history.state.rueda)history.pushState({rueda:1},'')}catch(e){}}
+addEventListener('popstate',()=>{if(typeof OFI_VIVA!=='undefined'&&OFI_VIVA)return;if(jugando()){guardaAtras();oculta({type:'blur'})}});
+
+/* ===== Final ===== */
+function faltan(a,n){const e=EST[n],m=a>=e[1]?e[0]:a>=e[2]?e[1]:e[2],f=m-a;return `Te ${f===1?'faltó 1 acierto':'faltaron '+f+' aciertos'} para ${'★'.repeat(estrellas(m,n))}`}
+function cierreRueda(est){
+ const clave='La clave: delegados desde 6 personas y comité desde 50; asunción personal hasta 10 (o 25 con un centro); servicio propio con más de 500 (o 250 en el anexo I); cinco fases; y la vigilancia de la salud, voluntaria, gratuita y confidencial.';
+ return {3:'¡En regla! La sala de prevención está completa: no se te ha escapado ni una palabra.',2:'Muy bien: casi todo en regla. Repasa las letras rojas y a por las tres estrellas.',
+  1:'Vas cogiendo las palabras de la unidad, pero hay que mirar otra vez varias. '+clave,0:'Hoy la rueda se nos ha torcido. Repasa la unidad y vuelve a girarla. '+clave}[est];
+}
+const repasoLibro=e=>e.ap==='glosario'?libro(3,'glosario','«Palabras del oficio»'):libro(e.ud||3,e.ap,e.txt);
+function final(est){
+ parar();app.classList.remove('jugando','pausado');
+ const l=st.l,antes=rec(st.n);guarda(st.n,st.pts);
+ if(est===3)confeti(['#004230','#ff5900','#fcd100','#2f8a5b'],70);
+ app.innerHTML=`<div class="final">
+  <div class="marca" id="finT" tabindex="-1">${l.titulo}</div>
+  <div class="estrellas" role="img" aria-label="${est} de 3 estrellas">${'★'.repeat(est)}${'☆'.repeat(3-est)}</div>
+  <div class="gran">${st.pts}</div><div>puntos · ${st.aciertos} de ${l.N} aciertos · ${st.piezas} piezas en la sala</div>
+  <div class="resumen" aria-hidden="true">${st.items.map((e,i)=>`<span class="${st.marca[i]===1?'ok':st.marca[i]===2?'ko':''}">${e.l}</span>`).join('')}</div>
+  ${est<3?`<div class="falta">${faltan(st.aciertos,st.n)}${st.maxR>1?` · Mejor racha: ${st.maxR}`:''}</div>`:''}
+  ${st.pts>antes?'<p style="color:var(--ok);font-weight:700">¡Nuevo récord!</p>':''}
+  ${hayElenco()?`<div class="escena-n" id="escenaF" style="--fondo:url(${fondoDe()})"></div>`:''}
+  ${st.fallos.length?`<div class="fallos"><h2 class="serif" style="color:var(--verde);font-size:19px;margin:8px 0">Repasa</h2>${st.fallos.map(f=>`<div class="fallo"><img src="${pista(f.e)}" alt=""><div>${modoDe(f.e)} ${f.e.l} <small>· ${f.s}</small><b>${f.e.r}</b><small>${f.e.d} ${repasoLibro(f.e)}</small></div></div>`).join('')}</div>`:''}
+  ${st.oficial?bloqueOficial(est):''}
+  <div class="btns" ${st.oficial?'style="display:none"':''}><button class="btn p" id="otra">Girar otra rueda</button><button class="btn s" id="menu">Volver al menú</button></div>
+ </div>`;
+ narra($('#escenaF'),cierreRueda(est),est>=2?'bien':est===1?'piensa':'mal');
+ {const t=$('#finT');if(t)t.focus({preventScroll:true})}
+ if(st.oficial)return finOficial();
+ $('#otra').onclick=()=>presentaNivel(1);
+ $('#menu').onclick=portada;
+}
+function confeti(cols,n){if(MOV_REDUCIDO)return;for(let k=0;k<n;k++){const c=document.createElement('i');c.className='confeti';c.style.left=Math.random()*100+'vw';c.style.background=cols[k%cols.length];c.style.animationDuration=(1.4+Math.random()*1.5)+'s';c.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}}
+/* la duración es el tiempo de juego (st.tj: sin pausas) */
+function registraNivel(est){
+ const o=st.oficial;if(!o||o.niveles[0])return;
+ o.est[0]=est;o.pts+=st.pts;
+ o.niveles[0]={p:st.pts,s:Math.round(st.tj),a:st.aciertos};
+ o.fallos=o.fallos.concat(st.fallos.map(f=>`N1 ${f.e.l}: ${f.e.r}`));
+}
+function enviaOficial(o){
+ const antes=mejorDe(o.codigo);
+ return envia({codigo:o.codigo,intento:o.intento,ref:o.ref,fallos:o.fallos,est:o.est,niveles:o.niveles,puntos:o.pts,extra:extraDe(mediaEst(o.est))}).then(ok=>{
+  const mejor=ok==='rechazado'?antes:Math.max(antes,o.pts);
+  if(ok!=='rechazado'){ponMejor(o.codigo,mejor);if(!antes)ls.set('rueda_primer_envio',Date.now())}
+  return {ok,mejor};
+ });
+}
+function bloqueOficial(est){
+ const o=st.oficial;registraNivel(est);const m=mediaEst(o.est);
+ return `<div class="aviso-of"><b>Partida oficial terminada · ${o.pts} puntos</b><br>Estrellas: ${'★'.repeat(est)+'☆'.repeat(3-est)}<br>Subida de nota: <b>+${extraDe(m)}</b> en los criterios f), g) y h) del RA2 (cuenta tu mejor intento)<div id="envio">Enviando resultado…</div></div><div class="aviso-of" id="puesto">Consultando tu puesto en la clasificación…</div><div class="btns"><button class="btn p" id="ofmenu">Volver al menú</button></div>`;
+}
+function finOficial(){
+ const o=st.oficial;
+ $('#ofmenu').onclick=portada;
+ (o.envio||(o.envio=enviaOficial(o))).then(({ok,mejor})=>{
+  const e=$('#envio');if(e)e.textContent=textoEnvio(ok);
+  if(mejor)puesto(o.codigo,mejor,recien()).then(r=>{const d=$('#puesto');if(d)d.innerHTML=textoPuesto(r,mejor)});
+  else{const d=$('#puesto');if(d)d.textContent=''}
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',portada,{once:true});else portada();
+</script>
+<style>
+/* 24-11-2026 (José, jugando): arriba a la derecha y sin flotar, para no tapar el contenido al bajar */
+#pcomp{position:absolute;right:14px;top:14px;z-index:20;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 16px;min-height:44px;font:700 14px "Helvetica Neue",Arial,sans-serif;
+ background:rgba(0,66,48,.92);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;display:none}
+</style>
+<button id="pcomp" type="button">⛶ Pantalla completa</button>
+<script>
+/* Tabletas y ordenadores: igual que en los otros juegos. Mientras se juega (.juego) no se escala: el escenario ya llena la pantalla. */
+(function(){
+ const app=document.getElementById('app'),btn=document.getElementById('pcomp');
+ let midiendo=false;
+ function colocaBtn(){
+  const hm=app.querySelector('.portada .hm, .hm'),cab=hm&&(hm.closest('.heroe')||hm.parentElement);
+  if(!hm||!cab||btn.style.display==='none'){btn.style.top='';btn.style.right='';return}
+  const r=hm.getBoundingClientRect(),c=cab.getBoundingClientRect(),banda=r.top-c.top<4&&r.height<64;
+  btn.style.minHeight=banda?Math.max(30,Math.round(r.height-10))+'px':'';btn.style.padding=banda?'4px 14px':'';
+  const h=btn.offsetHeight||44,top=(banda?r.top+(r.height-h)/2:Math.max(c.top+8,r.top+(r.height-h)/2))+scrollY;
+  btn.style.top=Math.round(top)+'px';btn.style.right=Math.max(8,Math.round(innerWidth-c.right+14))+'px';
+ }
+ function ajusta(){
+  if(midiendo)return;midiendo=true;
+  const fija=app.querySelector('.juego');
+  btn.style.visibility=fija?'hidden':'';
+  if(innerWidth<700||fija){app.style.zoom='';app.style.minHeight='';app.style.maxWidth='';midiendo=false;requestAnimationFrame(colocaBtn);return}
+  app.style.zoom='1';app.style.minHeight='0';app.style.maxWidth='';
+  const alto=()=>{const t=app.getBoundingClientRect().top;return Math.max(...[...app.children].map(c=>c.getBoundingClientRect().bottom))-t+16};
+  const H=innerHeight-8,zw=innerWidth/540,zMin=innerWidth>=1000?1.35:1.15;
+  let z=H/alto();
+  if(z>=zw){z=zw}
+  else if(z<1){z=zMin;app.style.maxWidth=Math.floor(innerWidth/z)+'px'}
+  else{
+   for(let k=0;k<3;k++){app.style.maxWidth=Math.floor(innerWidth/z)+'px';z=Math.min(2.4,H/alto())}
+   z=Math.max(1,z);app.style.maxWidth=Math.floor(innerWidth/z)+'px';
+  }
+  app.style.zoom=Math.max(1,Math.min(z,2.4)).toFixed(3);
+  midiendo=false;requestAnimationFrame(colocaBtn);
+ }
+ new MutationObserver(()=>requestAnimationFrame(ajusta)).observe(app,{childList:true});
+ addEventListener('resize',ajusta);ajusta();
+ const fs=document.documentElement;
+ function boton(){
+  const puede=(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&innerWidth>=700;
+  btn.style.display=puede&&!(document.fullscreenElement||document.webkitFullscreenElement)?'block':'none';colocaBtn();
+ }
+ const pide=()=>{try{const r=(fs.requestFullscreen||fs.webkitRequestFullscreen).call(fs);if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+ btn.onclick=()=>{salio=false;pide()};
+ let salio=false;
+ function auto(e){
+  if(e&&e.target&&e.target.closest&&e.target.closest('#pcomp'))return;
+  if(salio||innerWidth<700||!(document.fullscreenEnabled||document.webkitFullscreenEnabled))return;
+  if(document.fullscreenElement||document.webkitFullscreenElement)return;
+  pide();
+ }
+ document.addEventListener('click',auto,true);document.addEventListener('touchend',auto,true);
+ const sale=()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement))salio=true};
+ document.addEventListener('fullscreenchange',sale);document.addEventListener('webkitfullscreenchange',sale);
+ document.addEventListener('fullscreenchange',()=>{boton();setTimeout(ajusta,150)});
+ document.addEventListener('webkitfullscreenchange',()=>{boton();setTimeout(ajusta,150)});
+ addEventListener('resize',boton);boton();
+})();
+</script>
+<script>
+/* Generado por herramientas/juegos_paginas.py: no tocar a mano. */
+const PAGINAS={"UD1": {"HIG": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "IFC": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "ITE": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "STI": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}}, "UD2": {"HIG": {"2.2.3": 10}, "IFC": {"2.2.3": 9}, "ITE": {"2.2.3": 9}, "STI": {"2.2.3": 9}}, "UD4": {"HIG": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 9, "PLS": 12}, "IFC": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 8, "PLS": 11}, "ITE": {"4.1": 4, "4.1.2": 5, "4.1.3": 7, "4.2": 9, "4.2.1": 9, "PLS": 12}, "STI": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 8, "PLS": 11}}};
+const ELENCO_GESTOS=["elenco_prota_HIG_bien.jpg"];
+/* ===== Universo plastilina: el reparto común de los juegos (arte, 17-11-2026) =====
+   Los mismos personajes de «Mi primer día» en todos los juegos: por ciclo, una persona protagonista recién titulada y su
+   compañero o compañera de ciclo (ver la ficha del libro, más abajo). Sus imágenes (plastilina, José) van junto a cada juego: elenco_prota_XXX.jpg,
+   elenco_vet_XXX.jpg y elenco_puesto_XXX.jpg (su puesto de trabajo). comun_montar.py mete este archivo y copia las imágenes.
+
+   cicloJugador()                      ciclo del código de lista (o el elegido para entrenar, o uno fijo por dispositivo)
+   personaje(ciclo, 'prota'|'vet')     {nombre, ella, cara, puesto, sector, empresa, visita}
+   fondoPuesto(ciclo)                  url de la escena de su puesto de trabajo
+   presenta(contenedor, {quien, texto, animo, ciclo})   cara + nombre + bocadillo; animo: 'neutro' | 'bien' | 'mal' | 'piensa'
+   reacciona(contenedor, animo, texto)                    cambia gesto y texto del presentador que ya está pintado */
+
+/* FICHA DEL LIBRO (libro/ipe1/ud01_casos.py, PERSONAJES; José, 17-11-2026: «la Alba que elegimos definitivamente en los
+   libros»). Por ciclo, dos personas que ACABAN DE TERMINAR el mismo ciclo y empiezan su primer empleo, cada una en una
+   empresa distinta: la protagonista (19-20 años, primer empleo en la empresa de su formación en empresa) y su compañero o
+   compañera de ciclo (23 años, primer trabajo estable). No hay «veteranos»: se ayudan entre iguales. Las caras salen de las
+   portadas del libro (recursos/libro/img/portada_ud01_XXX.jpg). La clave «vet» se mantiene por compatibilidad: es la
+   persona compañera.
+   vetVisita (José, 17-11-2026, opción B): por qué la persona compañera está ese día en el trabajo de la protagonista
+   (Auxilios y Evacuación), con «para…» y sin posesivos, para que valga en primera y en tercera persona. */
+const ELENCO = {
+  HIG: { prota: 'Alba', ella: true, edad: 20, de: 'Triana', puesto: 'higienista', lugar: 'la clínica dental de Triana',
+         vet: 'Samuel', vetElla: false, vetEdad: 23, vetDe: 'Sevilla', vetPuesto: 'higienista', vetLugar: 'el centro de salud',
+         vetVisita: 'para preparar una campaña de salud bucodental con el centro de salud',
+         sector: 'la clínica dental' },
+  IFC: { prota: 'Rafa', ella: false, edad: 20, de: 'Dos Hermanas', puesto: 'técnico de climatización', lugar: 'los hoteles que mantiene',
+         vet: 'Curro', vetElla: false, vetEdad: 23, vetDe: 'el Cerro del Águila', vetPuesto: 'técnico de climatización', vetLugar: 'la empresa instaladora',
+         vetVisita: 'para cambiar una enfriadora de la sala de máquinas',
+         sector: 'la sala de máquinas' },
+  ITE: { prota: 'Claudia', ella: true, edad: 19, de: 'Alcalá de Guadaíra', puesto: 'instaladora de telecomunicaciones', lugar: 'los hoteles y oficinas donde instala',
+         vet: 'Marcos', vetElla: false, vetEdad: 23, vetDe: 'Bellavista', vetPuesto: 'instalador de telecomunicaciones', vetLugar: 'las azoteas donde instala antenas',
+         vetVisita: 'para instalar la nueva antena del edificio',
+         sector: 'la azotea' },
+  STI: { prota: 'Fran', ella: false, edad: 20, de: 'Mairena del Aljarafe', puesto: 'técnico de sistemas', lugar: 'el centro de datos del aeropuerto',
+         vet: 'Alma', vetElla: true, vetEdad: 23, vetDe: 'la Macarena', vetPuesto: 'técnica de sistemas', vetLugar: 'las empresas clientes',
+         vetVisita: 'para montar la red de una empresa cliente de la terminal',
+         sector: 'el centro de datos' }
+};
+
+function cicloJugador() {
+  try {
+    const m = /^[12]([A-Z]{2,5})-/.exec((localStorage.getItem('ipe_codigo') || '').toUpperCase());
+    if (m && ELENCO[m[1]]) return m[1];
+    const e = localStorage.getItem('ipe_ciclo_elegido');
+    if (e && ELENCO[e]) return e;
+    let f = localStorage.getItem('ipe_ciclo_dispositivo');
+    if (!f || !ELENCO[f]) { f = Object.keys(ELENCO)[Math.floor(Math.random() * 4)]; localStorage.setItem('ipe_ciclo_dispositivo', f) }
+    return f;
+  } catch (e) { return 'HIG' }
+}
+
+/* Caras con gesto (elenco_prota_HIG_bien.jpg, _mal, _piensa…): comun_montar.py escribe en ELENCO_GESTOS las que existen.
+   Sin el archivo, se usa la cara de siempre y el gesto lo pone el aro de color. */
+const gestoDe = (cara, animo) => { const g = cara.replace(/\.jpg$/, '_' + animo + '.jpg');
+  return typeof ELENCO_GESTOS !== 'undefined' && ELENCO_GESTOS.indexOf(g) >= 0 ? g : cara };
+
+function personaje(ciclo, quien) {
+  const c = ELENCO[ciclo] || ELENCO.HIG, k = ELENCO[ciclo] ? ciclo : 'HIG', vet = quien === 'vet';
+  return { nombre: vet ? c.vet : c.prota, ella: vet ? c.vetElla : c.ella, cara: `elenco_${vet ? 'vet' : 'prota'}_${k}.jpg`,
+    edad: vet ? c.vetEdad : c.edad, de: vet ? c.vetDe : c.de, puesto: vet ? c.vetPuesto : c.puesto,
+    lugar: vet ? c.vetLugar : c.lugar, empresa: vet ? c.vetLugar : c.lugar, sector: c.sector, visita: vet ? c.vetVisita : '' };
+}
+
+const fondoPuesto = ciclo => `elenco_puesto_${ELENCO[ciclo] ? ciclo : 'HIG'}.jpg`;
+
+function presenta(cont, op) {
+  if (!cont) return null;
+  op = op || {};
+  const p = personaje(op.ciclo || cicloJugador(), op.quien || 'prota');
+  const el = document.createElement('div');
+  el.className = 'pres pres-' + (op.animo || 'neutro') + (op.compacto ? ' pres-compacto' : '');
+  el.dataset.cara = p.cara;
+  el.innerHTML = `<div class="pres-cara"><img src="${gestoDe(p.cara, op.animo || 'neutro')}" alt="" draggable="false"></div>
+    <div class="pres-globo" role="status" aria-live="polite"><b>${p.nombre}</b><span class="pres-txt"></span></div>`;
+  el.querySelector('.pres-txt').textContent = op.texto || '';
+  cont.innerHTML = ''; cont.appendChild(el);
+  return el;
+}
+
+function reacciona(cont, animo, texto) {
+  const el = cont && (cont.classList && cont.classList.contains('pres') ? cont : cont.querySelector('.pres'));
+  if (!el) return;
+  el.classList.remove('pres-neutro', 'pres-bien', 'pres-mal', 'pres-piensa');
+  void el.offsetWidth;
+  el.classList.add('pres-' + (animo || 'neutro'));
+  const img = el.querySelector('.pres-cara img');
+  if (img && el.dataset.cara) img.src = gestoDe(el.dataset.cara, animo || 'neutro');
+  if (texto != null) el.querySelector('.pres-txt').textContent = texto;
+}
+
+(function () {
+  const css = document.createElement('style');
+  css.textContent = `
+.pres{display:flex;align-items:flex-end;gap:10px;text-align:left}
+.pres-cara{flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;background:#e9e2d6;
+ box-shadow:inset 0 -3px 6px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.25);border:3px solid #fff;transform-origin:50% 90%}
+.pres-cara img{width:100%;height:100%;object-fit:cover;display:block}
+.pres-globo{position:relative;flex:1;min-width:0;background:#fffaf0;color:#1d2a30;border-radius:16px;padding:9px 12px;
+ font:15px/1.4 "Helvetica Neue",Arial,sans-serif;box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.18)}
+.pres-globo:before{content:"";position:absolute;left:-7px;bottom:14px;border:8px solid transparent;border-right-color:#fffaf0;border-left:0}
+.pres-globo b{display:block;font:800 14px Aleo,Georgia,serif;color:#004230;margin-bottom:1px}
+.pres-compacto .pres-cara{width:48px;height:48px;border-width:2px}
+.pres-compacto .pres-globo{font-size:14px;padding:7px 10px}
+.pres-bien .pres-cara{box-shadow:0 0 0 3px #2fd47a,0 4px 10px rgba(0,0,0,.25)}
+.pres-mal .pres-cara{box-shadow:0 0 0 3px #c24400,0 4px 10px rgba(0,0,0,.25);filter:saturate(.85)}
+.pres-piensa .pres-cara{box-shadow:0 0 0 3px #fcd100,0 4px 10px rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:no-preference){
+ .pres-cara{animation:presRespira 3.2s ease-in-out infinite}
+ .pres-bien .pres-cara{animation:presSalta .55s cubic-bezier(.3,1.6,.5,1) 1,presRespira 3.2s ease-in-out .55s infinite}
+ .pres-mal .pres-cara{animation:presNo .5s ease-in-out 1,presRespira 3.2s ease-in-out .5s infinite}
+ .pres-piensa .pres-cara{animation:presPiensa 1.6s ease-in-out infinite}
+ .pres-globo{animation:presGlobo .28s ease-out}
+}
+@keyframes presRespira{0%,100%{transform:scale(1)}50%{transform:scale(1.025) translateY(-1px)}}
+@keyframes presSalta{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-10px) scale(1.06,.95)}70%{transform:translateY(0) scale(.97,1.04)}100%{transform:none}}
+@keyframes presNo{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+@keyframes presPiensa{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(-1px)}}
+@keyframes presGlobo{from{transform:translateY(6px) scale(.97)}to{transform:none}}   /* sin opacidad: si el navegador congela la animación, el texto se sigue viendo */`;
+  document.head.appendChild(css);
+})();
+/* ===== Común a los tres juegos (José, 9-11-2026): libro, sonido sí/no, accesibilidad e instalable =====
+   Lo meten los montar_*.py antes de </body>, junto con PAGINAS (paginas_libro.js). */
+
+/* «Repasa» con la página del libro de tu ciclo (sale del código de lista; sin código, solo el apartado). */
+function libro(ud, ap, txt) {
+  let c = '';
+  try { c = (/^[12]([A-Z]{2,5})-/.exec((localStorage.getItem('ipe_codigo') || '').toUpperCase()) || [])[1] || '' } catch (e) {}
+  const p = (((typeof PAGINAS !== 'undefined' && PAGINAS['UD' + ud]) || {})[c] || {})[ap];
+  return `📖 En el libro: UD ${ud}, apartado ${txt || ap}${p ? `, página ${p}` : ''}`;
+}
+
+/* Diálogo propio (fase 2, 17-11-2026): sustituye a alert y confirm del navegador, que en el móvil parecen un error y no
+   llevan los colores del centro. dialogo(texto) avisa; dialogo(texto, {si, no}) pregunta y devuelve true o false. */
+function dialogo(txt, op) {
+  return new Promise(res => {
+    const antes = document.activeElement;
+    const fondo = document.createElement('div'); fondo.className = 'dlg-fondo';
+    const caja = document.createElement('div'); caja.className = 'dlg';
+    caja.setAttribute('role', op ? 'alertdialog' : 'dialog'); caja.setAttribute('aria-modal', 'true');
+    const p = document.createElement('p'); p.id = 'dlg-txt'; p.textContent = txt; caja.setAttribute('aria-describedby', 'dlg-txt');
+    const bs = document.createElement('div'); bs.className = 'dlg-btns';
+    const boton = (texto, clase, v) => { const b = document.createElement('button'); b.type = 'button'; b.className = clase; b.textContent = texto; b.onclick = e => { e.stopPropagation(); fin(v) }; bs.appendChild(b); return b };
+    const tecla = e => {
+      e.stopPropagation();                                   // el juego no se entera de las teclas mientras está abierto
+      if (e.key === 'Escape') { e.preventDefault(); fin(!op) }
+      else if (e.key === 'Tab') { const l = [...bs.children], i = l.indexOf(document.activeElement); e.preventDefault(); l[(i + (e.shiftKey ? l.length - 1 : 1)) % l.length].focus() }
+    };
+    const fin = v => { document.removeEventListener('keydown', tecla, true); fondo.remove(); try { antes && antes.focus && antes.focus({ preventScroll: true }) } catch (e) {} res(v) };
+    if (op) boton(op.no || 'No', 'no', false);
+    const si = boton(op ? (op.si || 'Sí') : 'Entendido', 'si', true);
+    caja.append(p, bs); fondo.appendChild(caja);
+    ['pointerdown', 'touchstart', 'mousedown', 'click'].forEach(ev => fondo.addEventListener(ev, e => e.stopPropagation()));
+    document.addEventListener('keydown', tecla, true);
+    document.body.appendChild(fondo); si.focus({ preventScroll: true });
+  });
+}
+
+/* ===== Sonido y respuesta física comunes (fase 5, 17-11-2026) =====
+   Todo sintetizado con WebAudio (sin archivos). Un solo contexto: el «actx» del juego si lo declara (let actx=null) y,
+   si no, uno propio. Pasa por un volumen general y un compresor para que nada sature. Respeta «Sin sonido» (SILENCIO),
+   que también quita la vibración. Se desbloquea con el primer toque (iOS).
+   sfx('toque'|'acierto'|'fallo'|'tic'|'golpe'|'rompe'|'premio'|'fanfarria'|'alarma'|'barrido'|'paso', n) · vibrar(ms o patrón)
+   sacudir(elemento, px) · parada(ms) → promesa (pausa de impacto; el juego decide qué congela) */
+const AUDIO = { ctx: null, maestro: null, ruido: null };
+function audio() {
+  try {
+    let c = typeof actx !== 'undefined' ? actx : AUDIO.ctx;
+    if (!c) { c = new (window.AudioContext || window.webkitAudioContext)(); if (typeof actx !== 'undefined') actx = c; }
+    AUDIO.ctx = c;
+    if (!AUDIO.maestro || AUDIO.maestro.context !== c) {
+      const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+      AUDIO.maestro = c.createGain(); AUDIO.maestro.gain.value = .8; AUDIO.maestro.connect(comp).connect(c.destination);
+      const b = c.createBuffer(1, c.sampleRate * .5, c.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      AUDIO.ruido = b;
+    }
+    if (c.state === 'suspended' && !window.SILENCIO) c.resume();
+    return c;
+  } catch (e) { return null }
+}
+function nota(f, dur, tipo = 'sine', vol = .2, d = 0, hasta = 0) {
+  const c = audio(); if (!c || window.SILENCIO) return;
+  const t0 = c.currentTime + d, o = c.createOscillator(), g = c.createGain();
+  o.type = tipo; o.frequency.setValueAtTime(f, t0); if (hasta) o.frequency.exponentialRampToValueAtTime(hasta, t0 + dur);
+  g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .012); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+  o.connect(g).connect(AUDIO.maestro); o.start(t0); o.stop(t0 + dur + .03);
+}
+function ruido(dur, vol = .2, filtro = 1200, d = 0, q = 1) {
+  const c = audio(); if (!c || window.SILENCIO) return;
+  const t0 = c.currentTime + d, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = AUDIO.ruido; f.type = 'bandpass'; f.frequency.value = filtro; f.Q.value = q;
+  g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+  s.connect(f).connect(g).connect(AUDIO.maestro); s.start(t0); s.stop(t0 + dur + .02);
+}
+const PENTA = [0, 2, 4, 7, 9];
+const escala = n => 523.25 * Math.pow(2, (PENTA[n % 5] + 12 * Math.floor(n / 5)) / 12);   // do pentatónico que sube con n
+function sfx(nombre, n = 0) {
+  switch (nombre) {
+    case 'toque': nota(1400, .035, 'triangle', .12); break;
+    case 'paso': nota(320 + n * 6, .03, 'sine', .05); break;
+    case 'tic': nota(1000, .03, 'square', .07); break;
+    case 'acierto': { const b = escala(Math.min(n, 9)); nota(b, .12, 'triangle', .22); nota(b * 1.5, .16, 'triangle', .2, .07); break }
+    case 'fallo': nota(220, .16, 'square', .14); nota(155, .2, 'square', .14, .12); break;
+    case 'golpe': nota(160, .09, 'sine', .3, 0, 60); ruido(.05, .12, 900); break;
+    case 'rompe': ruido(.09, .22, 1800 + Math.min(n, 12) * 180, 0, 2); nota(escala(Math.min(n, 12)), .07, 'triangle', .1); break;
+    case 'premio': [0, 2, 4].forEach((k, i) => nota(escala(k + 5), .14, 'sine', .18, i * .07)); break;
+    case 'fanfarria': [523, 659, 784, 1047].forEach((f, i) => nota(f, .22, 'triangle', .2, i * .11)); break;
+    case 'alarma': nota(880, .12, 'square', .1); nota(880, .12, 'square', .1, .2); break;
+    case 'barrido': ruido(.25, .08, 600, 0, .7); break;
+  }
+}
+function vibrar(p) { try { if (!window.SILENCIO && navigator.vibrate) navigator.vibrate(p) } catch (e) {} }
+const MOV_REDUCIDO = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches } catch (e) { return false } })();
+function sacudir(el, px = 6) {
+  if (!el || MOV_REDUCIDO || !el.animate) return;
+  el.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${-px}px,${px / 2}px)` }, { transform: `translate(${px}px,${-px / 2}px)` }, { transform: `translate(${-px / 2}px,0)` }, { transform: 'translate(0,0)' }], { duration: 220, easing: 'ease-out' });
+}
+const parada = ms => new Promise(r => setTimeout(r, MOV_REDUCIDO ? 0 : ms));
+['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (!window.SILENCIO) audio() }, { capture: true, passive: true }));
+
+/* Movimiento reducido (fase 2): si el sistema lo pide, también las animaciones hechas con JavaScript duran un instante. */
+try {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate) {
+    const anima = Element.prototype.animate;
+    Element.prototype.animate = function (k, o) { o = typeof o === 'number' ? 1 : Object.assign({}, o || {}, { duration: 1, iterations: 1 }); return anima.call(this, k, o) };
+  }
+} catch (e) {}
+
+(function () {
+  const L = {
+    get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v } catch (e) { return d } },
+    set: (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} }
+  };
+  const app = document.getElementById('app');
+  const css = document.createElement('style');
+  css.textContent = `
+.libro{display:block;margin-top:5px;color:#004230;font-weight:700;font-size:13px}
+p.libro{margin:0 0 8px}
+.opcs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 4px}
+html,body{overscroll-behavior:none}   /* 18-11-2026: tirar hacia abajo no recarga la página (se perdía la partida) */
+.opc{min-height:44px;border:0;border-radius:999px;padding:10px 16px;font:700 14px "Helvetica Neue",Arial,sans-serif;background:#004230;color:#fff;cursor:pointer}
+.opc[aria-pressed="false"]{background:#5b6b70}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #fcd100;outline-offset:2px}
+.op.ok::after{content:"✓";margin-left:auto;font-size:20px;font-weight:900}
+.op.mal::after{content:"✗";margin-left:auto;font-size:20px;font-weight:900}
+@media (prefers-reduced-motion:reduce){.confeti{display:none}.sacude{animation:none}*{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+button,a,input,.op,.resp{touch-action:manipulation}
+.dlg-fondo{position:fixed;inset:0;z-index:1000;background:rgba(0,30,22,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.dlg{background:#fff;color:#1d2a30;border-radius:18px;max-width:420px;width:100%;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35);font:16px/1.5 "Helvetica Neue",Arial,sans-serif;text-align:left}
+.dlg p{white-space:pre-line;margin:0 0 18px}
+.dlg-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.dlg button{border:0;border-radius:12px;padding:12px 18px;min-height:44px;font:700 16px Aleo,Georgia,serif;cursor:pointer;background:#004230;color:#fff}
+.dlg button.no{background:#e3efe9;color:#004230}
+/* portada común de la colección (fase 2): la tarjeta oscura de Serpiente, Auxilios y Aventura, para todos */
+:where(.heroe){position:relative;border-radius:24px;padding:22px 18px 18px;text-align:left;color:#fff;overflow:hidden;background:radial-gradient(circle at 85% 10%,var(--brillo,rgba(252,209,0,.28)),transparent 45%),linear-gradient(160deg,#0b5a40,#062a1f 70%);box-shadow:0 14px 30px rgba(0,66,48,.35)}
+:where(.heroe) .hm{font:700 12px "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a8e6cc}
+:where(.heroe) h1{color:#fff;font-size:40px;line-height:1;margin:8px 0 4px}
+:where(.heroe h1) span{color:#fcd100}
+:where(.heroe) p{color:#d8efe6;font-size:14.5px;line-height:1.45;margin:6px 0 10px}
+:where(.heroe) .chips{display:flex;flex-wrap:wrap;gap:6px}
+:where(.heroe .chips) span{font:700 12px "Helvetica Neue",Arial,sans-serif;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 10px;color:#fff}`;
+  document.head.appendChild(css);
+
+  /* Botones de opciones: al final de la portada, para no tapar nada mientras se juega. */
+  const caja = document.createElement('div');
+  caja.className = 'opcs';
+  /* lee (opcional): de dónde sale el estado real. 18-11-2026: el sonido también se cambia desde el marcador de los juegos; al
+     volver a la portada, el botón se repinta con el estado real (antes enseñaba el antiguo y el primer toque no hacía nada) */
+  function boton(texto, activo, alCambiar, lee) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opc';
+    const pinta = v => { b.setAttribute('aria-pressed', v ? 'true' : 'false'); b.textContent = texto(v) };
+    let v = activo; pinta(v);
+    b.sync = () => { if (lee) { v = lee(); pinta(v) } };
+    b.onclick = e => { e.stopPropagation(); b.sync(); v = !v; pinta(v); alCambiar(v) };
+    caja.appendChild(b);
+    return b;
+  }
+  const muestra = () => { const p = app && app.querySelector('.portada'); [...caja.children].forEach(b => b.sync && b.sync()); if (p && caja.children.length && caja.parentNode !== p) p.appendChild(caja) };
+  if (app) new MutationObserver(muestra).observe(app, { childList: true });
+
+  /* Sonido sí/no: en todos los juegos desde la fase 5 (también quita la vibración). */
+  {
+    const aplica = () => {
+      try {
+        const c = typeof actx !== 'undefined' && actx ? actx : AUDIO.ctx;
+        if (window.SILENCIO) { if (c) c.suspend(); try { window.speechSynthesis && speechSynthesis.cancel() } catch (e) {} }
+        else if (c && c.state === 'suspended') c.resume();
+      } catch (e) {}
+    };
+    window.SILENCIO = L.get('ipe_silencio', '0') === '1';
+    boton(v => v ? '🔊 Sonido y vibración' : '🔇 Sin sonido ni vibración', !window.SILENCIO, v => { window.SILENCIO = !v; L.set('ipe_silencio', v ? '0' : '1'); aplica() }, () => !window.SILENCIO);
+    aplica();
+    /* si el juego crea el sonido después, se vuelve a silenciar */
+    document.addEventListener('click', () => setTimeout(aplica, 0), true);
+    document.addEventListener('touchend', () => setTimeout(aplica, 0), true);
+  }
+
+  /* Ayuda de colores para daltonismo (solo señales: escribe el color de la señal en el nivel 1). */
+  if (typeof GIRO !== 'undefined') {
+    window.AYUDA_COLOR = L.get('ipe_ayuda_color', '0') === '1';
+    boton(v => v ? '👁 Ayuda de colores: sí' : '👁 Ayuda de colores: no', window.AYUDA_COLOR,
+      v => { window.AYUDA_COLOR = v; L.set('ipe_ayuda_color', v ? '1' : '0') });
+  }
+  muestra();
+
+  /* Instalable (solo en línea desde el 9-11-2026: sw.js no guarda copias, siempre carga de internet). */
+  if ('serviceWorker' in navigator && location.protocol === 'https:')
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+/* 16-12-2026 (José: «debe aparecer siempre el RA y el o los criterios asociados a cada juego»). En la portada de cada juego:
+   una etiqueta de plastilina «RA2 · Criterio i)» bajo la línea «IPE I · Unidad…» y, encima del recuadro de la partida oficial,
+   el desplegable «Qué evalúa este juego» con el texto oficial del RA y de sus criterios (RD 659/2023, anexo V; el enunciado del
+   RA2, modificado por el RD 658/2024). El juego se reconoce por el nombre del archivo; la relación juego → criterio es la de la
+   hoja «Juegos» de los Excel de calificaciones. Se vuelve a poner sola cada vez que el juego repinta la portada. */
+(function(){
+ const JUEGOS={serpiente:{ra:2,ce:['a']},muro:{ra:2,ce:['b']},senales:{ra:2,ce:['c']},evacuacion:{ra:2,ce:['d']},
+  clinica:{ra:2,ce:['f','g','h']},rueda:{ra:2,ce:['f','g','h']},auxilios:{ra:2,ce:['i']},
+  aventura:{ra:3,ce:['a']},carril:{ra:3,ce:['b']},nomina:{ra:3,ce:['d']},red:{ra:3,ce:['f','g']}};
+ const RA={
+  2:'Adquiere las competencias necesarias para el desempeño de las funciones de nivel básico en Prevención de Riesgos Laborales.',
+  3:'Analiza sus condiciones laborales como persona trabajadora por cuenta ajena identificándolas en los principales tipos de cambios y vicisitudes relevantes que se pueden presentar en la relación laboral en la normativa laboral y especialmente en el convenio colectivo del sector.'};
+ const CE={2:{
+   a:'Se ha valorado la importancia de la cultura preventiva en todos los ámbitos actividades de la empresa u organismo equiparado relacionado las condiciones laborales con la salud de la persona trabajadora identificando y clasificando los factores de riesgo en la actividad y los daños derivados de los mismos, especialmente las situaciones de riesgo más habituales en los entornos de trabajo del sector profesional relacionado con el título.',
+   b:'Se han clasificado y descrito los tipos de daños profesionales, con especial referencia a accidentes de trabajo y enfermedades profesionales, relacionados con el perfil profesional del título.',
+   c:'Se ha determinado la evaluación de riesgos en la empresa u organismo equiparado y definido las técnicas de prevención y de protección que deben aplicarse para evitar los daños en su origen y minimizar sus consecuencias.',
+   d:'Se han analizado los protocolos de actuación en caso de emergencia.',
+   f:'Se han clasificado las distintas formas de gestión de la prevención en la empresa u organismo equiparado, en función de los distintos criterios establecidos en la normativa sobre prevención de riesgos laborales y determinado las formas de representación de las personas trabajadoras en la empresa u organismo equiparado en materia de prevención de riesgos.',
+   g:'Se ha valorado la importancia de la existencia de un plan preventivo en la empresa u organismo equiparado que incluya la secuenciación de actuaciones a realizar en caso de emergencia y reflexionado sobre el contenido del mismo.',
+   h:'Se han determinado los requisitos y condiciones para la vigilancia de la salud de la persona trabajadora y su importancia como medida de prevención.',
+   i:'Se han identificado las técnicas básicas de primeros auxilios que han de ser aplicadas en el lugar del accidente ante distintos tipos de daños y la composición y uso del botiquín.'},
+  3:{
+   a:'Se han analizado los derechos y obligaciones derivados de la relación laboral, así como las condiciones de trabajo pactadas en un convenio colectivo aplicable al sector profesional relacionado con el título.',
+   b:'Se han comparado las principales modalidades de contratación, localizando los diferentes modelos en las fuentes oficiales.',
+   d:'Se han identificado los diferentes componentes del recibo de salario.',
+   f:'Se ha valorado el papel de la Seguridad Social como pilar esencial para la mejora de la calidad de vida de los ciudadanos.',
+   g:'Se han analizado las principales prestaciones derivadas de la suspensión y extinción de la relación laboral.'}};
+ const id=(location.pathname.split('/').pop()||'').replace(/(_plantilla)?\.html?$/,'');
+ const J=JUEGOS[id];if(!J)return;
+ const letras=l=>l.length===1?l[0]+')':l.slice(0,-1).map(x=>x+')').join(', ')+' y '+l[l.length-1]+')';
+ const etiqueta=`RA${J.ra} · ${J.ce.length>1?'Criterios':'Criterio'} ${letras(J.ce)}`;
+ window.EVALUA_TXT=`${J.ce.length>1?'los criterios':'el criterio'} ${letras(J.ce)} del RA${J.ra}`;   // para los avisos de nota
+ const css=`.eva-chip{display:inline-block;width:max-content;max-width:100%;align-self:flex-start;justify-self:start;margin:4px 0 6px;padding:3px 11px 4px;border-radius:999px;background:#fcd100;color:#2b2100;
+  font:800 12.5px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;
+  box-shadow:inset 0 -3px 0 rgba(120,80,0,.28),inset 0 2px 0 rgba(255,255,255,.55),0 2px 4px rgba(0,0,0,.35)}
+ .eva-det{margin:10px 0;border-radius:16px;background:#fffaf0;color:#1d2a24;border:2px solid #004230;
+  box-shadow:inset 0 -3px 0 rgba(0,66,48,.12),0 3px 8px rgba(0,0,0,.18);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+ .eva-det summary{cursor:pointer;padding:10px 14px;font-weight:800;color:#004230;list-style:none;display:flex;align-items:center;gap:8px}
+ .eva-det summary::-webkit-details-marker{display:none}
+ .eva-det summary::before{content:"";width:9px;height:9px;border-right:3px solid #004230;border-bottom:3px solid #004230;transform:rotate(-45deg);transition:transform .2s;flex:none;margin-right:2px}
+ .eva-det[open] summary::before{transform:rotate(45deg)}
+ .eva-det summary small{font-weight:700;color:#5c6b64;margin-left:auto}
+ .eva-det .eva-c{padding:0 14px 12px}
+ .eva-det p{margin:0 0 8px}
+ .eva-det .eva-f{font-size:12px;color:#5c6b64;margin:0}`;
+ function pon(){
+  const p=document.querySelector('.portada');if(!p)return;
+  const hm=p.querySelector('.heroe .hm');
+  if(hm&&!(hm.nextElementSibling&&hm.nextElementSibling.classList.contains('eva-chip'))){
+   const c=document.createElement('div');c.className='eva-chip';c.textContent=etiqueta;c.title='Resultado de aprendizaje y criterio que evalúa este juego';hm.after(c)}
+  if(!p.querySelector('.eva-det')){
+   const d=document.createElement('details');d.className='eva-det';
+   d.innerHTML=`<summary>Qué evalúa este juego <small>${etiqueta}</small></summary><div class="eva-c"><p><b>RA${J.ra}.</b> ${RA[J.ra]}</p>`+
+    J.ce.map(l=>`<p><b>Criterio ${l})</b> ${CE[J.ra][l]}</p>`).join('')+
+    `<p class="eva-f">Real Decreto 659/2023, anexo V (Itinerario personal para la empleabilidad I)${J.ra===2?'; enunciado del RA2 según el Real Decreto 658/2024':''}.</p></div>`;
+   const of=p.querySelector('.oficial'),he=p.querySelector('.heroe');
+   if(of)of.before(d);else if(he)he.after(d);else p.prepend(d);
+  }
+ }
+ function arranca(){
+  const s=document.createElement('style');s.id='eva-css';s.textContent=css;document.head.appendChild(s);
+  pon();new MutationObserver(pon).observe(document.body,{childList:true,subtree:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
+})();
+</script>
+</body>
+</html>
