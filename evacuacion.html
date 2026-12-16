@@ -723,7 +723,7 @@ function cine(tanda,sigue,tiempo){
 /* ===== Portada ===== */
 function portada(){
  parar();app.classList.remove('jugando');
- const c=CIC(),prota=PJ('prota'),fondo=hayArte(ARTE.portada(c))?ARTE.portada(c):(typeof fondoPuesto==='function'?fondoPuesto(c):'');
+ const c=CIC(),prota=PJ('prota'),fondo='';   /* 16-12-2026 (José: «el fondo distrae la animación y repite la cara del bocadillo»): portada sin foto, solo el verde y el brillo naranja */
  app.innerHTML=`<div class="portada">
   <div class="heroe escena" style="--brillo:rgba(255,89,0,.3);${fondo?`--foto:url(${fondo})`:''}">
    <i class="sirena" aria-hidden="true"></i>
