@@ -1569,7 +1569,11 @@ function acabaPls(completa){
 const SITIO={x:150,y:152}, BOCA={x:150,y:80}, PARCHES=[{x:127,y:125,r:30,m:34,w:32,h:24},{x:192,y:168,r:22,m:40,w:32,h:24}];   // m: tope del radio (lote 5), por debajo de su distancia al centro del pecho
 /* 20-11-2026: la víctima nueva (aux_mujer1 y aux_mujer_dea) es más estrecha que la de antes: con sus sitios, el parche del costado caía sobre
    su brazo y el de la clavícula sobre el tirante. Sitios medidos sobre aux_mujer_dea, en piel; parches algo más pequeños, a su escala */
-const PARCHES_SITIOS={antes:[{x:127,y:125,m:34,w:32,h:24},{x:192,y:168,m:40,w:32,h:24}],mujer:[{x:137,y:123,m:29,w:24,h:18},{x:171,y:162,m:21,w:24,h:18}]};
+/* 16-12-2026 (José: «que no los pongan en el pecho o el esternón y se lo demos por bueno»): cada parche se acepta en su zona del cuerpo
+   (z: x mínima, x máxima, y mínima, y máxima en el viewBox), no en un círculo: el de antes llegaba al esternón, a todo el pecho y al
+   abdomen. Derecho: bajo la clavícula derecha, sin cruzar el esternón (x=150) ni subir al cuello. Izquierdo: costado izquierdo bajo la
+   axila (ERC 2025, SVA: «below the patient's right clavicle, just to the right of the upper sternal border» y «left mid-axillary line, below the armpit»; ERC 2021: a la altura de V6; eje largo cráneo-caudal = en vertical, menos impedancia), nunca la parte delantera del pecho. Medidas sobre las imágenes con cuadrícula */
+const PARCHES_SITIOS={antes:[{x:127,y:125,m:34,w:32,h:24,z:[112,146,104,136]},{x:192,y:168,m:40,w:32,h:24,z:[168,200,140,182]}],mujer:[{x:136,y:119,m:29,w:24,h:18,z:[120,146,106,133]},{x:175,y:152,m:21,w:16,h:24,z:[163,190,134,176]}]};
 const MET=545;              // 110 por minuto
 /* 19-11-2026 (revisión total): el relevo, en un solo sitio (el lote de las estrellas y los tiempos lo ajustará aquí). Antes, tras el
    ciclo 5 se podían abrir ciclos sin fin y cada compresión sumaba: alargar el relevo daba el podio. Ahora, desde los 2:00 las
@@ -1638,7 +1642,7 @@ const crono=()=>st.t0?(ahoraJ()-st.t0)/1000:0;
    al azar para no chivar nada, y la barra espaciadora para comprimir. Las zonas no se ven hasta que tienen el foco */
 const ZONAS_T={vent:[['Boca de la persona',150,80]],sitio:[['Centro del pecho',150,152],['Sobre el corazón, a la izquierda de su pecho',176,140],['Boca del estómago',150,212],['Junto al cuello',150,98]],
  dea2:[['Bajo la clavícula derecha de la persona',127,125],['Bajo la clavícula izquierda de la persona',173,125],['Centro del pecho',150,152],['Su costado izquierdo, bajo la axila',192,168],['Estómago',150,212]],
- dea2m:[['Bajo la clavícula derecha de la persona',137,123],['Bajo la clavícula izquierda de la persona',163,123],['Centro del pecho',150,152],['Su costado izquierdo, bajo la axila',171,162],['Estómago',150,190]]};   // la víctima nueva (20-11-2026)
+ dea2m:[['Bajo la clavícula derecha de la persona',136,119],['Bajo la clavícula izquierda de la persona',163,123],['Centro del pecho',150,152],['Su costado izquierdo, bajo la axila',175,152],['Estómago',150,190]]};   // la víctima nueva (20-11-2026)
 function zonasTeclado(f){const g=$('#zt');if(g)g.innerHTML=baraja(ZONAS_T[f]||[]).map(([n,x,y])=>`<circle class="zt" cx="${x}" cy="${y}" r="16" tabindex="0" role="button" aria-label="${n}" data-x="${x}" data-y="${y}"/>`).join('')}
 document.addEventListener('keydown',e=>{
  if(e.key!==' '||e.repeat||!st.l||st.l.modo!=='rcp'||st.parado||!(st.fase==='comp'||st.fase==='vent')||!$('.rcp'))return;
@@ -1858,9 +1862,19 @@ function descubre(){
  if(st.rcpNueva&&arte(ARTE.dea,'')&&$('#im0'))cambiaImg(0,ARTE.dea);   // arte: el pecho descubierto, si José ha hecho la imagen y la RCP ya usa la víctima nueva
  $('#bot').innerHTML=`<div class="tarjeta-rcp capa"><p>${st.oficial?'Toca los dos sitios del pecho donde se pegan los parches.':'Un parche bajo la clavícula derecha de la persona y el otro en su costado izquierdo, bajo la axila.'}</p></div>`;
 }
+const enParche=(p,q)=>q.z?p.x>=q.z[0]&&p.x<=q.z[1]&&p.y>=q.z[2]&&p.y<=q.z[3]:dist(p,q)<radio(q.r,q.m);
+function fallaParche(p){   // 16-12-2026: qué ha fallado, para que se aprenda el sitio
+ if(Math.abs(p.x-150)<=6&&p.y>100&&p.y<185)return 'Sobre el <b>esternón</b> no: un parche va bajo la clavícula derecha de la persona y el otro en su costado izquierdo, bajo la axila.';
+ if(p.y>182||p.y>170&&p.x<163)return 'Tan abajo no: los parches van en el tórax, no en el abdomen.';
+ if(p.x>150&&p.y<134)return 'Esa es su clavícula <b>izquierda</b>: el parche de arriba va bajo la clavícula <b>derecha</b> de la persona (a tu izquierda).';
+ if(p.x>150)return 'Más hacia el <b>costado</b>: el parche izquierdo va en el lateral del tórax, bajo la axila, no sobre el pecho.';
+ if(p.y>=134&&p.x<124)return 'Ese es su costado <b>derecho</b>: el parche de abajo va en su costado <b>izquierdo</b> (a tu derecha), bajo la axila.';
+ if(p.y>=134)return 'Sobre el pecho no: el parche de arriba va <b>bajo la clavícula derecha</b>; el otro, en su costado izquierdo, bajo la axila.';
+ return 'Ahí no va el parche: uno bajo la clavícula derecha de la persona y otro en su costado izquierdo, bajo la axila.';
+}
 function poneParche(p){
- const k=PARCHES.findIndex(q=>dist(p,q)<radio(q.r,q.m)&&!q.puesto);
- if(k<0){st.errores++;marca(p,'#ff6b4a');fallo();aviso('Ahí no va el parche: uno bajo la clavícula derecha y otro en el costado izquierdo, bajo la axila.');return pintaPts()}
+ const k=PARCHES.findIndex(q=>enParche(p,q)&&!q.puesto);
+ if(k<0){st.errores++;marca(p,'#ff6b4a');fallo();aviso(fallaParche(p));return pintaPts()}
  PARCHES[k].puesto=true;st.parches++;sfx('acierto',st.parches);
  const q=PARCHES[k];$('#marcas').innerHTML+=`<rect x="${q.x-q.w/2}" y="${q.y-q.h/2}" width="${q.w}" height="${q.h}" rx="4" fill="#fff" stroke="#2fd47a" stroke-width="2.5"/>`;
  if(st.parches===2){
