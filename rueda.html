@@ -1063,7 +1063,9 @@ function cierreRueda(est){
  return {3:'¡En regla! La foto está a todo color: no se te ha escapado ni una palabra.',2:'Muy bien: casi todo en regla. Repasa las letras rojas y a por las tres estrellas.',
   1:'Vas cogiendo las palabras de la unidad, pero hay que mirar otra vez varias. '+clave,0:'Hoy la rueda se nos ha torcido. Repasa la unidad y vuelve a girarla. '+clave}[est];
 }
-const repasoLibro=e=>e.ap==='glosario'?libro(3,'glosario','«Palabras del oficio»'):libro(e.ud||3,e.ap,e.txt);
+/* PROVISIONAL (16-12-2026, José): mientras se juega con la UD3 antigua, su vigilancia de la salud era el 3.5. QUITAR el lunes 21-12 (ANTIGUA_UD3=false) */
+const ANTIGUA_UD3=true;
+const repasoLibro=e=>e.ap==='glosario'?libro(3,'glosario','«Palabras del oficio»'):libro(e.ud||3,e.ap,e.txt)+(ANTIGUA_UD3&&(e.ud||3)===3&&/^3\.4/.test(e.ap)?' (en la UD3 antigua, el 3.5)':'');
 function final(est){
  parar();app.classList.remove('jugando','pausado');
  const l=st.l,antes=rec(st.n);guarda(st.n,st.pts);
