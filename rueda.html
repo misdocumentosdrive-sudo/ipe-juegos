@@ -8,7 +8,7 @@
 <style>
 /* «La rueda de la prevención» (UD3, CE f, g y h del RA2), 16-12-2026: segundo juego de la UD3, junto a «Clínica en regla».
    Una rueda de 25 letras de plastilina con definiciones de la unidad: se contesta eligiendo entre tres fichas-palabra, con un
-   solo reloj de arena para toda la rueda y sin paradas. Cada acierto pone una pieza en la maqueta de la sala de prevención.
+   solo reloj de arena para toda la rueda y sin paradas. Cada acierto devuelve el color a la foto de la pareja del ciclo.
    Experiencia común copiada de «Clínica en regla»: escenario lógico de 360 × 640 escalado, placas, pausa, sonido, giro,
    más tiempo, estrellas y oficial. */
 :root{--verde:#004230;--verde2:#0d6b4f;--naranja:#ff5900;--naranjaAA:#c24400;--amarillo:#fcd100;--fondo:#f4f8f6;--texto:#1d2a30;--gris:#5b6b70;--ok:#178045;--mal:#d33a1f}
@@ -71,7 +71,7 @@ label.lento input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--v
 .reglas details{margin-top:8px;font-size:14px}
 .reglas summary{cursor:pointer;font-weight:700;color:var(--verde);min-height:44px;display:flex;align-items:center}
 /* ===== pantalla de juego: escenario lógico fijo de 360 × 640, escalado ===== */
-#app.jugando{max-width:none;padding:6px 6px calc(6px + env(safe-area-inset-bottom));height:100%;min-height:0;background:linear-gradient(rgba(10,6,0,.3),rgba(10,6,0,.45)),var(--fondo) center/cover no-repeat,#3b3026}
+#app.jugando{max-width:none;padding:6px 6px calc(6px + env(safe-area-inset-bottom));height:100%;min-height:0;background:#0a2a1f}   /* 16-12-2026 (José: «sin fondo… fondo liso»): sin la foto del archivo */
 .juego{flex:1;display:flex;flex-direction:column;min-height:0}
 .hud{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:0 auto 6px;width:100%;flex-wrap:nowrap}
 .hud .ctl{display:flex;gap:6px}
@@ -80,7 +80,7 @@ label.lento input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--v
 .marco{flex:1;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
 .lienzo{position:relative;flex:none}
 .esc{position:absolute;left:0;top:0;width:360px;height:640px;transform-origin:0 0}
-.esc::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,6,0,.12),rgba(10,6,0,.35)),var(--fondo) center/cover no-repeat;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35)}
+.esc::before{content:"";position:absolute;inset:-22px 0;background:#0f3a2b;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35)}
 /* ===== Todo plastilina (José, 18-11-2026): placas de plastilina con el texto en relieve ===== */
 .pl{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;border:0;cursor:pointer;padding:10px 16px 11px;
  background:var(--placa,url(aux_rect_crema.webp)) center/100% 100% no-repeat;color:#3d2a17;font:700 15px/1.15 Aleo,Georgia,serif;
@@ -99,19 +99,17 @@ label.lento input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--v
 .hud .pl{padding:9px 10px 10px;font:700 13px/1 Aleo,Georgia,serif;cursor:default;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hud button.pl{cursor:pointer;min-width:46px;min-height:46px;padding:0 10px}
 .hud .racha{display:none}.hud .racha.si{display:inline-flex;animation:salta .35s cubic-bezier(.3,1.7,.5,1)}
-/* la rueda: un disco de plastilina verde con 25 letras en el borde y la maqueta dentro */
+/* la rueda: un disco de plastilina verde con 25 letras en el borde y la foto de la pareja dentro */
 .disco{position:absolute;left:30px;top:10px;width:300px;height:300px;border-radius:50%;
  background:radial-gradient(circle at 38% 30%,#2f9a6f 0%,#137a52 38%,#0b5a3d 70%,#06402a 100%);
  box-shadow:inset 0 6px 10px rgba(255,255,255,.22),inset 0 -10px 18px rgba(0,0,0,.35),0 10px 18px rgba(0,0,0,.45)}
-.disco::after{content:"";position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#f6ecd6,#e4d1ab 70%,#cdb488);
- box-shadow:inset 0 5px 10px rgba(0,0,0,.35),inset 0 -2px 0 rgba(255,255,255,.4)}
-.maq{position:absolute;left:62px;top:42px;width:236px;height:236px;z-index:1;pointer-events:none}
-.maq svg{width:100%;height:100%;display:block;overflow:visible}
-.maq .pz{transition:opacity .3s}
-.maq .pz.fantasma{opacity:.13}
-.maq .pz.puesta{animation:pon .5s cubic-bezier(.3,1.6,.5,1)}
-.maq .pz,.maq .pz *{transform-box:fill-box;transform-origin:50% 100%}
-@keyframes pon{0%{transform:translateY(-26px) scale(.4);opacity:0}60%{transform:translateY(2px) scale(1.12);opacity:1}100%{transform:none}}
+.disco::after{content:"";position:absolute;inset:34px;border-radius:50%;
+ background:var(--centro,none) center 16%/cover no-repeat,radial-gradient(circle at 50% 40%,#f6ecd6,#e4d1ab 70%,#cdb488);
+ filter:grayscale(var(--gris,1)) sepia(calc(var(--gris,1)*.18)) brightness(calc(1 - var(--gris,1)*.06));transition:filter .6s ease}
+/* 16-12-2026 (José: centro con Alba y Samuel, «lo que consideres más premium»): la foto de la pareja de cada ciclo, nítida,
+   con viñeta interior; empieza en blanco y negro y cada acierto le devuelve color (--gris de 1 a 0) */
+.disco::before{content:"";position:absolute;inset:34px;border-radius:50%;z-index:1;pointer-events:none;
+ box-shadow:inset 0 6px 12px rgba(0,0,0,.4),inset 0 0 26px rgba(40,22,0,.35),inset 0 -2px 0 rgba(255,255,255,.4)}
 .tok{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2;
  font:800 15px/1 Aleo,Georgia,serif;color:#3d2a17;text-shadow:0 1px 0 rgba(255,255,255,.6);transition:transform .25s cubic-bezier(.3,1.6,.5,1);
  background:radial-gradient(circle at 35% 30%,#fffaf0,#e9d7b4 60%,#c9ad7e);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.7),0 3px 4px rgba(0,0,0,.4)}
@@ -121,11 +119,11 @@ label.lento input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--v
 .tok.ahora{transform:scale(1.32);z-index:3;box-shadow:0 0 0 3px #fff,0 0 0 5px #ff5900,0 0 16px 4px rgba(255,200,0,.85),0 4px 6px rgba(0,0,0,.4)}
 .tok.marca{animation:salta .4s cubic-bezier(.3,1.7,.5,1)}
 /* el reloj de arena (uno para toda la rueda) y la vuelta */
-.arena{position:absolute;left:314px;top:2px;width:42px;height:66px;z-index:4;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
-.arena svg{width:100%;height:100%;display:block}
+.arena{position:absolute;left:314px;top:-1px;width:42px;height:81px;z-index:4;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+.arena svg,.arena img{position:absolute;inset:0;width:100%;height:100%;display:block}   /* 16-12-2026: el reloj de plastilina de José (rueda_reloj.webp); la arena va DETRÁS del cristal */
 .arena.poca{animation:tiembla .5s ease-in-out infinite}
 @keyframes tiembla{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
-.tiempo{position:absolute;left:308px;top:66px;width:52px;padding:3px 0 4px;font:700 12px/1 Aleo,Georgia,serif;cursor:default;font-variant-numeric:tabular-nums;z-index:4}
+.tiempo{position:absolute;left:315px;top:-21px;width:40px;padding:3px 0 4px;font:700 12px/1 Aleo,Georgia,serif;cursor:default;font-variant-numeric:tabular-nums;z-index:4}
 .vuelta{position:absolute;left:4px;top:4px;padding:6px 10px 7px;font-size:12px;cursor:default;z-index:4}
 /* la definición, las tres fichas-palabra y «Paso» */
 .defi{position:absolute;left:4px;right:4px;top:316px;height:132px;padding:12px 16px 12px 12px;cursor:default;display:flex;gap:10px;align-items:center;justify-content:flex-start;text-align:left}
@@ -224,107 +222,154 @@ const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'M', 'N',
 const DEFS = {
  comun: [
   /* A */
-  { l: 'A', r: 'Aptitud', d: 'Lo único que recibe la empresa del reconocimiento médico, junto con las medidas: apto, apto con adaptaciones o no apto.', no: ['Asunción personal', 'Autoridad sanitaria'], img: 'nomina_ficha_pergamino', ap: '3.4' },
-  { l: 'A', r: 'Asunción personal', d: 'La empresaria o el empresario se ocupa de la prevención: hasta 10 personas, o hasta 25 con un único centro de trabajo.', no: ['Asesoramiento técnico', 'Autoridad laboral'], img: 'nomina_ficha_maletin', ap: '3.2' },
-  { l: 'A', r: 'Asesoramiento técnico', d: 'Lo ofrecen gratis las Administraciones públicas a las empresas de hasta 25 personas para cumplir sus obligaciones preventivas.', no: ['Asunción personal', 'Autoridad sanitaria'], img: 'nomina_ficha_movil', ap: '3.2' },
+  { l: 'A', r: 'Aptitud', d: 'Lo único que conoce la empresa del reconocimiento médico, además de las medidas: si la persona puede hacer su trabajo.', no: ['Analítica completa', 'Antecedente médico'], img: 'nomina_ficha_pergamino', ap: '3.4' },
+  { l: 'A', r: 'Asunción personal', d: 'La empresaria o el empresario se ocupa de la prevención; solo es posible en empresas pequeñas y sin actividades peligrosas.', no: ['Asesoramiento técnico', 'Autoridad laboral'], img: 'nomina_ficha_maletin', ap: '3.2' },
+  { l: 'A', r: 'Asesoramiento técnico', d: 'Ayuda sin coste que dan las Administraciones públicas a las empresas de hasta 25 personas para cumplir con la prevención.', no: ['Asunción personal', 'Autoridad sanitaria'], img: 'nomina_ficha_movil', ap: '3.2' },
   /* B */
-  { l: 'B', r: 'Básico', d: 'Nivel de formación mínima en prevención: 30 horas, o 50 en las actividades del anexo I.', no: ['Bienal', 'Bonificado'], img: 'serpiente_ficha_reloj', ap: '3.2' },
+  { l: 'B', r: 'Básico', d: 'Nivel de formación mínima en prevención: 30 horas, o 50 en las actividades más peligrosas.', no: ['Bajo', 'Breve'], img: 'serpiente_ficha_reloj', ap: '3.2' },
   { l: 'B', r: 'Habitual', d: 'Para asumir la prevención, la empresaria o el empresario tiene que trabajar en el centro de forma…', no: ['Obligatoria', 'Básica'], img: 'nomina_ficha_solluna', ap: '3.2' },
   /* C */
   { l: 'C', r: 'Comité de seguridad y salud', d: 'Órgano de consulta regular sobre prevención: se constituye desde 50 personas y se reúne cada trimestre.', no: ['Comité de empresa', 'Concierto'], img: 'nomina_ficha_plantilla', ap: '3.1.2' },
-  { l: 'C', r: 'Confidencial', d: 'Requisito de la vigilancia de la salud: a los datos médicos solo acceden el personal sanitario y la autoridad sanitaria.', no: ['Colectiva', 'Consentimiento expreso'], img: 'nomina_ficha_candado', ap: '3.4' },
-  { l: 'C', r: 'Colegiado', d: 'Así es el comité de seguridad y salud: las decisiones las toma el conjunto de sus miembros.', no: ['Confidencial', 'Comité de empresa'], img: 'serpiente_ficha_engranaje', ap: '3.1.2' },
+  { l: 'C', r: 'Confidencial', d: 'Requisito de la vigilancia de la salud: los datos médicos quedan en secreto y la empresa no los ve.', no: ['Colectiva', 'Completa'], img: 'nomina_ficha_candado', ap: '3.4' },
+  { l: 'C', r: 'Colegiado', d: 'Así es el comité de seguridad y salud: las decisiones las toma el conjunto de sus miembros.', no: ['Confidencial', 'Cualificado'], img: 'serpiente_ficha_engranaje', ap: '3.1.2' },
   /* D */
-  { l: 'D', r: 'Delegados de prevención', d: 'Representantes de la plantilla con funciones específicas en prevención; se designan por y entre los representantes del personal.', no: ['Delegado de personal', 'Daños a la salud'], img: 'nomina_ficha_megafono', ap: '3.1.1' },
-  { l: 'D', r: 'Delegado de personal', d: 'En las empresas de 6 a 30 personas, es también el delegado de prevención.', no: ['Delegados de prevención', 'Daños a la salud'], img: 'nomina_ficha_tarjeta', ap: '3.1.1' },
+  { l: 'D', r: 'Delegados de prevención', d: 'Representantes de la plantilla con funciones propias en prevención; los eligen los representantes del personal de entre ellos.', no: ['Delegados de personal', 'Delegados sindicales'], img: 'nomina_ficha_megafono', ap: '3.1.1' },
+  { l: 'D', r: 'Delegado de personal', d: 'Representante de la plantilla que, en las empresas de 6 a 30 personas, asume también las funciones de prevención.', no: ['Director de recursos humanos', 'Dueño de la empresa'], img: 'nomina_ficha_tarjeta', ap: '3.1.1' },
   /* E */
   { l: 'E', r: 'Evaluación de riesgos', d: 'Detecta y valora los riesgos que no se pueden evitar; se hace antes de empezar la actividad y en cada puesto.', no: ['Ejecución', 'Estructura organizativa'], img: 'nomina_ficha_grafica', ap: '3.3.2' },
-  { l: 'E', r: 'Ejecución', d: 'Cuarta fase de la gestión de la prevención: aplicar las medidas, la formación y la vigilancia de la salud.', no: ['Evaluación de riesgos', 'Especialidades'], img: 'nomina_ficha_herramientas', ap: '3.3' },
-  { l: 'E', r: 'Especialidades', d: 'Son cuatro: medicina del trabajo, seguridad en el trabajo, higiene industrial, y ergonomía y psicosociología aplicada.', no: ['Especialmente sensibles', 'Estructura organizativa'], img: 'nomina_ficha_maleta', ap: '3.2' },
-  { l: 'E', r: 'Específica', d: 'Requisito de la vigilancia de la salud: según los riesgos del puesto, no un reconocimiento general.', no: ['Exclusiva', 'Especializada'], img: 'serpiente_ficha_termometro', ap: '3.4' },
+  { l: 'E', r: 'Ejecución', d: 'Cuarta fase de la gestión de la prevención: aplicar las medidas, la formación y la vigilancia de la salud.', no: ['Evaluación de riesgos', 'Eliminación del riesgo'], img: 'nomina_ficha_herramientas', ap: '3.3' },
+  { l: 'E', r: 'Especialidades', d: 'Son cuatro ramas técnicas de la prevención; un servicio propio debe cubrir al menos dos de ellas.', no: ['Etapas', 'Evaluaciones'], img: 'nomina_ficha_maleta', ap: '3.2' },
+  { l: 'E', r: 'Específica', d: 'Requisito de la vigilancia de la salud: según los riesgos del puesto, no un reconocimiento general.', no: ['Exclusiva', 'Exhaustiva'], img: 'serpiente_ficha_termometro', ap: '3.4' },
   /* F */
-  { l: 'F', r: 'Facultades', d: 'Los medios que tienen los delegados de prevención para hacer su trabajo, como visitar los lugares de trabajo.', no: ['Fases', 'Formación'], img: 'nomina_ficha_llaves', ap: '3.1.1' },
-  { l: 'F', r: 'Fases', d: 'Son cinco en la gestión de la prevención: plan, evaluación, planificación, ejecución y control.', no: ['Facultades', 'Funciones'], img: 'nomina_ficha_escalera', ap: '3.3' },
-  { l: 'F', r: 'Formación', d: 'El RD 39/1997 organiza la mínima para ocuparse de la prevención en tres niveles: básico, intermedio y superior.', no: ['Facultades', 'Fases'], img: 'nomina_ficha_pizarra', ap: '3.2' },
+  { l: 'F', r: 'Facultades', d: 'Los medios que tienen los delegados de prevención para hacer su trabajo, como recibir información o proponer medidas.', no: ['Funciones', 'Fases'], img: 'nomina_ficha_llaves', ap: '3.1.1' },
+  { l: 'F', r: 'Fases', d: 'Son cinco en la gestión de la prevención y van una detrás de otra, como los peldaños de una escalera.', no: ['Facultades', 'Funciones'], img: 'nomina_ficha_escalera', ap: '3.3' },
+  { l: 'F', r: 'Formación', d: 'La necesita, como mínimo, quien se ocupa de la prevención; tiene tres niveles según lo que pueda hacer.', no: ['Facultad', 'Función'], img: 'nomina_ficha_pizarra', ap: '3.2' },
   /* G */
-  { l: 'G', r: 'Gratuita', d: 'Así es siempre la vigilancia de la salud: la paga la empresa y su coste nunca recae en la plantilla.', no: ['General', 'Grave'], img: 'nomina_ficha_paga', ap: '3.4' },
-  { l: 'G', r: 'Garantías', d: 'Los delegados de prevención tienen las mismas que el resto de la representación del personal.', no: ['Gestión', 'Gratuita'], img: 'nomina_ficha_paraguas', ap: '3.1.1' },
+  { l: 'G', r: 'Gratuita', d: 'Así es siempre la vigilancia de la salud: la paga la empresa y su coste nunca recae en la plantilla.', no: ['General', 'Grupal'], img: 'nomina_ficha_paga', ap: '3.4' },
+  { l: 'G', r: 'Garantías', d: 'Los delegados de prevención tienen las mismas que el resto de la representación del personal.', no: ['Gratificaciones', 'Guardias'], img: 'nomina_ficha_paraguas', ap: '3.1.1' },
   /* H */
-  { l: 'H', r: 'Historia clínica', d: 'Recoge los datos de la vigilancia de la salud y se conserva al menos cinco años desde el alta de cada proceso asistencial.', no: ['Higiene industrial', 'Habitual'], img: 'nomina_ficha_convenio', ap: '3.4' },
-  { l: 'H', r: 'Higiene industrial', d: 'Una de las cuatro especialidades preventivas, junto con la medicina del trabajo, la seguridad y la ergonomía.', no: ['Historia clínica', 'Habitual'], img: 'serpiente_ficha_matraz', ap: '3.2' },
+  { l: 'H', r: 'Historia clínica', d: 'Recoge los datos de la vigilancia de la salud; por regla general, se conserva al menos cinco años desde el alta.', no: ['Higiene industrial', 'Historial laboral'], img: 'nomina_ficha_convenio', ap: '3.4' },
+  { l: 'H', r: 'Higiene industrial', d: 'Especialidad preventiva que estudia los contaminantes del trabajo: químicos, físicos y biológicos.', no: ['Higiene postural', 'Historia clínica'], img: 'serpiente_ficha_matraz', ap: '3.2' },
   /* I */
-  { l: 'I', r: 'Inspección de Trabajo', d: 'Los delegados de prevención pueden acompañarla en sus visitas y hacerle observaciones.', no: ['INSST', 'Individual'], img: 'serpiente_ficha_ojo', ap: '3.1.1' },
-  { l: 'I', r: 'Intermedio', d: 'Nivel de formación en prevención de 300 horas: permite hacer evaluaciones de riesgos y proponer medidas.', no: ['Individual', 'Importante'], img: 'nomina_ficha_libro', ap: '3.2' },
-  { l: 'I', r: 'Individual', d: 'Vigilancia de la salud con pruebas a cada persona para detectar a tiempo los daños y valorar su aptitud para el puesto.', no: ['Intermedio', 'Integrada'], img: 'serpiente_ficha_brazos', ap: '3.4' },
+  { l: 'I', r: 'Inspección de Trabajo', d: 'Organismo público que vigila que las empresas cumplan las normas; los delegados pueden acompañarlo en sus visitas.', no: ['INSST', 'Inspección sanitaria'], img: 'serpiente_ficha_ojo', ap: '3.1.1' },
+  { l: 'I', r: 'Intermedio', d: 'Nivel de formación en prevención de 300 horas: permite hacer evaluaciones de riesgos y proponer medidas.', no: ['Inicial', 'Importante'], img: 'nomina_ficha_libro', ap: '3.2' },
+  { l: 'I', r: 'Individual', d: 'Vigilancia de la salud con pruebas a cada persona para detectar a tiempo los daños y ver si puede hacer su trabajo.', no: ['Integrada', 'Interna'], img: 'serpiente_ficha_brazos', ap: '3.4' },
   /* J */
-  { l: 'J', r: 'Servicio de prevención ajeno', d: 'Entidad especializada y acreditada que se ocupa de la prevención de la empresa mediante un concierto; la opción más frecuente en las pymes.', no: ['Personas trabajadoras designadas', 'Medicina del trabajo'], img: 'nomina_ficha_edificio', ap: '3.2' },
-  { l: 'J', r: 'Medicina del trabajo', d: 'Especialidad preventiva que, con la enfermería del trabajo, hace la vigilancia de la salud.', no: ['Seguridad en el trabajo', 'Inspección de Trabajo'], img: 'serpiente_ficha_oido', ap: '3.4' },
-  { l: 'J', r: 'Personas trabajadoras designadas', d: 'Miembros de la plantilla que la empresa elige para ocuparse de la prevención, con la formación, el tiempo y los medios necesarios.', no: ['Servicio de prevención ajeno', 'Medicina del trabajo'], img: 'nomina_ficha_tarjeta', ap: '3.2' },
+  { l: 'J', r: 'Servicio de prevención ajeno', d: 'Entidad acreditada que la empresa contrata para que lleve su prevención; es la opción más frecuente en las pymes.', no: ['Mutua de accidentes de trabajo', 'Persona trabajadora designada'], img: 'nomina_ficha_edificio', ap: '3.2' },
+  { l: 'J', r: 'Medicina del trabajo', d: 'Especialidad preventiva que, con la enfermería del trabajo, hace la vigilancia de la salud.', no: ['Seguridad en el trabajo', 'Psicología del trabajo'], img: 'serpiente_ficha_oido', ap: '3.4' },
+  { l: 'J', r: 'Personas trabajadoras designadas', d: 'Miembros de la plantilla que la empresa elige para ocuparse de la prevención, con formación, tiempo y medios.', no: ['Representantes de los trabajadores', 'Trabajadores especialmente sensibles'], img: 'nomina_ficha_tarjeta', ap: '3.2' },
   /* L */
-  { l: 'L', r: 'Colectiva', d: 'Vigilancia de la salud que analiza los datos de toda la plantilla para descubrir problemas comunes.', no: ['Individual', 'Confidencial'], img: 'nomina_ficha_pantalla', ap: '3.4' },
+  { l: 'L', r: 'Colectiva', d: 'Vigilancia de la salud que analiza los datos de toda la plantilla para descubrir problemas comunes.', no: ['Individual', 'Puntual'], img: 'nomina_ficha_pantalla', ap: '3.4' },
   { l: 'L', r: 'Control', d: 'Quinta fase de la gestión de la prevención: comprobar que las medidas funcionan y corregir lo que falla.', no: ['Planificación', 'Evaluación de riesgos'], img: 'nomina_ficha_regla', ap: '3.3' },
   /* M */
-  { l: 'M', r: 'Mancomunado', d: 'Servicio de prevención que comparten empresas de un mismo edificio, sector o polígono; cuenta como propio.', no: ['Medicina del trabajo', 'Mejora continua'], img: 'serpiente_ficha_fabrica', ap: '3.2' },
-  { l: 'M', r: 'Modalidad', d: 'Cada forma de organizar la prevención: la empresa elige una, o combina varias, tras consultar a la representación de la plantilla.', no: ['Mancomunado', 'Mejora continua'], img: 'nomina_ficha_mudanza', ap: '3.2' },
-  { l: 'M', r: 'Mejora continua', d: 'Así es la gestión de la prevención: un ciclo que no se acaba nunca.', no: ['Mancomunado', 'Modalidad'], img: 'serpiente_ficha_repetir', ap: '3.3' },
+  { l: 'M', r: 'Mancomunado', d: 'Servicio de prevención que comparten empresas de un mismo edificio, sector o polígono; cuenta como propio.', no: ['Mixto', 'Municipal'], img: 'serpiente_ficha_fabrica', ap: '3.2' },
+  { l: 'M', r: 'Modalidad', d: 'Cada forma de organizar la prevención; la empresa elige una o combina varias.', no: ['Medida', 'Memoria'], img: 'nomina_ficha_mudanza', ap: '3.2' },
+  { l: 'M', r: 'Mejora continua', d: 'Así se llama el ciclo de la gestión de la prevención, que no se acaba nunca.', no: ['Memoria anual', 'Matriz de riesgos'], img: 'serpiente_ficha_repetir', ap: '3.3' },
   /* N */
-  { l: 'N', r: 'Planificación', d: 'Tercera fase de la gestión de la prevención: qué medidas, quién, con qué medios y en qué plazo.', no: ['Ejecución', 'Evaluación de riesgos'], img: 'nomina_ficha_calendario', ap: '3.3.3' },
-  { l: 'N', r: 'Concierto', d: 'Contrato con el que un servicio de prevención ajeno presta el servicio a la empresa.', no: ['Consentimiento expreso', 'Competencias'], img: 'nomina_ficha_billete', ap: '3.2' },
+  { l: 'N', r: 'Planificación', d: 'Tercera fase de la gestión de la prevención: decidir qué medidas se toman, quién se encarga y con qué medios.', no: ['Ejecución', 'Evaluación de riesgos'], img: 'nomina_ficha_calendario', ap: '3.3.3' },
+  { l: 'N', r: 'Concierto', d: 'Contrato con el que una entidad especializada de fuera lleva la prevención de la empresa.', no: ['Convenio', 'Nombramiento'], img: 'nomina_ficha_billete', ap: '3.2' },
   /* Ñ */
-  { l: 'Ñ', r: 'Daños a la salud', d: 'Los delegados de prevención tienen derecho a ser informados de ellos y a presentarse en el lugar de los hechos.', no: ['Dañino', 'Empresas pequeñas'], img: 'serpiente_ficha_dolor', ap: '3.1.1' },
-  { l: 'Ñ', r: 'Extremadamente dañino', d: 'Gravedad de las amputaciones, las fracturas mayores, las intoxicaciones, las lesiones mortales o el cáncer.', no: ['Ligeramente dañino', 'Dañino'], img: 'serpiente_ficha_columna', ap: '3.3.2' },
-  { l: 'Ñ', r: 'Ligeramente dañino', d: 'Gravedad de los daños superficiales y las molestias: pequeños cortes, irritación de los ojos, dolor de cabeza.', no: ['Dañino', 'Extremadamente dañino'], img: 'serpiente_ficha_tirita', ap: '3.3.2' },
-  { l: 'Ñ', r: 'Dañino', d: 'Gravedad de las laceraciones, las quemaduras, las fracturas menores, la sordera, la dermatitis o el asma.', no: ['Ligeramente dañino', 'Extremadamente dañino'], img: 'serpiente_ficha_quemado', ap: '3.3.2' },
+  { l: 'Ñ', r: 'Daños a la salud', d: 'Los delegados de prevención tienen derecho a ser informados de ellos y a presentarse en el lugar de los hechos.', no: ['Daños materiales', 'Riesgos pequeños'], img: 'serpiente_ficha_dolor', ap: '3.1.1' },
+  { l: 'Ñ', r: 'Extremadamente dañino', d: 'Gravedad de las amputaciones, las fracturas mayores, las intoxicaciones, las lesiones mortales o el cáncer.', no: ['Ligeramente dañino', 'Dañino'], img: 'serpiente_ficha_columna', ap: '3.3.2', txt: '3.3.2 (actividad 3.11)' },
+  { l: 'Ñ', r: 'Ligeramente dañino', d: 'Gravedad de los daños superficiales y las molestias: pequeños cortes, irritación de los ojos, dolor de cabeza.', no: ['Dañino', 'Extremadamente dañino'], img: 'serpiente_ficha_dolor', ap: '3.3.2', txt: '3.3.2 (actividad 3.11)' },
+  { l: 'Ñ', r: 'Dañino', d: 'Gravedad de las heridas profundas, las quemaduras, las fracturas menores, la sordera, la dermatitis o el asma.', no: ['Ligeramente dañino', 'Extremadamente dañino'], img: 'serpiente_ficha_quemado', ap: '3.3.2', txt: '3.3.2 (actividad 3.11)' },
   /* O */
-  { l: 'O', r: 'Organización de la prevención', d: 'Parte del plan de prevención que recoge la modalidad elegida y los órganos de representación.', no: ['Organización de la producción', 'Órgano paritario'], img: 'serpiente_ficha_estanteria', ap: '3.3.1' },
-  { l: 'O', r: 'Origen', d: 'Lo primero es evitar el riesgo y combatirlo en su…', no: ['Organizativa', 'Obligatoria'], img: 'serpiente_ficha_diana', ap: '3.3.3' },
+  { l: 'O', r: 'Organización de la prevención', d: 'Parte del plan que recoge quién se ocupa de la prevención en la empresa y los órganos de representación.', no: ['Organización de la producción', 'Objetivos de la empresa'], img: 'serpiente_ficha_estanteria', ap: '3.3.1' },
+  { l: 'O', r: 'Origen', d: 'Primer principio de la prevención: evitar el riesgo y, si no se puede, combatirlo en su…', no: ['Organización', 'Orden'], img: 'serpiente_ficha_diana', ap: '3.3.3' },
   /* P */
-  { l: 'P', r: 'Plan de prevención', d: 'Herramienta, por escrito, con la que la empresa integra la prevención en su gestión.', no: ['Planificación', 'Política'], img: 'nomina_ficha_libro', ap: '3.3.1' },
-  { l: 'P', r: 'Paritario', d: 'Así es el comité de seguridad y salud: tiene el mismo número de miembros por cada parte.', no: ['Periódico', 'Prolongado'], img: 'nomina_ficha_idiomas', ap: '3.1.2' },
-  { l: 'P', r: 'Periódica', d: 'Requisito de la vigilancia de la salud: al incorporarse, tras una ausencia larga por motivos de salud y a intervalos regulares.', no: ['Prolongada', 'Proporcionada'], img: 'serpiente_ficha_calendario', ap: '3.4' },
+  { l: 'P', r: 'Plan de prevención', d: 'Documento escrito con el que la empresa integra la seguridad y la salud en toda su gestión y en todos sus niveles.', no: ['Política', 'Protocolo'], img: 'nomina_ficha_libro', ap: '3.3.1' },
+  { l: 'P', r: 'Paritario', d: 'Así es el comité de seguridad y salud: tiene el mismo número de miembros por cada parte.', no: ['Periódico', 'Proporcional'], img: 'nomina_ficha_idiomas', ap: '3.1.2' },
+  { l: 'P', r: 'Periódica', d: 'Requisito de la vigilancia de la salud: al incorporarse, tras una ausencia larga por salud y a intervalos regulares.', no: ['Puntual', 'Proporcionada'], img: 'serpiente_ficha_calendario', ap: '3.4' },
   { l: 'P', r: 'Prolongada', d: 'Requisito de la vigilancia de la salud: si el riesgo lo exige, sigue después de terminar la relación laboral.', no: ['Periódica', 'Proporcionada'], img: 'serpiente_ficha_pulmones', ap: '3.4' },
-  { l: 'P', r: 'Personal sanitario', d: 'Quien hace la vigilancia de la salud, con competencia técnica, formación y capacidad acreditada; nunca la dirección.', no: ['Personas trabajadoras designadas', 'Plantilla'], img: 'serpiente_ficha_jeringa', ap: '3.4' },
+  { l: 'P', r: 'Personal sanitario', d: 'Quien hace la vigilancia de la salud, con competencia técnica, formación y capacidad acreditada; nunca la dirección.', no: ['Personal técnico', 'Personal de recursos humanos'], img: 'serpiente_ficha_jeringa', ap: '3.4' },
   /* Q */
-  { l: 'Q', r: 'Requisitos', d: 'Condiciones que debe cumplir la vigilancia de la salud, como ser gratuita, específica y confidencial.', no: ['Organismo equiparado', 'Equipos de protección individual'], img: 'nomina_ficha_diana', ap: '3.4' },
-  { l: 'Q', r: 'Equipos de protección individual', d: 'En el orden de la prevención van los últimos: después de evitar el riesgo, de la protección colectiva y de las medidas organizativas.', no: ['Requisitos', 'Organismo equiparado'], img: 'serpiente_ficha_guante', ap: '3.3.3' },
+  { l: 'Q', r: 'Requisitos', d: 'Condiciones que la ley exige a la vigilancia de la salud para que respete los derechos de la persona.', no: ['Chequeos médicos', 'Equipos sanitarios'], img: 'nomina_ficha_diana', ap: '3.4' },
+  { l: 'Q', r: 'Equipos de protección individual', d: 'En el orden de la prevención van los últimos, como complemento, cuando lo demás no basta.', no: ['Equipos de protección colectiva', 'Equipos de emergencia'], img: 'serpiente_ficha_guante', ap: '3.3.3' },
   /* R */
-  { l: 'R', r: 'Riesgo grave e inminente', d: 'Ante él, los delegados de prevención pueden pedir a la representación de la plantilla que acuerde paralizar la actividad.', no: ['Riesgo importante', 'Revisión'], img: 'serpiente_ficha_alerta', ap: '3.1.1' },
-  { l: 'R', r: 'Revisión', d: 'Le toca a la evaluación de riesgos cuando cambian las condiciones de trabajo o se detectan daños a la salud.', no: ['Requisitos', 'Reconocimiento médico'], img: 'nomina_ficha_reloj', ap: '3.3.2' },
-  { l: 'R', r: 'Representantes de la empresa', d: 'Forman el comité de seguridad y salud con los delegados de prevención, en el mismo número.', no: ['Representantes del personal', 'Revisión'], img: 'nomina_ficha_chaqueta', ap: '3.1.2' },
+  { l: 'R', r: 'Riesgo grave e inminente', d: 'Ante él, los delegados de prevención pueden pedir a la representación de la plantilla que acuerde paralizar la actividad.', no: ['Riesgo importante', 'Riesgo moderado'], img: 'serpiente_ficha_alerta', ap: '3.1.1' },
+  { l: 'R', r: 'Revisión', d: 'Lo que hay que hacer con la valoración de los riesgos cuando cambian las condiciones de trabajo o aparecen daños.', no: ['Registro', 'Reunión del comité'], img: 'nomina_ficha_reloj', ap: '3.3.2' },
+  { l: 'R', r: 'Representantes de la empresa', d: 'Forman el comité de seguridad y salud con los delegados de prevención, en el mismo número.', no: ['Representantes del personal', 'Representantes sindicales'], img: 'nomina_ficha_chaqueta', ap: '3.1.2' },
   /* S */
-  { l: 'S', r: 'Servicio de prevención propio', d: 'Obligatorio con más de 500 personas, o desde 250 si la actividad figura en el anexo I.', no: ['Servicio de prevención ajeno', 'Servicio de prevención mancomunado'], img: 'nomina_ficha_tejado', ap: '3.2' },
-  { l: 'S', r: 'Superior', d: 'Nivel de formación en prevención con titulación universitaria y al menos 600 horas acreditadas por una universidad.', no: ['Sanitario', 'Seguridad en el trabajo'], img: 'nomina_ficha_birrete', ap: '3.2' },
-  { l: 'S', r: 'Sin discriminación', d: 'Requisito de la vigilancia de la salud: sus resultados no pueden usarse para perjudicar a la persona.', no: ['Superior', 'Sanitaria'], img: 'serpiente_ficha_mano', ap: '3.4' },
+  { l: 'S', r: 'Servicio de prevención propio', d: 'Obligatorio con más de 500 personas, o desde 250 si la actividad es especialmente peligrosa.', no: ['Servicio de prevención ajeno', 'Servicio de prevención mancomunado'], img: 'nomina_ficha_tejado', ap: '3.2' },
+  { l: 'S', r: 'Superior', d: 'Nivel de formación en prevención con titulación universitaria y al menos 600 horas acreditadas por una universidad.', no: ['Sanitario', 'Secundario'], img: 'nomina_ficha_libro', ap: '3.2' },
+  { l: 'S', r: 'Sin discriminación', d: 'Requisito de la vigilancia de la salud: sus resultados no pueden usarse para perjudicar a la persona.', no: ['Sistemática', 'Sanitaria'], img: 'serpiente_ficha_mano', ap: '3.4' },
   /* T */
-  { l: 'T', r: 'Tiempo de trabajo efectivo', d: 'Así cuentan para los delegados de prevención las reuniones del comité, sin descontarlas de su crédito de horas.', no: ['Trimestral', 'Tiempo de descanso'], img: 'serpiente_ficha_reloj', ap: '3.1.1' },
-  { l: 'T', r: 'Voluntaria', d: 'Así es, por regla general, la vigilancia de la salud: hace falta el consentimiento de la persona.', no: ['Obligatoria', 'Gratuita'], img: 'nomina_ficha_pergamino', ap: '3.4' },
+  { l: 'T', r: 'Tiempo de trabajo efectivo', d: 'Así cuentan para los delegados de prevención las reuniones del comité, sin descontarlas de su crédito de horas.', no: ['Tiempo de descanso', 'Tiempo sindical'], img: 'serpiente_ficha_reloj', ap: '3.1.1' },
+  { l: 'T', r: 'Voluntaria', d: 'Así es, por regla general, la vigilancia de la salud: hace falta el consentimiento de la persona.', no: ['Obligatoria', 'Rutinaria'], img: 'nomina_ficha_pergamino', ap: '3.4' },
   /* U */
-  { l: 'U', r: 'Consulta', d: 'La empresa debe hacerla a la plantilla, con la debida antelación, sobre lo que afecta a su seguridad y salud.', no: ['Facultades', 'Funciones'], img: 'nomina_ficha_idiomas', ap: '3.1' },
-  { l: 'U', r: 'Único centro de trabajo', d: 'Si la empresa tiene solo uno, la asunción personal de la prevención llega hasta 25 personas, en vez de 10.', no: ['Universitaria', 'Asunción personal'], img: 'nomina_ficha_edificio', ap: '3.2' },
-  { l: 'U', r: 'Política, objetivos y recursos', d: 'Parte del plan de prevención con los compromisos de la empresa, sus metas y sus recursos.', no: ['Estructura organizativa', 'Organización de la producción'], img: 'nomina_ficha_diana', ap: '3.3.1' },
+  { l: 'U', r: 'Consulta', d: 'La empresa debe hacerla a la plantilla, con la debida antelación, sobre lo que afecta a su seguridad y salud.', no: ['Auditoría', 'Reunión'], img: 'nomina_ficha_idiomas', ap: '3.1' },
+  { l: 'U', r: 'Único centro de trabajo', d: 'Condición para que la empresaria o el empresario pueda ocuparse de la prevención con hasta 25 personas, en vez de 10.', no: ['Seguro de accidentes', 'Auditoría externa'], img: 'nomina_ficha_edificio', ap: '3.2' },
+  { l: 'U', r: 'Política, objetivos y recursos', d: 'Parte del plan con los compromisos de la empresa, lo que quiere conseguir y los medios con que cuenta.', no: ['Estructura organizativa', 'Organización de la producción'], img: 'nomina_ficha_diana', ap: '3.3.1' },
   /* V */
-  { l: 'V', r: 'Vigilancia de la salud', d: 'Derecho de la persona trabajadora y medida de prevención: detecta a tiempo los daños y adapta el trabajo a la persona.', no: ['Valoración del riesgo', 'Visita de la Inspección'], img: 'serpiente_ficha_termometro', ap: '3.4' },
-  { l: 'V', r: 'Visitar', d: 'Facultad de los delegados de prevención: recorrer los lugares de trabajo y comunicarse con la plantilla.', no: ['Vigilar', 'Valorar'], img: 'nomina_ficha_bota', ap: '3.1.1' },
-  { l: 'V', r: 'Vigilar', d: 'Competencia de los delegados de prevención: … y controlar que se cumple la normativa de prevención.', no: ['Visitar', 'Valorar'], img: 'serpiente_ficha_ojo', ap: '3.1.1' },
+  { l: 'V', r: 'Vigilancia de la salud', d: 'Derecho de la persona trabajadora y medida de prevención: detecta a tiempo los daños y adapta el trabajo a la persona.', no: ['Valoración del riesgo', 'Ventilación'], img: 'serpiente_ficha_termometro', ap: '3.4' },
+  { l: 'V', r: 'Visitar', d: 'Facultad de los delegados de prevención: acudir a los lugares de trabajo y hablar allí con la plantilla.', no: ['Votar', 'Valorar'], img: 'nomina_ficha_bota', ap: '3.1.1' },
+  { l: 'V', r: 'Vigilar', d: 'Competencia de los delegados de prevención: estar pendientes de que la empresa cumpla la normativa de prevención.', no: ['Visitar', 'Valorar'], img: 'serpiente_ficha_ojo', ap: '3.1.1' },
   /* X */
-  { l: 'X', r: 'Anexo I', d: 'Lista del RD 39/1997 de actividades especialmente peligrosas: con ellas, la asunción personal no es posible.', no: ['Consentimiento expreso', 'Exclusiva'], img: 'nomina_ficha_alerta', ap: '3.2' },
-  { l: 'X', r: 'Consentimiento expreso', d: 'Sin él, nadie más que el personal sanitario y la autoridad sanitaria accede a los datos médicos de una persona.', no: ['Anexo I', 'Exclusiva'], img: 'nomina_ficha_convenio', ap: '3.4' },
-  { l: 'X', r: 'Exclusiva', d: 'Así dedica la empresa sus medios propios a la prevención cuando tiene un servicio de prevención propio.', no: ['Consentimiento expreso', 'Anexo I'], img: 'nomina_ficha_llavecoche', ap: '3.2' },
+  { l: 'X', r: 'Anexo I', d: 'Lista de actividades especialmente peligrosas del real decreto 39/1997.', no: ['Anexo II', 'Texto refundido'], img: 'nomina_ficha_alerta', ap: '3.2' },
+  { l: 'X', r: 'Consentimiento expreso', d: 'Sin él, la empresa no puede ver los datos médicos de una persona trabajadora.', no: ['Expediente personal', 'Examen médico'], img: 'nomina_ficha_convenio', ap: '3.4' },
+  { l: 'X', r: 'Exclusiva', d: 'Así es la dedicación de los medios de un servicio propio: no hacen otras tareas que la prevención.', no: ['Mixta', 'Flexible'], img: 'nomina_ficha_llavecoche', ap: '3.2' },
   /* Y */
-  { l: 'Y', r: 'Ley de Prevención de Riesgos Laborales', d: 'Reconoce a la plantilla el derecho a ser consultada y a participar en todo lo que afecta a su seguridad y salud.', no: ['Comité de seguridad y salud', 'Política, objetivos y recursos'], img: 'serpiente_ficha_salvavidas', ap: '3.1' },
-  { l: 'Y', r: 'Ergonomía y psicosociología aplicada', d: 'Dos disciplinas que cuentan como una sola de las cuatro especialidades preventivas.', no: ['Medicina y enfermería del trabajo', 'Ley de Prevención de Riesgos Laborales'], img: 'serpiente_ficha_postura', ap: '3.2' },
+  { l: 'Y', r: 'Ley de Prevención de Riesgos Laborales', d: 'Reconoce a la plantilla el derecho a participar en todo lo que afecta a su seguridad y salud.', no: ['Ley de autonomía del paciente', 'Ley General de la Seguridad Social'], img: 'serpiente_ficha_salvavidas', ap: '3.1' },
+  { l: 'Y', r: 'Ergonomía y psicosociología aplicada', d: 'Dos disciplinas que, juntas, forman una sola de las cuatro ramas técnicas de la prevención.', no: ['Higiene y seguridad industrial', 'Seguridad y salud laboral'], img: 'serpiente_ficha_postura', ap: '3.2' },
   /* Z */
-  { l: 'Z', r: 'Plazo', d: 'En la planificación, cada medida dice qué se hace, quién se responsabiliza, con qué medios y en qué…', no: ['Paralizar', 'Organizativa'], img: 'nomina_ficha_crono', ap: '3.3.3' },
-  { l: 'Z', r: 'Organizativa', d: 'Tipo de medida que, junto con la protección colectiva, va antes que los equipos de protección individual.', no: ['Especializada', 'Plazo'], img: 'nomina_ficha_herramientas', ap: '3.3.3' }
+  { l: 'Z', r: 'Plazo', d: 'Lo que se fija para cada medida preventiva, además de qué se hace, quién y con qué medios: cuándo debe estar hecha.', no: ['Zona', 'Organización'], img: 'nomina_ficha_crono', ap: '3.3.3' },
+  { l: 'Z', r: 'Organizativa', d: 'Tipo de medida que cambia cómo se trabaja; en el orden de la prevención va justo antes de los equipos de cada persona.', no: ['Especializada', 'Personalizada'], img: 'nomina_ficha_herramientas', ap: '3.3.3' },
+  /* --- nuevas (16-12-2026): más ruedas distintas --- */
+  { l: 'A', r: 'Autoridad laboral', d: 'Recibe el aviso de que se ha parado la actividad por un peligro grave y lo confirma o lo anula en 24 horas.', no: ['Autoridad sanitaria', 'Asamblea de la plantilla'], img: 'serpiente_ficha_crono', ap: '3.1.1' },
+  { l: 'A', r: 'Amianto', d: 'Por haber estado expuesta a él, una persona sigue con sus reconocimientos médicos tras acabar su contrato.', no: ['Aluminio', 'Algodón'], img: 'nomina_ficha_tejado', ap: '3.4' },
+  { l: 'B', r: 'Probabilidad', d: 'Con las consecuencias, una de las dos cosas que se combinan para estimar el nivel de cada riesgo.', no: ['Número de personas trabajadoras', 'Duración del trabajo'], img: 'nomina_ficha_grafica', ap: '3.3.2' },
+  { l: 'B', r: 'Embarazo', d: 'Con la salud o la edad, motivo para volver a valorar los riesgos cuando se incorpora una trabajadora.', no: ['Trabajo a tiempo parcial', 'Cambio de domicilio'], img: 'nomina_ficha_paraguas', ap: '3.3.2' },
+  { l: 'B', r: 'Responsabilidades', d: 'Con las funciones, lo que la parte del plan sobre la estructura asigna a cada nivel jerárquico.', no: ['Subvenciones', 'Bonificaciones'], img: 'nomina_ficha_escalera', ap: '3.3.1' },
+  { l: 'C', r: 'Cualificación adecuada', d: 'La necesita el personal que valora los riesgos de cada puesto antes de empezar la actividad.', no: ['Colegiación profesional', 'Contratación indefinida'], img: 'nomina_ficha_libro', ap: '3.3.2' },
+  { l: 'C', r: 'Capacidad necesaria', d: 'La necesita la empresaria o el empresario para ocuparse en persona de la prevención de su empresa.', no: ['Carrera universitaria', 'Colegiación profesional'], img: 'nomina_ficha_maletin', ap: '3.2' },
+  { l: 'D', r: 'Documentados', d: 'Así deben quedar los reconocimientos médicos: sus datos se guardan años y la persona tiene derecho a verlos.', no: ['Divulgados', 'Duplicados'], img: 'serpiente_ficha_agenda', ap: '3.4' },
+  { l: 'D', r: 'Datos de la empresa', d: 'Parte del plan con su identificación, su actividad y el número y las características de sus centros y su plantilla.', no: ['Diagnóstico de riesgos', 'Directorio de proveedores'], img: 'nomina_ficha_edificio', ap: '3.3.1' },
+  { l: 'D', r: 'Discapacidad', d: 'Con las características personales o el estado biológico, motivo por el que la ley protege más a una persona.', no: ['Dedicación', 'Disponibilidad'], img: 'serpiente_ficha_mano', ap: '3.4' },
+  { l: 'E', r: 'Especialmente sensibles', d: 'Así llama la ley a quienes, por sus características o su edad, sufren más ciertos riesgos, como las menores de 18 años.', no: ['Especialmente expuestas', 'Económicamente dependientes'], img: 'serpiente_ficha_salvavidas', ap: '3.4' },
+  { l: 'F', r: 'Información', d: 'Quien representa a la plantilla en prevención puede acceder a ella y a la documentación de las condiciones de trabajo.', no: ['Facturación', 'Financiación'], img: 'serpiente_ficha_estanteria', ap: '3.1.1' },
+  { l: 'F', r: 'Fomentar', d: 'Competencia de quien representa a la plantilla en prevención: promover y … la cooperación de sus compañeros.', no: ['Fiscalizar', 'Financiar'], img: 'serpiente_ficha_brazos', ap: '3.1.1' },
+  { l: 'G', r: 'Programación anual', d: 'Con la memoria, documento de los servicios de prevención que el comité tiene derecho a conocer.', no: ['Registro de jornada', 'Contabilidad general'], img: 'nomina_ficha_calendario', ap: '3.1.2' },
+  { l: 'G', r: 'Magnitud', d: 'Con el número de personas expuestas, lo que pesa para decidir qué riesgo se ataca antes.', no: ['Antigüedad', 'Imagen'], img: 'nomina_ficha_regla', ap: '3.3.3' },
+  { l: 'G', r: 'Comportamientos seguros', d: 'El nivel más bajo de preparación en prevención permite promoverlos entre la plantilla.', no: ['Seguros de vida', 'Planes de igualdad'], img: 'serpiente_ficha_postura', ap: '3.2' },
+  { l: 'H', r: 'Humanos', d: 'Así son, con los materiales y los económicos, los medios que la empresa asigna a cada medida preventiva.', no: ['Históricos', 'Hidráulicos'], img: 'nomina_ficha_plantilla', ap: '3.3.3' },
+  { l: 'H', r: 'Ocho', d: 'Representantes propios de la prevención que corresponden a una empresa de más de 4.000 personas.', no: ['Dieciocho', 'Ochenta'], img: 'nomina_ficha_tarjeta', ap: '3.1.1' },
+  { l: 'I', r: 'Intimidad', d: 'Con la dignidad, lo que respeta el secreto de los datos médicos de cada persona trabajadora.', no: ['Imagen pública', 'Independencia'], img: 'nomina_ficha_candado', ap: '3.4' },
+  { l: 'I', r: 'Imprescindible', d: 'Si el reconocimiento médico es … para valorar los efectos del trabajo en la salud, deja de depender del permiso.', no: ['Incómodo', 'Inmediato'], img: 'serpiente_ficha_alerta', ap: '3.4' },
+  { l: 'J', r: 'Dentro de la jornada', d: 'Cuándo se hacen, siempre que se pueda, los reconocimientos médicos; si no, ese tiempo se descuenta.', no: ['Después del trabajo', 'En los días de baja'], img: 'nomina_ficha_reloj', ap: '3.4' },
+  { l: 'J', r: 'Evaluaciones complejas', d: 'Solo las puede hacer quien tiene el nivel más alto de preparación en prevención; los demás niveles, no.', no: ['Ejercicios de evacuación', 'Reconocimientos médicos en el trabajo'], img: 'serpiente_ficha_engranaje', ap: '3.2' },
+  { l: 'L', r: 'Lactancia', d: 'Situación de la trabajadora que da el pecho a su bebé; la ley la protege de forma especial frente a los riesgos.', no: ['Baja laboral', 'Jubilación'], img: 'nomina_ficha_paraguas', ap: '3.4' },
+  { l: 'L', r: 'Colaborar', d: 'Competencia de quien representa a la plantilla en prevención: … con la dirección para mejorar la acción preventiva.', no: ['Rivalizar', 'Litigar'], img: 'nomina_ficha_idiomas', ap: '3.1.1' },
+  { l: 'L', r: 'Elaboración', d: 'Competencia del comité: participar en la …, la puesta en práctica y la evaluación de los planes preventivos.', no: ['Publicación', 'Anulación'], img: 'nomina_ficha_pergamino', ap: '3.1.2' },
+  { l: 'M', r: 'Matriz', d: 'Cuadro de doble entrada con el que se estima el nivel de cada riesgo para decidir qué hacer.', no: ['Memoria anual', 'Muestreo'], img: 'nomina_ficha_pantalla', ap: '3.3.2' },
+  { l: 'M', r: 'Menos molestias', d: 'Criterio para elegir las pruebas de un reconocimiento médico proporcionado al riesgo del puesto.', no: ['Menor coste', 'Mayor rapidez'], img: 'serpiente_ficha_jeringa', ap: '3.4' },
+  { l: 'N', r: 'Norma', d: 'Si una lo exige para un riesgo concreto, el reconocimiento médico deja de depender del permiso de la persona.', no: ['Nota de la dirección', 'Necesidad de la empresa'], img: 'nomina_ficha_libro', ap: '3.4' },
+  { l: 'N', r: 'Nuevas tecnologías', d: 'Antes de introducirlas en el trabajo, la empresa tiene que pedir el parecer de la plantilla.', no: ['Nuevas tarifas', 'Nuevas marcas'], img: 'nomina_ficha_movil', ap: '3.1' },
+  { l: 'N', r: 'Documento único', d: 'Las empresas de hasta 50 personas sin actividades peligrosas pueden reunir en él el plan, los riesgos y las medidas.', no: ['Contrato de servicio', 'Expediente anual'], img: 'nomina_ficha_convenio', ap: '3.3.1' },
+  { l: 'Ñ', r: 'Cuarenta años', d: 'Tiempo mínimo que se guardan los datos médicos de quien estuvo expuesto a un agente que causa infecciones persistentes.', no: ['Cinco años', 'Diez años'], img: 'serpiente_ficha_reloj', ap: '3.4' },
+  { l: 'O', r: 'Organización de la producción', d: 'Parte del plan con los procesos técnicos y los procedimientos de trabajo que influyen en la prevención.', no: ['Organización de la prevención', 'Objetivos anuales'], img: 'serpiente_ficha_fabrica', ap: '3.3.1' },
+  { l: 'O', r: 'Opinión', d: 'Lo que puede dar el comité sobre la memoria de los servicios de prevención, además de conocerla.', no: ['Orden', 'Oferta'], img: 'nomina_ficha_megafono', ap: '3.1.2' },
+  { l: 'O', r: 'Orden de prioridad', d: 'Así se colocan las medidas preventivas al programarlas: primero, las de los riesgos más graves.', no: ['Orden alfabético', 'Orden de llegada'], img: 'nomina_ficha_escalera', ap: '3.3.3' },
+  { l: 'Q', r: 'Organismo equiparado', d: 'Así llama la ley a una administración pública que, como una empresa, debe organizar su prevención.', no: ['Equipo directivo', 'Pequeña empresa'], img: 'nomina_ficha_edificio', ap: '3.2' },
+  { l: 'R', r: 'Reglamento de los Servicios de Prevención', d: 'Nombre del real decreto 39/1997, que regula las formas de organizar la prevención y la preparación mínima.', no: ['Reglamento General de Protección de Datos', 'Régimen General de la Seguridad Social'], img: 'nomina_ficha_libro', ap: '3.2' },
+  { l: 'R', r: 'Reducir', d: 'Con eliminarlos y mantenerlos a raya, lo que la empresa decide hacer con los riesgos que ha valorado.', no: ['Repartir', 'Reclamar'], img: 'nomina_ficha_grafica', ap: '3.3.3' },
+  { l: 'S', r: 'Sistema general de gestión', d: 'La prevención debe integrarse en él, en todas las actividades y en todos los niveles jerárquicos de la empresa.', no: ['Sistema de nóminas', 'Servicio de atención al cliente'], img: 'serpiente_ficha_engranaje', ap: '3.3' },
+  { l: 'S', r: 'Siniestralidad', d: 'Con la peligrosidad, motivo por el que una autoridad puede obligar a la empresa a tener medios preventivos propios.', no: ['Solvencia', 'Superficie'], img: 'serpiente_ficha_alerta', ap: '3.2' },
+  { l: 'T', r: 'Personal técnico', d: 'Quien representa a la plantilla en prevención puede acompañarlo cuando valora los riesgos y hacerle observaciones.', no: ['Auditor externo', 'Gestor de nóminas'], img: 'nomina_ficha_herramientas', ap: '3.1.1' },
+  { l: 'T', r: 'Instrumentos esenciales', d: 'Son dos, según la ley: valorar los riesgos y programar las medidas; con ellos la empresa aplica su plan.', no: ['Trámites opcionales', 'Contratos de servicio'], img: 'nomina_ficha_maletin', ap: '3.3.1' },
+  { l: 'U', r: 'Primeros auxilios', d: 'El nivel más bajo de preparación en prevención permite actuar en ellos y en las situaciones de emergencia.', no: ['Juicios laborales', 'Estudios de mercado'], img: 'serpiente_ficha_tirita', ap: '3.2' },
+  { l: 'V', r: 'Iniciativas', d: 'El comité puede promoverlas para mejorar la prevención en la empresa, como parte de sus competencias.', no: ['Vacaciones', 'Revisiones salariales'], img: 'nomina_ficha_antena', ap: '3.1.2' },
+  { l: 'V', r: 'Informe previo', d: 'Lo que debe dar antes la representación de la plantilla para que un reconocimiento médico sea obligatorio.', no: ['Voto unánime', 'Aviso verbal'], img: 'nomina_ficha_pergamino', ap: '3.4' },
+  { l: 'X', r: 'Excepciones', d: 'La regla de pedir permiso a la persona antes del reconocimiento médico tiene algunas, fijadas por la ley.', no: ['Explicaciones', 'Extensiones'], img: 'nomina_ficha_alerta', ap: '3.4' },
+  { l: 'Z', r: 'Naturaleza del riesgo', d: 'Si lo exige, el seguimiento médico de una persona continúa aunque termine su contrato con la empresa.', no: ['Organización de la empresa', 'Dureza del trabajo'], img: 'serpiente_ficha_pulmones', ap: '3.4' }
  ],
  /* Palabras del oficio (glosario de la UD3 de HIG, tal cual en el libro; imágenes: las del glosario, recortadas) */
  HIG: [
   { l: 'G', s: true, r: 'Ortopantomógrafo', d: 'Equipo de rayos X que gira alrededor de la cabeza del paciente y saca en una sola imagen todos los dientes y los maxilares.', no: ['Alginato', 'Jeringa carpule'], img: 'rueda_glo_HIG_ortopantomografo', ap: 'glosario' },
-  { l: 'P', s: true, r: 'Aeropulidor', d: 'Aparato que lanza un chorro de agua, aire y un polvo muy fino para quitar las manchas de los dientes; genera muchos aerosoles.', no: ['Lupas de aumento', 'Jeringa carpule'], img: 'rueda_glo_HIG_aeropulidor', ap: 'glosario' },
-  { l: 'T', s: true, r: 'Lavadora termodesinfectadora', d: 'Máquina parecida a un lavavajillas que lava y desinfecta el instrumental con agua muy caliente, para no limpiarlo a mano.', no: ['Tartrectomía', 'Escáner intraoral'], img: 'rueda_glo_HIG_termodesinfectadora', ap: 'glosario' },
-  { l: 'M', s: true, r: 'Tartrectomía', d: 'Nombre técnico de la limpieza dental: quitar el sarro de los dientes con ultrasonidos o instrumentos de mano.', no: ['Ortopantomógrafo', 'Hornos de cerámica'], img: 'rueda_glo_HIG_tartrectomia', ap: 'glosario' },
+  { l: 'P', s: true, r: 'Aeropulidor', d: 'Aparato que lanza un chorro de agua, aire y un polvo muy fino para quitar las manchas de los dientes; genera muchos aerosoles.', no: ['Jeringa carpule', 'Pieza de mano'], img: 'rueda_glo_HIG_aeropulidor', ap: 'glosario' },
+  { l: 'T', s: true, r: 'Lavadora termodesinfectadora', d: 'Máquina que limpia y desinfecta el instrumental con agua muy caliente, para no tener que hacerlo a mano.', no: ['Escáner intraoral', 'Autoclave'], img: 'rueda_glo_HIG_termodesinfectadora', ap: 'glosario' },
+  { l: 'M', s: true, r: 'Tartrectomía', d: 'Nombre técnico de la limpieza dental: quitar el sarro de los dientes con ultrasonidos o instrumentos de mano.', no: ['Hornos de cerámica', 'Lupas de aumento'], img: 'rueda_glo_HIG_tartrectomia', ap: 'glosario' },
   /* solo en la UD3 de HIG (por ahora): el «¿Sabías que…?» de la paralización (LPRL, art. 21.3) */
-  { l: 'Y', r: 'Mayoría', d: 'Así acuerdan los delegados de prevención paralizar la actividad si la representación de la plantilla no puede reunirse a tiempo.', no: ['Ley de Prevención de Riesgos Laborales', 'Comité de seguridad y salud'], img: 'nomina_ficha_plantilla', ap: '3.1.1' },
+  { l: 'Y', r: 'Mayoría', d: 'Lo que necesitan los delegados de prevención para paralizar la actividad si la representación de la plantilla no puede reunirse.', no: ['Apoyo de la empresa', 'Ayuda de la Inspección'], img: 'nomina_ficha_plantilla', ap: '3.1.1' },
   { l: 'N', s: true, r: 'Alginato', d: 'Polvo que, mezclado con agua, forma una pasta con la que se toma el molde de los dientes; luego queda elástica, como goma.', no: ['Escáner intraoral', 'Jeringa carpule'], img: 'rueda_glo_HIG_alginato', ap: 'glosario' }
  ],
  /* IFC, ITE y STI aún no tienen glosario de la UD3 nueva: palabras que salen en su UD3 (casos y «Practica») con la definición
@@ -614,7 +659,7 @@ const CLAVE_OF='rueda_oficiales';
 const CLAVE_MEJOR='rueda_mejor';
 const OFI_ABAJO='el entrenamiento de abajo';
 const OFI_AVISO=()=>tutoPendiente()?'Aún no has entrenado en este dispositivo: si es tu primera vez, prueba antes una rueda de entrenamiento (la primera te enseña a jugar).\n\n':'';
-const ARTE=["rueda_glo_HIG_aeropulidor.webp", "rueda_glo_HIG_alginato.webp", "rueda_glo_HIG_ortopantomografo.webp", "rueda_glo_HIG_tartrectomia.webp", "rueda_glo_HIG_termodesinfectadora.webp"];   // montar_rueda.py: las imágenes propias que ya existen (las del glosario y, cuando estén, las de PROMPTS imágenes.md)
+const ARTE=["rueda_centro_HIG.webp", "rueda_centro_IFC.webp", "rueda_centro_ITE.webp", "rueda_centro_STI.webp", "rueda_glo_HIG_aeropulidor.webp", "rueda_glo_HIG_alginato.webp", "rueda_glo_HIG_ortopantomografo.webp", "rueda_glo_HIG_tartrectomia.webp", "rueda_glo_HIG_termodesinfectadora.webp", "rueda_reloj.webp"];   // montar_rueda.py: las imágenes propias que ya existen (las del glosario y, cuando estén, las de PROMPTS imágenes.md)
 
 /* ===== El juego ===== */
 const $=s=>document.querySelector(s), app=$('#app');
@@ -625,7 +670,6 @@ const guarda=(n,p)=>{if(p>rec(n))ls.set('rueda_record_'+n,p)};
 const hayElenco=()=>typeof ELENCO!=='undefined'&&typeof personaje==='function'&&typeof presenta==='function';
 const cicloArte=()=>{const c=grupoDe(ls.get('ipe_codigo',''));return CICLOS.includes(c)?c:hayElenco()?cicloJugador():'HIG'};
 const fondoDe=c=>hayElenco()?fondoPuesto(c||cicloArte()):'muro_nivel_2_'+(c||cicloArte())+'.webp';
-const fondoSala=c=>`muro_nivel_3_${c||cicloArte()}.webp`;   // el archivo de cada ciclo (la escena que hizo José para el Muro): detrás de la rueda
 const im=k=>/\.(webp|jpg|png)$/.test(k)?k:k+'.webp';
 const tiene=k=>ARTE.includes(k+'.webp')?k+'.webp':ARTE.includes(k+'.jpg')?k+'.jpg':'';
 /* la pista visual: la imagen propia si ya existe (prop); si no, la ficha de plastilina que ya hay */
@@ -649,7 +693,7 @@ const ico=(n,cl)=>`<svg class="ico${cl?' '+cl:''}" viewBox="0 0 24 24" fill="non
    t0: segundos de arena para toda la rueda (el doble con «más tiempo»); v: segundos para sumar rapidez en cada letra */
 const NIVELES=[
  {n:1,titulo:'La rueda de la prevención',ce:'f, g y h',N:25,t0:240,v:6,ap:'3.1-3.4',
-  drama:'En {lugar} se monta la <strong>sala de prevención</strong>. Gira la rueda: cada letra trae una <strong>definición de la unidad</strong> y tres palabras de plastilina. Toca la buena y se coloca una pieza en la maqueta. Si dudas, <strong>paso</strong>: la letra vuelve al final. Un solo reloj de arena para toda la rueda.'}
+  drama:'En {lugar} toca poner en regla la <strong>prevención</strong>. Gira la rueda: cada letra trae una <strong>definición de la unidad</strong> y tres palabras de plastilina. Toca la buena y la foto del centro recupera su color. Si dudas, <strong>paso</strong>: la letra vuelve al final. Un solo reloj de arena para toda la rueda.'}
 ];
 const EST={1:[23,20,16]};   // aciertos para ★★★, ★★ y ★ (al azar, menos del 1 % saca ★: lo prueba juegos.test.mjs)
 const estrellas=(a,n)=>{const e=EST[n];return a>=e[0]?3:a>=e[1]?2:a>=e[2]?1:0};
@@ -691,7 +735,7 @@ function portada(){
    <h1>La rueda<br><span>de la prevención</span></h1>
    <div class="tira" aria-hidden="true">${muestra.map((l,i)=>`<span class="${col[i]}">${l}</span>`).join('')}</div>
    <div class="narra" id="narraP"></div>
-   <p>Veinticinco letras, veinticinco definiciones de la unidad y un solo reloj de arena. Elige la palabra buena entre tres y cada acierto pone una pieza en la sala de prevención. ¿La dejas en regla?</p>
+   <p>Veinticinco letras, veinticinco definiciones de la unidad y un solo reloj de arena. Elige la palabra buena entre tres: cada acierto devuelve el color a la foto del centro. ¿La dejas en regla?</p>
    <div class="chips"><span>25 letras</span><span>Tres palabras</span><span>Paso</span><span>Reloj de arena</span></div>
   </div>
   <div class="oficial">
@@ -723,7 +767,7 @@ function portada(){
 }
 function pintaHeroe(c){
  st.cicloP=c;const h=$('#heroe');if(h)h.style.setProperty('--fondoP',`url(${fondoDe(c)})`);
- narra($('#narraP'),'En mi empresa estamos montando la sala de prevención: la mesa del comité, la matriz de riesgos, el armario con candado… Cada palabra que aciertes pone una pieza. ¿Me ayudas a completar la rueda?','piensa','',true,c,'prota');
+ narra($('#narraP'),'En mi empresa estamos poniendo en regla la prevención: el plan, la evaluación, la vigilancia de la salud… Cada palabra que aciertes nos devuelve el color. ¿Me ayudas a completar la rueda?','piensa','',true,c,'prota');
 }
 
 /* ===== Presentación ===== */
@@ -742,7 +786,7 @@ function presentaNivel(n,oficial){
    <li>${ico('mano')}<span><b>Lee la definición y toca la palabra.</b> «Con la C»: empieza por C. «Contiene la C»: la lleva dentro. En el ordenador, teclas 1 a 3.</span></li>
    <li>${ico('paso')}<span>¿Dudas? <b>Paso</b> (tecla 4): la letra se queda amarilla y vuelve al final de la rueda.</span></li>
    <li>${ico('arena')}<span><b>Un reloj de arena</b> para toda la rueda: ${Math.round(seg/60)} minutos. Cuando se acaba, lo que quede sin contestar no puntúa.</span></li>
-   <li>${ico('casa')}<span>Cada acierto pone una pieza en la sala de prevención. Con la rueda en verde, ¡en regla!</span></li>
+   <li>${ico('casa')}<span>Cada acierto devuelve el color a la foto. Con la rueda en verde, ¡en regla!</span></li>
   </ul>
   <details><summary>Puntos y estrellas</summary><ul>
    <li>Acierto: <b>+100</b>; desde el 3.º seguido, <b>×2</b> («Paso» no corta la racha). Si contestas en menos de ${lt&&!oficial?'—':l.v+' s'}${lt&&!oficial?' (con más tiempo no hay rapidez)':''}, hasta <b>+20</b> más.</li>
@@ -757,7 +801,7 @@ function presentaNivel(n,oficial){
 }
 
 /* ===== Motor ===== */
-const W=360,H=640;
+const W=360,H=640,MARGEN=22;   // 16-12-2026 (José): el panel verde crece 22 px por arriba y por abajo para no cortar el reloj ni «Paso» y dar aire al tiempo
 const TUTO='rueda_tutorial';
 const tutoPendiente=()=>!ls.get(TUTO,'');
 function parar(){cancelAnimationFrame(raf);raf=0;if(st.obs)st.obs.disconnect();removeEventListener('keydown',tecla);
@@ -765,11 +809,11 @@ function parar(){cancelAnimationFrame(raf);raf=0;if(st.obs)st.obs.disconnect();r
 function pantalla(oficial){
  parar();
  app.style.zoom='';app.style.maxWidth='';app.style.minHeight='';
- app.classList.add('jugando');app.style.setProperty('--fondo',`url(${fondoSala()})`);
+ app.classList.add('jugando');
  app.innerHTML=`<div class="juego">
   <div class="hud" id="hud"><span class="pl m" id="hp">0 pts</span><span class="pl m" id="ha">0/25</span><span class="pl n racha" id="hr"></span>
    <span class="ctl"><button type="button" class="pl m" id="bpa" aria-label="Pausa">${ico('pausa')}</button><button type="button" class="pl m" id="bso" aria-label="Quitar el sonido"></button></span></div>
-  <div class="marco" id="marco"><div class="lienzo" id="lienzo"><div class="esc" id="esc" style="--fondo:url(${fondoSala()})"></div></div></div>
+  <div class="marco" id="marco"><div class="lienzo" id="lienzo"><div class="esc" id="esc"></div></div></div>
   <div class="sr" id="avisoSR" role="status" aria-live="polite"></div>
   <div class="giro" aria-live="assertive"><span aria-hidden="true">↻</span>Gira el móvil: se juega en vertical</div>
  </div>`;
@@ -786,90 +830,31 @@ function pantalla(oficial){
 function ajusta(){
  const m=$('#marco'),lz=$('#lienzo'),e=$('#esc');if(!m||!lz||!e)return;
  const r=m.getBoundingClientRect();if(r.width<10||r.height<10)return;
- const k=Math.min(r.width/W,r.height/H);
- lz.style.width=Math.floor(W*k)+'px';lz.style.height=Math.floor(H*k)+'px';e.style.transform=`scale(${k})`;st.k=k;
+ const k=Math.min(r.width/W,r.height/(H+2*MARGEN));
+ lz.style.width=Math.floor(W*k)+'px';lz.style.height=Math.floor((H+2*MARGEN)*k)+'px';e.style.transform=`translateY(${(MARGEN*k).toFixed(2)}px) scale(${k})`;st.k=k;
  {const h=$('#hud');if(h)h.style.maxWidth=Math.max(W*k,340)+'px'}
 }
 function decir(t){const s=$('#avisoSR');if(s)s.textContent=t}
 
-/* ---------- la maqueta: la sala de prevención, en plastilina (SVG). Cada acierto pone la pieza siguiente (orden o) ---------- */
-const C3=(a,b,c)=>`fill="${a}" stroke="${b}" stroke-width="${c||1.6}"`;
-const SILLA=(x,y,col,os,d)=>`<g class="pz" data-o="${d}"><rect x="${x}" y="${y}" width="16" height="9" rx="3" ${C3(col,os)}/><rect x="${x+1}" y="${y-11}" width="14" height="12" rx="4" ${C3(col,os)}/><path d="M${x+3} ${y+9}v7M${x+13} ${y+9}v7" stroke="${os}" stroke-width="2.6" stroke-linecap="round"/></g>`;
-const MAQUETA=`<svg viewBox="0 0 240 240" aria-hidden="true">
- <defs>
-  <filter id="pla" x="-10%" y="-10%" width="120%" height="125%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/>
-   <feSpecularLighting in="b" surfaceScale="2.6" specularConstant=".5" specularExponent="16" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting>
-   <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".9" k4="0" result="l"/>
-   <feDropShadow dx="0" dy="1.6" stdDeviation="1.2" flood-color="#3a2200" flood-opacity=".38"/></filter>
-  <clipPath id="redondo"><circle cx="120" cy="120" r="116"/></clipPath>
-  <linearGradient id="gPared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf1dc"/><stop offset="1" stop-color="#ead8b4"/></linearGradient>
-  <linearGradient id="gSuelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98d55"/><stop offset="1" stop-color="#9c6536"/></linearGradient>
- </defs>
- <g clip-path="url(#redondo)" filter="url(#pla)">
-  <rect x="0" y="0" width="240" height="40" fill="#f4ead6"/>
-  <polygon points="0,0 36,30 36,140 0,200" fill="#e2cda4"/><polygon points="240,0 204,30 204,140 240,200" fill="#e2cda4"/>
-  <rect x="36" y="30" width="168" height="110" fill="url(#gPared)"/>
-  <polygon points="36,140 204,140 240,200 240,240 0,240 0,200" fill="url(#gSuelo)"/>
-  <path d="M36 140h168" stroke="#a7784a" stroke-width="3"/>
-  <path d="M18 170 h204 M8 196 h224" stroke="#8a5a30" stroke-width="1" opacity=".35"/>
-  <g class="pz" data-o="1"><rect x="44" y="42" width="42" height="36" rx="4" ${C3('#fffaf0','#b9a27c',2.4)}/><rect x="48" y="46" width="34" height="28" rx="2" fill="#a9dcf0"/><path d="M65 46v28M48 60h34" stroke="#fffaf0" stroke-width="3"/></g>
-  <g class="pz" data-o="2"><rect x="98" y="40" width="40" height="40" rx="4" ${C3('#fffaf0','#8a6a48',2)}/>
-   <rect x="102" y="44" width="10" height="10" rx="2" fill="#f2c94c"/><rect x="113" y="44" width="10" height="10" rx="2" fill="#f2994a"/><rect x="124" y="44" width="10" height="10" rx="2" fill="#d33a1f"/>
-   <rect x="102" y="55" width="10" height="10" rx="2" fill="#6fcf97"/><rect x="113" y="55" width="10" height="10" rx="2" fill="#f2c94c"/><rect x="124" y="55" width="10" height="10" rx="2" fill="#f2994a"/>
-   <rect x="102" y="66" width="10" height="10" rx="2" fill="#27ae60"/><rect x="113" y="66" width="10" height="10" rx="2" fill="#6fcf97"/><rect x="124" y="66" width="10" height="10" rx="2" fill="#f2c94c"/></g>
-  <g class="pz" data-o="20"><rect x="100" y="86" width="36" height="22" rx="3" ${C3('#fff4d0','#b08a3c',2)}/><path d="M106 93h18M106 99h12" stroke="#b08a3c" stroke-width="2" stroke-linecap="round"/><circle cx="128" cy="100" r="5" fill="#ff5900"/></g>
-  <g class="pz" data-o="4"><circle cx="152" cy="50" r="10" ${C3('#fffaf0','#3d2a17',2.2)}/><path d="M152 44v6l4 3" stroke="#3d2a17" stroke-width="2" stroke-linecap="round" fill="none"/></g>
-  <g class="pz" data-o="5"><rect x="142" y="66" width="24" height="28" rx="3" ${C3('#c8915a','#8a5a30',2)}/><rect x="146" y="70" width="8" height="10" fill="#fffaf0"/><rect x="156" y="72" width="7" height="8" fill="#fcd100"/><rect x="147" y="82" width="14" height="8" fill="#b8e0c8"/></g>
-  <g class="pz" data-o="19"><polygon points="10,48 30,54 30,80 10,76" ${C3('#fffaf0','#8a6a48',1.6)}/><polygon points="10,48 30,54 30,60 10,55" fill="#d33a1f"/><path d="M14 64l12 3M14 70l12 3" stroke="#8a6a48" stroke-width="1.6"/></g>
-  <g class="pz" data-o="0"><rect x="172" y="70" width="26" height="70" rx="3" ${C3('#8a5a35','#5c3a1e',2.2)}/><rect x="176" y="76" width="18" height="24" rx="2" fill="#a06a40"/><circle cx="193" cy="108" r="2.6" fill="#fcd100"/></g>
-  <g class="pz" data-o="12"><rect x="42" y="88" width="48" height="50" rx="3" ${C3('#b57a45','#7a4e28',2)}/><path d="M44 104h44M44 120h44" stroke="#7a4e28" stroke-width="3"/></g>
-  <g class="pz" data-o="13"><rect x="46" y="90" width="7" height="13" rx="1.5" fill="#0d6b4f"/><rect x="54" y="91" width="7" height="12" rx="1.5" fill="#ff5900"/><rect x="62" y="90" width="7" height="13" rx="1.5" fill="#fcd100"/><rect x="47" y="106" width="7" height="13" rx="1.5" fill="#2d6cdf"/><rect x="55" y="106" width="7" height="13" rx="1.5" fill="#0d6b4f"/><rect x="72" y="124" width="14" height="13" rx="2" fill="#fffaf0" stroke="#b9a27c"/></g>
-  <g class="pz" data-o="21"><path d="M120 0v16" stroke="#5c3a1e" stroke-width="2"/><path d="M106 26q14-16 28 0z" ${C3('#0d6b4f','#06402a',1.6)}/><circle cx="120" cy="28" r="3" fill="#fff3a0"/></g>
-  <g class="pz" data-o="23"><ellipse cx="120" cy="178" rx="70" ry="20" ${C3('#5aa77f','#3c7a5a',2)}/><ellipse cx="120" cy="178" rx="56" ry="14" fill="none" stroke="#fcd100" stroke-width="2" stroke-dasharray="5 4"/></g>
-  <g class="pz" data-o="10"><rect x="8" y="98" width="26" height="80" rx="3" ${C3('#7f94a6','#51667a',2)}/><path d="M10 124h22M10 150h22" stroke="#51667a" stroke-width="2"/><rect x="17" y="110" width="8" height="3" rx="1.5" fill="#dfe6ec"/><rect x="17" y="136" width="8" height="3" rx="1.5" fill="#dfe6ec"/><rect x="17" y="162" width="8" height="3" rx="1.5" fill="#dfe6ec"/></g>
-  <g class="pz" data-o="11"><path d="M17 118v-5a4 4 0 0 1 8 0v5" fill="none" stroke="#6b6b6b" stroke-width="2.4"/><rect x="14" y="117" width="14" height="11" rx="2.5" ${C3('#fcd100','#b08a00',1.4)}/></g>
-  ${SILLA(56,148,'#0d6b4f','#06402a',6)}${SILLA(168,148,'#ff5900','#a83a00',7)}
-  <g class="pz" data-o="14"><rect x="76" y="160" width="88" height="14" rx="6" ${C3('#a86a3a','#6e4220',2.2)}/><path d="M84 174v14M156 174v14" stroke="#6e4220" stroke-width="5" stroke-linecap="round"/></g>
-  <g class="pz" data-o="15"><rect x="96" y="152" width="22" height="14" rx="2" ${C3('#fffaf0','#b9a27c',1.4)}/><rect x="96" y="152" width="22" height="4" fill="#0d6b4f"/><path d="M99 160h14M99 163h10" stroke="#b9a27c" stroke-width="1.4"/></g>
-  <g class="pz" data-o="24"><rect x="128" y="146" width="24" height="15" rx="2" ${C3('#3d4a52','#20292e',1.6)}/><rect x="131" y="149" width="18" height="10" fill="#8fd3f0"/><rect x="124" y="160" width="32" height="5" rx="2" fill="#5b6b70"/></g>
-  ${SILLA(56,176,'#0d6b4f','#06402a',8)}${SILLA(168,176,'#ff5900','#a83a00',9)}
-  <g class="pz" data-o="16"><path d="M214 92v84" stroke="#7a4e28" stroke-width="4" stroke-linecap="round"/><path d="M204 182h20" stroke="#7a4e28" stroke-width="5" stroke-linecap="round"/><path d="M206 96l8-4 8 4" stroke="#7a4e28" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-  <g class="pz" data-o="17"><path d="M203 94a11 9 0 0 1 22 0z" ${C3('#fcd100','#b08a00',1.6)}/><rect x="201" y="92" width="26" height="4" rx="2" fill="#e6be00"/></g>
-  <g class="pz" data-o="18"><path d="M205 108h18l2 26h-22z" ${C3('#ff8a00','#b35c00',1.6)}/><path d="M204 118h20M204 126h20" stroke="#e8f0f0" stroke-width="3"/></g>
-  <g class="pz" data-o="22"><path d="M22 190h18l-3 22h-12z" ${C3('#5b6b70','#3a474c',1.6)}/><path d="M24 196h14" stroke="#3a474c" stroke-width="1.4"/></g>
-  <g class="pz" data-o="3"><path d="M196 214h20l-3 18h-14z" ${C3('#c2573a','#8a3a24',1.6)}/><path d="M206 214c-2-12-10-16-14-16 6 4 8 10 8 16M206 214c0-14 6-20 12-22-4 6-6 14-6 22M206 214c-6-10-2-22 0-26 2 6 2 16 0 26" fill="#2f9a5b" stroke="#1d6b3d" stroke-width="1.2"/></g>
- </g>
-</svg>`;
-/* las 25 piezas, en el orden en que salen (o = 0 a 24) y lo que son, para el lector de pantalla */
-const PIEZAS=['la puerta','la ventana','la matriz de riesgos','una planta','el reloj','el tablón de avisos','una silla verde de la plantilla','una silla naranja de la empresa','otra silla verde','otra silla naranja',
- 'el armario de los reconocimientos','su candado','la estantería','las carpetas del plan','la mesa del comité','el plan de prevención','el perchero de los EPI','el casco','el chaleco','el calendario','el diploma de formación','la lámpara','la papelera','la alfombra','el ordenador'];
-function pintaMaqueta(){
- const m=$('#maq');if(!m)return;m.innerHTML=MAQUETA;
- m.querySelectorAll('.pz').forEach(g=>g.classList.add('fantasma'));
-}
-function ponPieza(){
- const o=st.piezas++,g=document.querySelector(`#maq .pz[data-o="${o}"]`);if(!g)return;
- g.classList.remove('fantasma');if(!MOV_REDUCIDO){g.classList.remove('puesta');void g.getBBox();g.classList.add('puesta')}
-}
+/* el centro de la rueda (16-12-2026): la foto de la pareja del ciclo (rueda_centro_XXX.webp), que se colorea con los aciertos */
+const centroDe=c=>{const f='rueda_centro_'+c+'.webp';return ARTE.includes(f)?`url(${f})`:'none'};
+function coloreaCentro(){const d=document.querySelector('.disco');if(d)d.style.setProperty('--gris',Math.max(0,1-st.aciertos/st.l.N).toFixed(3))}
 
 /* ---------- el reloj de arena (SVG de plastilina): q = arena que queda arriba (1 a 0) ---------- */
-const ARENA=`<svg viewBox="0 0 42 66" aria-hidden="true">
- <defs><clipPath id="arA"><path d="M9 8h24c0 10-8 15-10.4 25h-3.2C17 23 9 18 9 8z"/></clipPath><clipPath id="arB"><path d="M19.4 33h3.2C25 43 33 48 33 58H9c0-10 8-15 10.4-25z"/></clipPath>
-  <linearGradient id="arG" x1="0" x2="1"><stop offset="0" stop-color="#f7cf6a"/><stop offset=".5" stop-color="#f2b84b"/><stop offset="1" stop-color="#d9952e"/></linearGradient></defs>
- <path d="M9 8h24c0 10-8 15-10.4 25C25 43 33 48 33 58H9c0-10 8-15 10.4-25C17 23 9 18 9 8z" fill="rgba(230,245,255,.35)" stroke="#fffaf0" stroke-width="2.4" stroke-linejoin="round"/>
- <rect id="arArr" x="0" y="8" width="42" height="25" fill="url(#arG)" clip-path="url(#arA)"/>
- <rect id="arAba" x="0" y="58" width="42" height="0" fill="url(#arG)" clip-path="url(#arB)"/>
- <path id="arHilo" d="M21 33v24" stroke="#f2b84b" stroke-width="1.6" stroke-dasharray="2 2"/>
- <path d="M12 12c1 6 4 9 6 12" stroke="#fff" stroke-width="1.6" opacity=".7" fill="none" stroke-linecap="round"/>
- <rect x="3" y="1" width="36" height="8" rx="4" fill="#9c6536" stroke="#6e4220" stroke-width="1.6"/><rect x="3" y="57" width="36" height="8" rx="4" fill="#9c6536" stroke="#6e4220" stroke-width="1.6"/>
- <path d="M6 9v48M36 9v48" stroke="#7a4e28" stroke-width="2.6" stroke-linecap="round"/>
-</svg>`;
+const ARENA=`<svg viewBox="0 0 500 970" aria-hidden="true">
+ <defs><clipPath id="arA"><path d="M150 135L350 135C400 160 405 250 380 310C360 360 290 390 268 425L232 425C210 390 140 360 120 310C95 250 100 160 150 135Z"/></clipPath>
+  <clipPath id="arB"><path d="M232 445L268 445C290 480 360 520 385 580C405 640 395 700 350 745L150 745C105 700 95 640 115 580C140 520 210 480 232 445Z"/></clipPath>
+  <linearGradient id="arG" x1="0" x2="1"><stop offset="0" stop-color="#d9962e"/><stop offset=".45" stop-color="#f0bb4a"/><stop offset="1" stop-color="#b8741f"/></linearGradient></defs>
+ <rect id="arArr" x="0" y="135" width="500" height="290" fill="url(#arG)" clip-path="url(#arA)"/>
+ <rect id="arAba" x="0" y="745" width="500" height="0" fill="url(#arG)" clip-path="url(#arB)"/>
+ <path id="arHilo" d="M250 420V740" stroke="#f2c35e" stroke-width="9" stroke-dasharray="22 14"/>
+</svg><img src="rueda_reloj.webp" alt="">`;
 function pintaArena(q,corre){
  const a=$('#arArr'),b=$('#arAba'),h=$('#arHilo');if(!a)return;
  const qa=(Math.ceil(q*200)/200);if(st.qPint===qa&&st.hPint===corre)return;st.qPint=qa;st.hPint=corre;
- const arr=25*Math.sqrt(qa),aba=25*Math.sqrt(1-qa);
- a.setAttribute('y',(33-arr).toFixed(2));a.setAttribute('height',arr.toFixed(2));
- b.setAttribute('y',(58-aba).toFixed(2));b.setAttribute('height',aba.toFixed(2));
+ const arr=290*Math.sqrt(qa),aba=300*Math.sqrt(1-qa);
+ a.setAttribute('y',(425-arr).toFixed(1));a.setAttribute('height',arr.toFixed(1));
+ b.setAttribute('y',(745-aba).toFixed(1));b.setAttribute('height',aba.toFixed(1));
  h.style.display=corre&&qa>0?'':'none';
  const z=$('#arena');if(z){const poca=qa<.15&&qa>0;if(poca!==z.classList.contains('poca'))z.classList.toggle('poca',poca)}
 }
@@ -879,7 +864,7 @@ const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%6
 function nuevoEstado(oficial,items){
  const l=NIVELES[0],lt=oficial?!!oficial.lento:lento();
  st=Object.assign({l,n:1,c:cicloArte(),lento:lt,oficial:oficial||null,items,pos:-1,cola:items.map((e,i)=>i),marca:items.map(()=>0),vuelta:1,
-  pts:0,aciertos:0,dec:0,racha:0,maxR:0,fallos:[],piezas:0,tj:0,te:0,arena:l.t0*(lt?2:1),gastada:0,t:performance.now(),pausa:false,fin:false,obs:st.obs,k:st.k,esperas:[],tDec:0,
+  pts:0,aciertos:0,dec:0,racha:0,maxR:0,fallos:[],tj:0,te:0,arena:l.t0*(lt?2:1),gastada:0,t:performance.now(),pausa:false,fin:false,obs:st.obs,k:st.k,esperas:[],tDec:0,
   tuto:!oficial&&tutoPendiente()});
 }
 function arranca(){st.inicio=performance.now();raf=requestAnimationFrame(bucle);if(MQ_GIRO.matches)pausaManual()}
@@ -904,7 +889,7 @@ function aviso(t,sub,ms){
  a=document.createElement('div');a.id='avisoC';a.className='aviso-c';a.innerHTML=t+(sub?`<small>${sub}</small>`:'');e.appendChild(a);
  a.animate([{transform:'translate(-50%,-50%) scale(.6)'},{transform:'translate(-50%,-50%) scale(1.08)',offset:.2},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.8},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],{duration:ms||1200}).onfinish=()=>a.remove();
 }
-/* la palabra buena, en una placa sobre la maqueta; con «Más tiempo para leer», hasta pulsar «Seguir» */
+/* la palabra buena, en una placa sobre la foto; con «Más tiempo para leer», hasta pulsar «Seguir» */
 function solucion(tit,txt,bien,ms){
  quitaSol();const e=$('#esc');if(!e)return;
  const d=document.createElement('div');d.id='sol';d.className='sol'+(bien?' bien':'');d.innerHTML=`${txt}<span class="tit">${tit}</span>`;e.appendChild(d);
@@ -950,12 +935,11 @@ const posLetra=i=>{const a=-Math.PI/2+i*2*Math.PI/25;return {x:CX+RR*Math.cos(a)
 function empiezaRueda(oficial){
  const esc=pantalla(oficial);
  nuevoEstado(oficial,st.prep||ruedaPartida(cicloArte()));st.prep=null;
- esc.insertAdjacentHTML('beforeend',`<div class="disco"></div><div class="maq" id="maq"></div>
+ esc.insertAdjacentHTML('beforeend',`<div class="disco" style="--centro:${centroDe(cicloArte())};--gris:1"></div>
   ${st.items.map((e,i)=>{const p=posLetra(i);return `<div class="tok" id="t${i}" style="left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px">${e.l}</div>`}).join('')}
   <div class="arena" id="arena">${ARENA}</div><div class="pl m tiempo" id="tiempo">${mmss(st.arena)}</div><div class="pl y vuelta" id="vuelta">1.ª vuelta</div>
   <div class="pl c defi" id="defi"></div><div class="ops" id="ops"></div>
   <button type="button" class="pl y paso" id="paso">Paso<small>(vuelve al final)</small></button>`);
- pintaMaqueta();
  $('#paso').onclick=e=>{e.stopPropagation();paso()};
  siguiente();arranca();
  if(st.tuto){const g=document.createElement('div');g.className='guia';g.id='guia';
@@ -984,8 +968,8 @@ function elige(j){
  bs.forEach((b,k)=>{b.disabled=true;b.classList.add(k===j?(ok?'bien':'malo'):st.ops[k]===e.r?'era':'apagada')});$('#paso').disabled=true;
  const p=posLetra(i);st.dec++;
  if(ok){st.aciertos++;st.marca[i]=1;const {p:pt,x}=puntosAcierto();suma(pt);sfx('acierto',Math.min(st.racha-1,9));vibrar(12);flota('+'+pt+(x>1?' ×2':''),{x:Math.min(300,Math.max(60,p.x)),y:p.y+10},false);
-  marcaLetra(i,'ok');ponPieza();if(st.racha===3)aviso('¡Racha!','cada acierto vale el doble',900);
-  decir('Correcto: '+e.r+'. Se coloca '+(PIEZAS[st.piezas-1]||'una pieza')+'.');finTuto();st.tSig=espera(siguiente,560);return}
+  marcaLetra(i,'ok');coloreaCentro();if(st.racha===3)aviso('¡Racha!','cada acierto vale el doble',900);
+  decir('Correcto: '+e.r+'.');finTuto();st.tSig=espera(siguiente,560);return}
  st.marca[i]=2;st.racha=0;suma(PUNTOS.fallo);flota('−50',{x:Math.min(300,Math.max(60,p.x)),y:p.y+10},true);sfx('fallo');vibrar([30,40,30]);sacudir(bs[j],8);marcaLetra(i,'ko');
  st.fallos.push({e,s:'Elegiste «'+st.ops[j]+'»'});
  solucion('«'+e.r+'»','Era',false,1500);decir('No. Era '+e.r+'.');finTuto();
@@ -1076,7 +1060,7 @@ addEventListener('popstate',()=>{if(typeof OFI_VIVA!=='undefined'&&OFI_VIVA)retu
 function faltan(a,n){const e=EST[n],m=a>=e[1]?e[0]:a>=e[2]?e[1]:e[2],f=m-a;return `Te ${f===1?'faltó 1 acierto':'faltaron '+f+' aciertos'} para ${'★'.repeat(estrellas(m,n))}`}
 function cierreRueda(est){
  const clave='La clave: delegados desde 6 personas y comité desde 50; asunción personal hasta 10 (o 25 con un centro); servicio propio con más de 500 (o 250 en el anexo I); cinco fases; y la vigilancia de la salud, voluntaria, gratuita y confidencial.';
- return {3:'¡En regla! La sala de prevención está completa: no se te ha escapado ni una palabra.',2:'Muy bien: casi todo en regla. Repasa las letras rojas y a por las tres estrellas.',
+ return {3:'¡En regla! La foto está a todo color: no se te ha escapado ni una palabra.',2:'Muy bien: casi todo en regla. Repasa las letras rojas y a por las tres estrellas.',
   1:'Vas cogiendo las palabras de la unidad, pero hay que mirar otra vez varias. '+clave,0:'Hoy la rueda se nos ha torcido. Repasa la unidad y vuelve a girarla. '+clave}[est];
 }
 const repasoLibro=e=>e.ap==='glosario'?libro(3,'glosario','«Palabras del oficio»'):libro(e.ud||3,e.ap,e.txt);
@@ -1087,7 +1071,7 @@ function final(est){
  app.innerHTML=`<div class="final">
   <div class="marca" id="finT" tabindex="-1">${l.titulo}</div>
   <div class="estrellas" role="img" aria-label="${est} de 3 estrellas">${'★'.repeat(est)}${'☆'.repeat(3-est)}</div>
-  <div class="gran">${st.pts}</div><div>puntos · ${st.aciertos} de ${l.N} aciertos · ${st.piezas} piezas en la sala</div>
+  <div class="gran">${st.pts}</div><div>puntos · ${st.aciertos} de ${l.N} aciertos</div>
   <div class="resumen" aria-hidden="true">${st.items.map((e,i)=>`<span class="${st.marca[i]===1?'ok':st.marca[i]===2?'ko':''}">${e.l}</span>`).join('')}</div>
   ${est<3?`<div class="falta">${faltan(st.aciertos,st.n)}${st.maxR>1?` · Mejor racha: ${st.maxR}`:''}</div>`:''}
   ${st.pts>antes?'<p style="color:var(--ok);font-weight:700">¡Nuevo récord!</p>':''}
