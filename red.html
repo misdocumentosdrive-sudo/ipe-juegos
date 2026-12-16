@@ -1720,7 +1720,7 @@ function bloqueOficial(est){
  const o=st.oficial;registraNivel(est);
  if(st.n<3)return `<div class="aviso-of">Partida oficial · intento ${o.intento} de ${INTENTOS}</div><div class="btns"><button class="btn p" id="ofsig">Seguir al nivel ${st.n+1}</button></div>`;
  const m=mediaEst(o.est);
- return `<div class="aviso-of"><b>Partida oficial terminada · ${o.aciertos} aciertos · ${o.pts} puntos</b><br>Estrellas: ${o.est.map((e,i)=>'N'+(i+1)+' '+'★'.repeat(e)+'☆'.repeat(3-e)).join(' · ')}<br>Subida de nota (media de tus estrellas): <b>+${extraDe(m)}</b> en el criterio g) del RA3 (cuenta tu mejor intento)<div id="envio">Enviando resultado…</div></div><div class="aviso-of" id="puesto">Consultando tu puesto en la clasificación…</div><div class="btns"><button class="btn p" id="ofmenu">Volver al menú</button></div>`;
+ return `<div class="aviso-of"><b>Partida oficial terminada · ${o.aciertos} aciertos · ${o.pts} puntos</b><br>Estrellas: ${o.est.map((e,i)=>'N'+(i+1)+' '+'★'.repeat(e)+'☆'.repeat(3-e)).join(' · ')}<br>Subida de nota (media de tus estrellas): <b>+${extraDe(m)}</b> en los criterios f) y g) del RA3 (cuenta tu mejor intento)<div id="envio">Enviando resultado…</div></div><div class="aviso-of" id="puesto">Consultando tu puesto en la clasificación…</div><div class="btns"><button class="btn p" id="ofmenu">Volver al menú</button></div>`;
 }
 function finOficial(){
  const o=st.oficial;
@@ -2222,7 +2222,7 @@ button,a,input,.op,.resp{touch-action:manipulation}
 (function(){
  const JUEGOS={serpiente:{ra:2,ce:['a']},muro:{ra:2,ce:['b']},senales:{ra:2,ce:['c']},evacuacion:{ra:2,ce:['d']},
   clinica:{ra:2,ce:['f','g','h']},rueda:{ra:2,ce:['f','g','h']},auxilios:{ra:2,ce:['i']},
-  aventura:{ra:3,ce:['a']},carril:{ra:3,ce:['b']},nomina:{ra:3,ce:['d']},red:{ra:3,ce:['g']}};
+  aventura:{ra:3,ce:['a']},carril:{ra:3,ce:['b']},nomina:{ra:3,ce:['d']},red:{ra:3,ce:['f','g']}};
  const RA={
   2:'Adquiere las competencias necesarias para el desempeño de las funciones de nivel básico en Prevención de Riesgos Laborales.',
   3:'Analiza sus condiciones laborales como persona trabajadora por cuenta ajena identificándolas en los principales tipos de cambios y vicisitudes relevantes que se pueden presentar en la relación laboral en la normativa laboral y especialmente en el convenio colectivo del sector.'};
@@ -2239,6 +2239,7 @@ button,a,input,.op,.resp{touch-action:manipulation}
    a:'Se han analizado los derechos y obligaciones derivados de la relación laboral, así como las condiciones de trabajo pactadas en un convenio colectivo aplicable al sector profesional relacionado con el título.',
    b:'Se han comparado las principales modalidades de contratación, localizando los diferentes modelos en las fuentes oficiales.',
    d:'Se han identificado los diferentes componentes del recibo de salario.',
+   f:'Se ha valorado el papel de la Seguridad Social como pilar esencial para la mejora de la calidad de vida de los ciudadanos.',
    g:'Se han analizado las principales prestaciones derivadas de la suspensión y extinción de la relación laboral.'}};
  const id=(location.pathname.split('/').pop()||'').replace(/(_plantilla)?\.html?$/,'');
  const J=JUEGOS[id];if(!J)return;
