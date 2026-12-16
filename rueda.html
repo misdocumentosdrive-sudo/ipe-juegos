@@ -659,7 +659,7 @@ const CLAVE_OF='rueda_oficiales';
 const CLAVE_MEJOR='rueda_mejor';
 const OFI_ABAJO='el entrenamiento de abajo';
 const OFI_AVISO=()=>tutoPendiente()?'Aún no has entrenado en este dispositivo: si es tu primera vez, prueba antes una rueda de entrenamiento (la primera te enseña a jugar).\n\n':'';
-const ARTE=["rueda_STI_transformacion.webp", "rueda_centro_HIG.webp", "rueda_centro_IFC.webp", "rueda_centro_ITE.webp", "rueda_centro_STI.webp", "rueda_glo_HIG_aeropulidor.webp", "rueda_glo_HIG_alginato.webp", "rueda_glo_HIG_ortopantomografo.webp", "rueda_glo_HIG_tartrectomia.webp", "rueda_glo_HIG_termodesinfectadora.webp", "rueda_plataforma.webp", "rueda_reloj.webp"];   // montar_rueda.py: las imágenes propias que ya existen (las del glosario y, cuando estén, las de PROMPTS imágenes.md)
+const ARTE=["rueda_IFC_baterias.webp", "rueda_ITE_anclaje.webp", "rueda_ITE_barboquejo.webp", "rueda_ITE_esquirla.webp", "rueda_ITE_fusionadora.webp", "rueda_STI_transformacion.webp", "rueda_centro_HIG.webp", "rueda_centro_IFC.webp", "rueda_centro_ITE.webp", "rueda_centro_STI.webp", "rueda_glo_HIG_aeropulidor.webp", "rueda_glo_HIG_alginato.webp", "rueda_glo_HIG_ortopantomografo.webp", "rueda_glo_HIG_tartrectomia.webp", "rueda_glo_HIG_termodesinfectadora.webp", "rueda_plataforma.webp", "rueda_reloj.webp"];   // montar_rueda.py: las imágenes propias que ya existen (las del glosario y, cuando estén, las de PROMPTS imágenes.md)
 
 /* ===== El juego ===== */
 const $=s=>document.querySelector(s), app=$('#app');
@@ -668,6 +668,8 @@ const CICLOS=['HIG','IFC','ITE','STI'];
 const rec=n=>+ls.get('rueda_record_'+n,0)||0;
 const guarda=(n,p)=>{if(p>rec(n))ls.set('rueda_record_'+n,p)};
 const hayElenco=()=>typeof ELENCO!=='undefined'&&typeof personaje==='function'&&typeof presenta==='function';
+/* el ejemplo del código, con el ciclo de quien juega (José, 17-12-2026: «cambia el ejemplo del código por ciclo») */
+const ejCod=()=>'1'+cicloArte()+'-07';
 const cicloArte=()=>{const c=grupoDe(ls.get('ipe_codigo',''));return CICLOS.includes(c)?c:hayElenco()?cicloJugador():'HIG'};
 const fondoDe=c=>hayElenco()?fondoPuesto(c||cicloArte()):'muro_nivel_2_'+(c||cicloArte())+'.webp';
 const im=k=>/\.(webp|jpg|png)$/.test(k)?k:k+'.webp';
@@ -739,8 +741,8 @@ function portada(){
    <div class="chips"><span>25 letras</span><span>Tres palabras</span><span>Paso</span><span>Reloj de arena</span></div>
   </div>
   <div class="oficial">
-   <label for="cod"><b>Tu código de lista</b> <span>(te lo da tu profe; p. ej. 1HIG-07). No escribas tu nombre.</span></label>
-   <input id="cod" maxlength="9" autocomplete="off" autocapitalize="characters" placeholder="1HIG-07" value="${ls.get('ipe_codigo','')}">
+   <label for="cod"><b>Tu código de lista</b> <span>(te lo da tu profe; p. ej. ${ejCod()}). No escribas tu nombre.</span></label>
+   <input id="cod" maxlength="9" autocomplete="off" autocapitalize="characters" placeholder="${ejCod()}" value="${ls.get('ipe_codigo','')}">
    <button class="btn p" id="ofi" ${normCod($cod0())?'disabled':''}>${normCod($cod0())?'Comprobando tus intentos…':'Partida oficial'}</button>
    ${tutoPendiente()?'<div class="primera">¿Primera vez? Antes, entrena una rueda: la primera te enseña a jugar.</div>':''}
    <div class="aviso-of" id="plazo" style="${textoPlazo($cod0())?'':'display:none'}">${textoPlazo($cod0())}</div>
@@ -759,7 +761,7 @@ function portada(){
  if(mejorDe(ls.get('ipe_codigo','')))puesto(ls.get('ipe_codigo',''),mejorDe(ls.get('ipe_codigo','')),recien()).then(r=>{const d=$('#puesto');if(d)d.innerHTML=textoPuesto(r,mejorDe(ls.get('ipe_codigo','')))});
  $('#ofi').onclick=()=>{
   const c=codOficial($('#cod').value);
-  if(!RX_COD.test(c)){dialogo('Ese código no es de ningún grupo. Escríbelo tal cual te lo dio tu profe: curso, letras de tu grupo (HIG, IFC, ITE o STI), guion y tu número de lista. Por ejemplo: 1HIG-07.');$('#cod').classList.add('error');$('#cod').focus();return}
+  if(!RX_COD.test(c)){dialogo('Ese código no es de ningún grupo. Escríbelo tal cual te lo dio tu profe: curso, letras de tu grupo (HIG, IFC, ITE o STI), guion y tu número de lista. Por ejemplo: '+ejCod()+'.');$('#cod').classList.add('error');$('#cod').focus();return}
   {const f=plazo(c);if(f&&new Date()>f){dialogo('El plazo de tu grupo ya ha terminado: la partida oficial no cuenta para nota. Puedes seguir entrenando en el entrenamiento de abajo.');return}}
   empiezaOficial(c);
  };
