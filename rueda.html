@@ -409,8 +409,8 @@ function bancoDe(c) {
 
 /* Apertura y cierre de la oficial de cada grupo: VACÍOS (José: un juego no se abre hasta terminar la unidad). Cuando se abra,
    las mismas fechas en servicio_intentos/Codigo.js (APERTURAS y CIERRES) y en herramientas/juegos_importar.py (CIERRES). */
-const APERTURAS={HIG:'2026-12-16T00:00:00',IFC:'sin fecha',ITE:'sin fecha',STI:'sin fecha'};  /* José, 16-12-2026: solo 1.º HIG, del 16 al 20-12 (la 1.ª evaluación de PRL es el 22-12); IFC, ITE y STI, cerrados hasta que tengan la UD3 nueva */
-const CIERRES={HIG:'2026-12-20T23:59:59'};
+const APERTURAS={HIG:'2026-12-16T00:00:00',IFC:'sin fecha',ITE:'sin fecha',STI:'2026-12-16T00:00:00'};  /* José, 16-12-2026: 1.º HIG y (17-12) 1.º STI, del 16 al 20-12 (la 1.ª evaluación de PRL es el 22-12); IFC, ITE y STI, cerrados hasta que tengan la UD3 nueva */
+const CIERRES={HIG:'2026-12-20T23:59:59',STI:'2026-12-20T23:59:59'};
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 /* ===== Partida oficial: común a todos los juegos (fase 2, 17-11-2026) =====
