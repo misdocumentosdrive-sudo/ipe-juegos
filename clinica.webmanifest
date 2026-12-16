@@ -1,0 +1,23 @@
+{
+ "name": "Clínica en regla · IPE I",
+ "short_name": "Clínica en regla",
+ "start_url": "clinica.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "background_color": "#004230",
+ "theme_color": "#004230",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "icono-clinica-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-clinica-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

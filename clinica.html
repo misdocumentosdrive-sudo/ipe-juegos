@@ -1,0 +1,1837 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica en regla · IPE I</title>
+<style>@font-face{font-family:"Aleo";src:url(aleo.woff2?v=d7c8feba) format("woff2"),url(aleo.ttf?v=fed0d713) format("truetype");font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>
+/* «Clínica en regla» (UD3, CE f, g y h del RA2), 16-12-2026. Estructura y experiencia común copiadas de «Cuadra la nómina»:
+   escenario lógico fijo de 360 × 640 escalado, marcador de placas, pausa, sonido, giro, más tiempo, estrellas y oficial. */
+:root{--verde:#004230;--verde2:#0d6b4f;--naranja:#ff5900;--naranjaAA:#c24400;--amarillo:#fcd100;--fondo:#f4f8f6;--texto:#1d2a30;--gris:#5b6b70;--ok:#178045;--mal:#d33a1f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{background:var(--fondo);color:var(--texto);font:16px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:520px;min-height:100%;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+h1,h2,.serif{font-family:Aleo,Georgia,serif}
+.ico{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;display:inline-block}
+.marca{font:800 13px Aleo,Georgia,serif;color:var(--verde);letter-spacing:.3px}
+.confeti{position:fixed;top:-12px;width:10px;height:14px;border-radius:2px;pointer-events:none;animation:cae linear forwards;z-index:40}
+@keyframes cae{to{transform:translateY(105vh) rotate(720deg)}}
+/* portada */
+.portada{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
+.heroe.clin{background:linear-gradient(180deg,rgba(0,40,29,.5) 0%,rgba(0,34,25,.82) 46%,rgba(0,22,16,.96) 100%),var(--fondoP) center 35%/cover no-repeat,#062a1f}
+.heroe.clin h1,.heroe.clin .hm,.heroe.clin>p{text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.heroe .narra{margin:12px 0 6px}
+.heroe .tira{display:flex;gap:6px;margin:10px 0 6px}
+.heroe .tira img{width:46px;height:46px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}
+.heroe .tira img:nth-child(2n){transform:translateY(-4px) rotate(-6deg)}
+.nivel{border:0;border-radius:18px;padding:14px 16px;text-align:left;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.07);cursor:pointer;display:flex;gap:14px;align-items:center;font:inherit;color:inherit}
+.nivel .n{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 20px Aleo,Georgia,serif;color:#fff}
+.nivel b{display:block;font:800 17px Aleo,Georgia,serif;color:var(--verde)}
+.nivel span{font-size:14px;color:var(--gris)}
+.record{font-size:13px;color:var(--gris)}
+.oficial{background:#fff;border:2px solid var(--verde);border-radius:16px;padding:14px;margin:14px 0;text-align:left;display:grid;gap:8px}
+.oficial label span,.oficial small{font-size:13px;opacity:.75}
+.oficial input{font:700 20px/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:10px 12px;border:2px solid #cfd8d3;border-radius:10px;width:100%}
+.oficial input.error{border-color:#c0392b;background:#fdecea}
+.oficial .btn[disabled]{opacity:.5}
+.oficial .primera{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--verde)}
+.entreno{color:var(--verde);font-size:18px;margin:6px 0 4px;text-align:left}
+.aviso-of{background:#fff8d6;border:2px solid #fcd100;border-radius:14px;padding:12px;margin:14px 0;line-height:1.5}
+#envio{margin-top:8px;font-weight:700;color:var(--verde)}
+.libro{font-size:14px;color:var(--verde2)}
+.btns{display:grid;gap:10px;margin-top:16px}
+.btn{border:0;border-radius:14px;padding:14px;font:800 17px Aleo,Georgia,serif;cursor:pointer;min-height:48px}
+.btn.p{background:var(--verde);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 4px 12px rgba(0,66,48,.25)}
+.btn.s{background:#e3ece8;color:var(--verde)}
+.pie{text-align:center;font-size:12px;color:var(--gris);margin-top:auto;padding-top:14px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+label.lento{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:0 0 4px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.7);font-size:14px;line-height:1.35;color:var(--gris);cursor:pointer}
+label.lento b{color:var(--verde)}
+label.lento input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--verde)}
+/* presentación del nivel */
+.intro{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.intro h1{color:var(--verde);margin:0;font-size:27px;line-height:1.15}
+.escena-n{position:relative;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:178px;padding:22px 16px;
+ background:linear-gradient(90deg,rgba(0,26,18,.82) 0%,rgba(0,26,18,.5) 50%,rgba(0,26,18,.2) 100%),linear-gradient(0deg,rgba(0,20,14,.55),rgba(0,20,14,0) 60%),var(--fondo) center 45%/cover no-repeat,#0b5a40;
+ box-shadow:0 14px 32px rgba(0,40,28,.32),inset 0 1px 0 rgba(255,255,255,.12)}
+.escena-n .pres{width:100%;max-width:640px}
+.escena-n .pres-cara{width:72px;height:72px}
+.reglas{background:#fff;border-radius:16px;padding:12px 16px;font-size:15px;line-height:1.45;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.reglas .cortas{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.reglas .cortas li{display:flex;gap:10px;align-items:flex-start}
+.reglas .cortas .ico{color:var(--naranjaAA);margin-top:2px}
+.reglas details{margin-top:8px;font-size:14px}
+.reglas summary{cursor:pointer;font-weight:700;color:var(--verde);min-height:44px;display:flex;align-items:center}
+.ley{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+/* ===== pantalla de juego: escenario lógico fijo de 360 × 640, escalado ===== */
+#app.jugando{max-width:none;padding:6px 6px calc(6px + env(safe-area-inset-bottom));height:100%;min-height:0;background:linear-gradient(rgba(10,6,0,.3),rgba(10,6,0,.45)),var(--fondo) center/cover no-repeat,#3b3026}
+.juego{flex:1;display:flex;flex-direction:column;min-height:0}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:0 auto 6px;width:100%;flex-wrap:nowrap}
+.hud .ctl{display:flex;gap:6px}
+.hud .ctl .ico{width:22px;height:22px}
+@keyframes salta{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.marco{flex:1;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+.lienzo{position:relative;flex:none}
+.esc{position:absolute;left:0;top:0;width:360px;height:640px;transform-origin:0 0}
+.esc::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,6,0,.05),rgba(10,6,0,.25)),var(--fondo) center/cover no-repeat;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35)}
+/* ===== Todo plastilina (José, 18-11-2026): placas de plastilina con el texto en relieve; nada de botones de página web ===== */
+.pl{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;border:0;cursor:pointer;padding:10px 16px 11px;
+ background:var(--placa,url(aux_rect_crema.webp)) center/100% 100% no-repeat;color:#3d2a17;font:700 15px/1.15 Aleo,Georgia,serif;
+ text-shadow:0 1px 0 rgba(255,255,255,.6),0 -1px 0 rgba(0,0,0,.15);filter:drop-shadow(0 4px 4px rgba(0,0,0,.35));touch-action:manipulation}
+.pl.c{--placa:url(aux_rect_crema.webp)}.pl.v{--placa:url(aux_rect_verde.webp);color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.45)}
+.pl.n{--placa:url(aux_rect_naranja.webp);color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.45)}.pl.m{--placa:url(aux_rect_marron.webp);color:#fbf6ec;text-shadow:0 -1px 0 rgba(0,0,0,.5)}
+.pl.g{--placa:url(aux_rect_gris.webp);color:#fbf6ec;text-shadow:0 -1px 0 rgba(0,0,0,.5)}.pl.a{--placa:url(aux_rect_azul.webp);color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.5)}
+.pl.y{--placa:url(aux_rect_mostaza.webp);color:#3a2a00;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.pl small{display:block;font:500 12px/1.2 Aleo,Georgia,serif;opacity:.85;margin-top:2px}
+/* placas de color del semáforo (los colores de la matriz del libro), hechas en plastilina con CSS: luz arriba y canto abajo */
+.pl.r{background:linear-gradient(var(--c1),var(--c2));border:1px solid rgba(0,0,0,.28);border-radius:11px;filter:none;color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.45);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.32),inset 0 -4px 0 rgba(0,0,0,.22),0 4px 8px rgba(0,0,0,.35)}
+.pl.r.claro{color:#2b2a10;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.pl:focus-visible{outline:3px solid #fcd100;outline-offset:2px}
+.pl.bien{box-shadow:0 0 0 3px #2fd47a,0 0 16px rgba(47,212,122,.9)!important;animation:salta .35s cubic-bezier(.3,1.7,.5,1)}
+.pl.malo{box-shadow:0 0 0 3px #ff5900,0 0 14px rgba(255,89,0,.8)!important;opacity:.9}
+.pl.era{box-shadow:0 0 0 3px #2fd47a!important;animation:salta .35s cubic-bezier(.3,1.7,.5,1)}
+.pl.apagada{opacity:.45;filter:grayscale(.6) drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.pl[disabled]{cursor:default}
+/* marcador: placas marrones; la racha, naranja */
+.hud .pl{padding:9px 10px 10px;font:700 13px/1 Aleo,Georgia,serif;cursor:default;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud button.pl{cursor:pointer;min-width:46px;min-height:46px;padding:0 10px}
+.hud .racha{display:none}.hud .racha.si{display:inline-flex;animation:salta .35s cubic-bezier(.3,1.7,.5,1)}
+.vidas{position:absolute;left:50%;top:572px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:7px 14px 8px;cursor:default;z-index:4}
+.vidas b{font:700 12px/1 Aleo,Georgia,serif;margin-right:4px}
+.vidas img{width:38px;height:38px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));transition:transform .3s}
+.vidas img.rota{filter:grayscale(1) brightness(.55) drop-shadow(0 2px 2px rgba(0,0,0,.4));transform:rotate(-24deg) scale(.82)}
+/* aro de plastilina como reloj (el de la nómina) */
+.aro{position:absolute;width:64px;height:64px;z-index:3;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.aro::before{content:"";position:absolute;inset:0;background:url(nomina_aro_verde.webp) center/contain no-repeat;filter:grayscale(1) brightness(.5);opacity:.45}
+.aro i{position:absolute;inset:0;background:var(--aro,url(nomina_aro_verde.webp)) center/contain no-repeat;-webkit-mask:conic-gradient(#000 calc(var(--q,1)*360deg),transparent 0);mask:conic-gradient(#000 calc(var(--q,1)*360deg),transparent 0)}
+/* rótulos de fila: grabados en una placa marrón */
+.rot{position:absolute;left:10px;right:10px;padding:6px 12px 7px;font:700 13.5px/1.15 Aleo,Georgia,serif;cursor:default}
+.fila{position:absolute;left:8px;right:8px;display:flex;gap:6px;justify-content:center}
+.fila .pl{flex:1;min-height:52px;font-size:17px;padding:8px 6px 9px}
+.fila.n6 .pl{font-size:22px}
+/* nivel 1: la empresa en la puerta */
+.emp{position:absolute;left:6px;right:6px;top:4px;height:236px}
+.edif{position:absolute;left:4px;top:8px;width:120px;height:120px}
+.edif>img{width:120px;height:120px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45))}
+.edif .sec{position:absolute;right:-8px;bottom:-6px;width:48px;height:48px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+.edif .aro{left:-10px;top:-10px}
+.fach{position:absolute;left:130px;right:0;top:4px;min-height:124px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:12px 16px 13px;cursor:default;gap:2px}
+.fach b{font:800 15px/1.15 Aleo,Georgia,serif}
+.fach .cifra{font:900 30px/1 Aleo,Georgia,serif;color:#004230;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(255,255,255,.8),0 -1px 0 rgba(0,0,0,.2)}
+.fach .cifra small{display:inline;font:700 14px Aleo,Georgia,serif;color:#3d2a17;opacity:1}
+.fach .cen{font:600 12.5px/1.2 Aleo,Georgia,serif;color:#5b3f22}
+.anexo{position:absolute;right:-2px;top:-10px;padding:5px 10px 6px;font-size:12px;transform:rotate(4deg);cursor:default}
+.planp{position:absolute;left:0;right:0;top:140px;min-height:88px;flex-direction:column;cursor:default;padding:12px 18px 13px;font-size:15px;line-height:1.22}
+.planp small{font-size:12.5px}
+.emp.entra{animation:entra .42s cubic-bezier(.25,1.2,.5,1)}
+@keyframes entra{from{transform:translateX(380px) rotate(4deg)}}
+.emp.sale{animation:sale .36s cubic-bezier(.5,0,.9,.5) forwards}
+@keyframes sale{to{transform:translateX(-400px) rotate(-6deg);opacity:.4}}
+.sello{position:absolute;left:50%;top:128px;width:132px;height:132px;margin-left:-66px;z-index:9;background:url(nomina_sello.webp) center/contain no-repeat;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45));pointer-events:none}
+.sello span{font:900 15px/1.05 Aleo,Georgia,serif;letter-spacing:.03em;color:#ffd9cf;text-align:center;text-shadow:0 -1px 0 rgba(80,0,0,.6),0 1px 0 rgba(255,255,255,.28)}
+/* nivel 2: la matriz de plastilina y el semáforo */
+.mz{position:absolute;left:12px;right:12px;top:4px;height:184px;padding:8px 10px 10px;cursor:default;display:block;--placa:url(aux_rect_crema.webp)}
+.mz table{width:100%;height:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+.mz th{font:700 10.5px/1.05 Aleo,Georgia,serif;color:#5b3f22;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.mz th.pr{text-align:right;padding-right:4px;width:54px}
+.mz td{border-radius:8px;background:rgba(120,85,40,.16);box-shadow:inset 0 2px 3px rgba(80,50,20,.3);font:800 10.5px/1 Aleo,Georgia,serif;text-align:center;color:transparent;position:relative;transition:background .25s}
+.mz td.lleno{color:#fff;background:linear-gradient(var(--c1),var(--c2));box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -3px 0 rgba(0,0,0,.2);text-shadow:0 -1px 0 rgba(0,0,0,.4)}
+.mz td.lleno.claro{color:#2b2a10;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.mz td i{position:absolute;right:3px;top:2px;font:800 9px Aleo,Georgia,serif;font-style:normal;opacity:.85}
+.mz td.aqui{box-shadow:0 0 0 3px #fcd100,0 0 12px rgba(252,209,0,.9),inset 0 2px 3px rgba(80,50,20,.3)}
+.mz td.brilla{animation:salta .4s cubic-bezier(.3,1.7,.5,1)}
+.mz .tit{position:absolute;left:0;right:0;top:-1px;text-align:center;font:700 9px Aleo,Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#8a6a48}
+.ficha2{position:absolute;left:0;right:0;top:196px;height:236px}
+.ficha2 .img{position:absolute;left:50%;top:0;width:112px;height:112px;margin-left:-56px}
+.ficha2 .img>img{width:112px;height:112px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45))}
+.ficha2 .aro{left:-40px;top:-6px}
+.chapa{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:330px;cursor:default;flex-direction:column;padding:10px 22px 11px;font-size:16px}
+.ficha2 .chapa{top:116px}
+.pyc{position:absolute;left:8px;right:8px;top:188px;display:flex;gap:6px;justify-content:center}
+.pyc .pl{flex:1;cursor:default;flex-direction:column;padding:6px 8px 7px;font-size:14px;line-height:1.1}
+.pyc .pl small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 2px;opacity:.9}
+.ops{position:absolute;left:0;right:0;top:444px;bottom:0}
+.ops .fila .pl{min-height:54px}
+.ops .plan .pl{flex-direction:column;min-height:96px;font-size:15px;line-height:1.12;padding:8px 6px 10px}
+.ops .plan .pl small{font-size:11.5px;margin-top:4px}
+.ficha2.entra .img,.doc3.entra .img{animation:cae2 .32s cubic-bezier(.3,1.3,.5,1)}
+@keyframes cae2{from{transform:translateY(-160px) scale(.6)}}
+/* nivel 3: quién pide qué */
+.pide{position:absolute;left:8px;right:8px;top:6px;height:118px}
+.pide .cara{position:absolute;left:0;top:6px;width:96px;height:96px;border-radius:50%;overflow:hidden;background:#efe3cf;box-shadow:0 0 0 4px #f4ead6,0 6px 12px rgba(0,0,0,.4)}
+.pide .cara img{width:100%;height:100%;object-fit:cover}
+.pide .cara.icono{background:radial-gradient(circle at 40% 35%,#fff7e8,#e6d3b2)}
+.pide .cara.icono img{object-fit:contain;padding:8px}
+.pide .quien{position:absolute;left:104px;top:2px;padding:6px 12px 7px;font-size:13px;cursor:default}
+.pide .globo{position:absolute;left:104px;right:0;top:40px;min-height:62px;padding:10px 16px 11px;font-size:15px;cursor:default;justify-content:flex-start;text-align:left}
+.doc3{position:absolute;left:0;right:0;top:150px;height:240px}
+.doc3 .img{position:absolute;left:50%;top:0;width:120px;height:120px;margin-left:-60px;cursor:grab;touch-action:none}
+.doc3 .img>img{width:120px;height:120px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45));pointer-events:none}
+.doc3 .aro{left:-44px;top:-6px}
+.doc3 .chapa{top:128px;max-width:300px}
+.bandeja{position:absolute;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation;top:410px;width:150px;height:150px}
+.bandeja>img{position:absolute;left:28px;top:30px;width:94px;height:118px;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.4));pointer-events:none}
+.bandeja .ic{position:absolute;left:50%;top:62px;width:54px;height:54px;margin-left:-27px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4));pointer-events:none}
+.bandeja .pl{position:absolute;left:50%;top:0;transform:translateX(-50%);width:max-content;pointer-events:none;font-size:14px;padding:7px 14px 8px}
+.b-izq{left:14px}.b-der{right:14px}
+.bandeja.traga{animation:traga .32s cubic-bezier(.3,1.6,.5,1)}
+@keyframes traga{0%{transform:scale(1)}35%{transform:scale(1.1,.9)}100%{transform:scale(1)}}
+.bandeja.buena>img{filter:drop-shadow(0 0 12px rgba(47,212,122,.95)) drop-shadow(0 8px 8px rgba(0,0,0,.4))}
+.roto{position:absolute;left:50%;top:420px;width:150px;height:150px;margin-left:-75px;z-index:11;pointer-events:none}
+.roto img{width:100%;height:100%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+/* avisos, porqués y mano */
+.flota{position:absolute;font:900 22px Aleo,Georgia,serif;color:#fcd100;text-shadow:0 2px 0 #6b4a00,0 3px 8px rgba(0,0,0,.5);pointer-events:none;white-space:nowrap;z-index:7}
+.flota.mal{color:#ffb39a;text-shadow:0 2px 0 #5c1608,0 3px 8px rgba(0,0,0,.5)}
+.porque{position:absolute;left:6px;right:6px;top:0;z-index:12;--placa:url(aux_rect_marron.webp);background:var(--placa) center/100% 100% no-repeat;padding:20px 34px 22px;
+ font:500 14.5px/1.4 Aleo,Georgia,serif;color:#fff;text-align:center;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));text-shadow:0 -1px 0 rgba(0,0,0,.45);pointer-events:none}
+.porque.bien{--placa:url(aux_rect_verde.webp)}
+.porque .tit{display:block;font:700 15.5px/1.3 Aleo,Georgia,serif;color:#ffc9b5;margin-bottom:4px}
+.porque.bien .tit{color:#bff3d6}
+.porque b{color:#fcd100}
+.porque .seguir{display:block;margin:10px auto 0;pointer-events:auto}
+.aviso-c{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:9;pointer-events:none;white-space:nowrap;--placa:url(aux_rect_marron.webp);background:var(--placa) center/100% 100% no-repeat;
+ padding:14px 32px;color:#fcd100;font:900 28px Aleo,Georgia,serif;text-align:center;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.aviso-c small{display:block;font:700 15px Aleo,Georgia,serif;color:#e8f5ee;margin-top:4px}
+.mano{position:absolute;width:56px;height:56px;pointer-events:none;z-index:13;color:#fff;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+/* tarjetas, pausa y giro */
+.tarjeta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(0,20,14,.55);backdrop-filter:blur(2px);z-index:20;overflow-y:auto}
+.tarjeta.tapa{background:#0b1f19;backdrop-filter:none}
+.ficha{width:100%;max-width:440px;background:#fbf6ea;border-radius:18px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);border-top:8px solid var(--naranja);margin:auto 0}
+.ficha .eti{font:800 12px Aleo,Georgia,serif;letter-spacing:1.5px;color:#c24400;text-transform:uppercase}
+.ficha .caso{font:600 18px/1.4 Aleo,Georgia,serif;color:var(--texto);margin:6px 0 10px}
+.saltar{position:absolute;top:6px;right:6px;z-index:14;min-height:44px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.giro{display:none}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){.juego .giro{display:flex;position:fixed;inset:0;z-index:30;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0d2a20;color:#fff;font:800 20px Aleo,Georgia,serif;text-align:center;padding:20px}.giro span{font-size:46px}}
+/* final */
+.final{text-align:center}
+.final .gran{font:800 56px Aleo,Georgia,serif;color:var(--verde);margin:4px 0}
+#finT:focus{outline:none}
+.final .falta{margin-top:4px;font-weight:700;color:#8a4a00}
+.estrellas{font-size:34px;letter-spacing:4px;color:var(--amarillo);text-shadow:0 1px 0 #c9a400}
+.final .escena-n{margin:12px 0 4px;text-align:left}
+.fallos{text-align:left;margin-top:16px}
+.fallo{background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:14px;display:flex;gap:10px;align-items:center}
+.fallo img{width:44px;height:44px;flex:none}
+.fallo b{display:block;color:var(--verde);margin-top:2px}
+.fallo small{color:var(--gris)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #fcd100;outline-offset:2px;box-shadow:0 0 0 6px #004230}
+.portada{container-type:inline-size}
+@container (min-width:640px){
+ .heroe.clin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"hm narra" "h1 narra" "tira narra" "p narra" "chips narra";column-gap:28px;align-items:start;padding:30px 30px 26px;min-height:330px}
+ .heroe.clin .hm{grid-area:hm}.heroe.clin h1{grid-area:h1;font-size:52px}.heroe.clin .tira{grid-area:tira}.heroe.clin>p{grid-area:p}.heroe.clin .chips{grid-area:chips}
+ .heroe.clin .narra{grid-area:narra;align-self:center;width:100%;max-width:440px;margin:0}
+}
+</style>
+<link rel="manifest" href="clinica.webmanifest">
+<meta name="theme-color" content="#004230">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clínica en regla">
+<link rel="apple-touch-icon" href="icono-clinica-192.png">
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== «Clínica en regla» (UD3 «La gestión de la prevención», CE f, g y h del RA2): reglas y bancos (16-12-2026) =====
+   montar_clinica.py lo mete en la plantilla. Las RESPUESTAS no se escriben a mano: salen de las reglas de abajo, que son
+   las de la UD3 del libro (tablas de 3.1.1, 3.1.2 y 3.2) cotejadas con el BOE consolidado el 16-12-2026:
+   - LPRL (Ley 31/1995) art. 34.1 (participación desde 6 personas), art. 35.2 (escala de delegados de prevención; hasta 30, el
+     delegado de personal; de 31 a 49, uno elegido entre los delegados de personal), art. 38.2 (comité desde 50, paritario).
+   - RD 39/1997 art. 11.1 (asunción personal: hasta 10, o 25 con un único centro; fuera del anexo I; trabajo habitual en el
+     centro; capacidad; nunca la vigilancia de la salud), art. 12 (designados), art. 14 a) y b) (servicio propio obligatorio).
+   - Matriz del INSST (Evaluación de riesgos laborales, método general), tal como la trae el libro en la UD2 (2.1) y la usa la
+     UD3 (3.3.2, 3.3.3, casos 3.3 y 3.4, actividad 3.7). Qué hacer con cada nivel: las frases de la tabla del libro.
+   - LPRL art. 22.1-4 y 22.6 y art. 36.2 b) y c) (vigilancia de la salud y confidencialidad), como la UD3 3.4.
+   Lo que el libro no explica NO sale: empresas de 6 a 10 personas (ET art. 62.1: delegado de personal solo si lo decide la
+   plantilla por mayoría; el libro no lo cuenta), cómputo de temporales (LPRL 35.3), servicio mancomunado, nivel intermedio… */
+
+/* ---------- Reglas (las prueba juegos.test.mjs contra las tablas del libro) ---------- */
+const REGLAS = {
+ /* LPRL 35.2 y tabla de 3.1.1; null = de 6 a 10 personas (no sale en el juego) */
+ delegados: p => p < 6 ? 0 : p <= 10 ? null : p <= 49 ? 1 : p <= 100 ? 2 : p <= 500 ? 3 : p <= 1000 ? 4 : p <= 2000 ? 5 : p <= 3000 ? 6 : p <= 4000 ? 7 : 8,
+ comite: p => p >= 50,                                   // LPRL 38.2 y 3.1.2
+ propioObligatorio: e => e.p > 500 || (e.p >= 250 && e.p <= 500 && !!e.anexo),   // RD 39/1997, art. 14 a) y b); tabla de 3.2
+ /* ¿vale el plan de la empresa? → {ok, por} con la frase del libro */
+ plan(e) {
+  if (e.plan === 'asuncion') {
+   if (e.vigilancia) return { ok: false, por: 'La vigilancia de la salud no puede asumirla nunca: la concierta con otra modalidad.' };
+   if (e.p > 25) return { ok: false, por: 'Con más de 25 personas no puede: hasta 10, o hasta 25 con un único centro.' };
+   if (e.p > 10 && e.centros > 1) return { ok: false, por: 'Con más de 10 personas, solo si tiene un único centro (y hasta 25).' };
+   if (e.anexo) return { ok: false, por: 'Su actividad figura en el anexo I: no puede asumirla personalmente.' };
+   if (!e.habitual) return { ok: false, por: 'Tiene que trabajar de forma habitual en el centro.' };
+   if (!e.capacidad) return { ok: false, por: 'Le falta la capacidad necesaria: la formación en prevención.' };
+   return { ok: true, por: 'Puede: hasta 10 (o 25 con un centro), fuera del anexo I, trabaja aquí y tiene la formación necesaria.' };
+  }
+  const ob = REGLAS.propioObligatorio(e);
+  const porOb = e.p > 500 ? 'Con más de 500 personas, el servicio de prevención propio es obligatorio.' : 'De 250 a 500 personas en el anexo I, el servicio propio es obligatorio.';
+  if (e.plan === 'propio') return ob ? { ok: true, por: porOb } : { ok: true, por: 'Puede tener servicio propio.' };
+  return ob ? { ok: false, por: porOb } : { ok: true, por: 'No está obligada a tener servicio propio: puede ' + (e.plan === 'ajeno' ? 'concertarla con un servicio ajeno.' : 'designar a personas de la plantilla.') };
+ },
+ porDelegados(p) {
+  const n = REGLAS.delegados(p);
+  if (n === 0) return 'Menos de seis personas: no hay delegados; la plantilla participa directamente.';
+  if (p <= 30) return 'Hasta 30 personas: 1, el delegado o delegada de personal.';
+  if (p <= 49) return 'De 31 a 49 personas: 1, elegido entre los delegados de personal.';
+  const r = [[100, '50 a 100'], [500, '101 a 500'], [1000, '501 a 1.000'], [2000, '1.001 a 2.000'], [3000, '2.001 a 3.000'], [4000, '3.001 a 4.000']].find(x => p <= x[0]);
+  return `De ${r ? r[1] : '4.001 o más'} personas: ${n} delegados de prevención.`;
+ },
+ porComite(p) {
+  const n = REGLAS.delegados(p);
+  return p >= 50 ? `Desde 50 personas hay comité: ${n} delegados y ${n} representantes de la empresa.` : 'Con menos de 50 personas no hay comité de seguridad y salud.';
+ }
+};
+
+/* Matriz del INSST (UD2, 2.1; UD3, 3.3.2): probabilidad × consecuencias → nivel. Colores del libro (ud02.py, _COL) */
+const PROB = { B: 'Baja', M: 'Media', A: 'Alta' };
+const CONS = { LD: 'Ligeramente dañino', D: 'Dañino', ED: 'Extremadamente dañino' };
+const MATRIZ = { B: { LD: 'Trivial', D: 'Tolerable', ED: 'Moderado' }, M: { LD: 'Tolerable', D: 'Moderado', ED: 'Importante' }, A: { LD: 'Moderado', D: 'Importante', ED: 'Intolerable' } };
+const NIVEL_R = ['Trivial', 'Tolerable', 'Moderado', 'Importante', 'Intolerable'];
+const COL_R = { Trivial: ['#dff0e5', '#1f6b45', '#3f8f5e'], Tolerable: ['#eef6d4', '#4d6b12', '#8db33a'], Moderado: ['#fff0b8', '#7a5a00', '#e2b81d'], Importante: ['#ffd7b0', '#9a4300', '#e57a25'], Intolerable: ['#f6c9c1', '#9b2516', '#c8341b'] };
+/* qué hay que hacer (tabla de la UD2, 2.1, literal) */
+const ACCION = {
+ Trivial: 'No requiere acción específica.',
+ Tolerable: 'No hace falta mejorar la acción preventiva, pero hay que mantener los controles y comprobarlos periódicamente.',
+ Moderado: 'Hay que reducir el riesgo en un plazo determinado.',
+ Importante: 'No debe empezarse el trabajo hasta reducirlo; si ya se está haciendo, hay que actuar con urgencia.',
+ Intolerable: 'No debe empezarse ni continuarse el trabajo hasta reducirlo; si no es posible, se prohíbe.'
+};
+/* la planificación de los graves (UD3, 3.3.3; la empresa ya está trabajando): qué se hace y cuándo */
+const PLAN_R = [
+ { k: 'parar', t: 'Parar la actividad', s: 'hasta reducir el riesgo' },
+ { k: 'urgente', t: 'Actuar con urgencia', s: 'sin esperar' },
+ { k: 'plazo', t: 'Reducirlo en un plazo', s: 'determinado' }
+];
+const PLAN_OK = { Intolerable: 'parar', Importante: 'urgente' };
+const nivelDe = r => MATRIZ[r.p][r.c];
+
+/* ---------- Nivel 1 · Monta la prevención (CE f): empresas ----------
+   Un esqueleto común (mismas plantillas, centros, anexo I y planes en los cuatro ciclos: misma dificultad) y, por ciclo,
+   el nombre y el tipo de empresa. a: 'ella'|'el' (quien manda la empresa). tam: dibujo del edificio (p pequeño, m mediano, g grande). */
+const ESQUELETO = [
+ { id: 'e4', p: 4, centros: 1, plan: 'asuncion', habitual: true, capacidad: true, tam: 'p' },
+ { id: 'e3h', p: 3, centros: 1, plan: 'asuncion', habitual: false, capacidad: true, tam: 'p' },
+ { id: 'e5v', p: 5, centros: 1, plan: 'asuncion', habitual: true, capacidad: true, vigilancia: true, tam: 'p' },
+ { id: 'e5a', p: 5, centros: 1, anexo: true, plan: 'asuncion', habitual: true, capacidad: true, tam: 'p' },
+ { id: 'e4c', p: 4, centros: 1, plan: 'asuncion', habitual: true, capacidad: false, tam: 'p' },
+ { id: 'e12', p: 12, centros: 1, plan: 'ajeno', tam: 'p' },
+ { id: 'e20', p: 20, centros: 1, plan: 'asuncion', habitual: true, capacidad: true, tam: 'm' },
+ { id: 'e28', p: 28, centros: 1, plan: 'asuncion', habitual: true, capacidad: true, tam: 'm' },
+ { id: 'e18', p: 18, centros: 2, plan: 'asuncion', habitual: true, capacidad: true, tam: 'm' },
+ { id: 'e45', p: 45, centros: 1, plan: 'designados', tam: 'm' },
+ { id: 'e55', p: 55, centros: 1, plan: 'ajeno', tam: 'm' },
+ { id: 'e80', p: 80, centros: 1, plan: 'designados', tam: 'm' },
+ { id: 'e150', p: 150, centros: 1, plan: 'ajeno', tam: 'g' },
+ { id: 'e260', p: 260, centros: 1, anexo: true, plan: 'ajeno', tam: 'g' },
+ { id: 'e300', p: 300, centros: 1, plan: 'designados', tam: 'g' },
+ { id: 'e460', p: 460, centros: 1, anexo: true, plan: 'propio', tam: 'g' },
+ { id: 'e620', p: 620, centros: 1, plan: 'propio', tam: 'g' },
+ { id: 'e1200', p: 1200, centros: 1, plan: 'ajeno', tam: 'g' }
+];
+/* nombre y tipo por ciclo (empresas inventadas; ninguna real) */
+const NOMBRES = {
+ HIG: { e4: ['Clínica dental Sonrisa', 'ella'], e3h: ['Clínica dental El Arenal', 'el'], e5v: ['Clínica dental Nervión', 'ella'], e5a: ['Laboratorio de microbiología bucal', 'el'],
+  e4c: ['Clínica de ortodoncia Alameda', 'el'], e12: ['Clínica dental Triana', 'ella'], e20: ['Laboratorio de prótesis Giraldillo', 'el'], e28: ['Policlínica dental Macarena', 'ella'],
+  e18: ['Clínicas dentales Guadaíra', 'el'], e45: ['Distribuidora de material odontológico', 'ella'], e55: ['Clínica dental del centro de Sevilla', 'el'], e80: ['Laboratorio de prótesis dental Bética', 'ella'],
+  e150: ['Hospital comarcal del Aljarafe', 'el'], e260: ['Laboratorio de prótesis Híspalis', 'el'], e300: ['Dental Giralda, S. A.', 'ella'], e460: ['Hospital de radioterapia del Sur', 'ella'],
+  e620: ['Grupo de clínicas dentales Andalucía', 'el'], e1200: ['Hospital universitario de la ciudad', 'ella'] },
+ IFC: { e4: ['Climatizaciones Rosales', 'ella'], e3h: ['Frío Doméstico Lebrija', 'el'], e5v: ['Aire Acondicionado Utrera', 'ella'], e5a: ['Envasadora de gases refrigerantes', 'el'],
+  e4c: ['Reparaciones Frío Exprés', 'el'], e12: ['Instaladora de climatización Triana', 'ella'], e20: ['Frío Industrial Écija', 'el'], e28: ['Mantenimiento de hoteles Giralda', 'ella'],
+  e18: ['Climatización Aljarafe (dos talleres)', 'el'], e45: ['Instalaciones térmicas Bética', 'ella'], e55: ['Cámaras frigoríficas del Puerto', 'el'], e80: ['Climatización de hospitales del Sur', 'ella'],
+  e150: ['Instaladora de grandes superficies', 'el'], e260: ['Planta de gases industriales', 'el'], e300: ['Fabricante de fan-coils de Sevilla', 'ella'], e460: ['Planta de gases licuados del Sur', 'ella'],
+  e620: ['Grupo de mantenimiento de edificios', 'el'], e1200: ['Fabricante de enfriadoras', 'ella'] },
+ ITE: { e4: ['Antenas Rosario', 'ella'], e3h: ['Antenas El Porvenir', 'el'], e5v: ['Porteros automáticos Utrera', 'ella'], e5a: ['Montaje de torres en obra Bética', 'el'],
+  e4c: ['Instalaciones Telecom Alcalá', 'el'], e12: ['Instaladora de telecomunicaciones Triana', 'ella'], e20: ['Fibra y Antenas Dos Hermanas', 'el'], e28: ['Telecomunicaciones del Aljarafe', 'ella'],
+  e18: ['Antenas Sevilla (dos tiendas)', 'el'], e45: ['Seguridad y CCTV Bellavista', 'ella'], e55: ['Instaladora de fibra del Sur', 'el'], e80: ['Infraestructuras de telecomunicación Giralda', 'ella'],
+  e150: ['Operadora de cable de Andalucía', 'el'], e260: ['Torres y obra civil de telecomunicación', 'el'], e300: ['Integradora de redes de edificios', 'ella'], e460: ['Montajes de torres en altura del Sur', 'ella'],
+  e620: ['Grupo de telecomunicaciones del Sur', 'el'], e1200: ['Operadora de telecomunicaciones', 'ella'] },
+ STI: { e4: ['Soporte Informático Macarena', 'ella'], e3h: ['Reparación de ordenadores Nervión', 'el'], e5v: ['Redes y Servidores Utrera', 'ella'], e5a: ['Cableado en subestaciones eléctricas', 'el'],
+  e4c: ['Informática a domicilio Alcalá', 'el'], e12: ['Integradora de redes Triana', 'ella'], e20: ['Sistemas y Nube Dos Hermanas', 'el'], e28: ['Microinformática del Aljarafe', 'ella'],
+  e18: ['Tiendas de informática Sevilla (dos tiendas)', 'el'], e45: ['Ciberseguridad Bellavista', 'ella'], e55: ['Centro de datos del puerto', 'el'], e80: ['Soporte informático de hospitales', 'ella'],
+  e150: ['Centro de datos del aeropuerto', 'el'], e260: ['Redes de alta tensión e informática', 'el'], e300: ['Consultora de sistemas Giralda', 'ella'], e460: ['Mantenimiento de alta tensión del Sur', 'ella'],
+  e620: ['Grupo de centros de datos', 'el'], e1200: ['Operadora de telecomunicaciones y sistemas', 'ella'] }
+};
+/* el sello del sector en la fachada (ficha que ya existe) */
+const SECTOR_FICHA = { HIG: 'serpiente_ficha_diente', IFC: 'serpiente_ficha_copo', ITE: 'nomina_ficha_antena', STI: 'nomina_ficha_rack' };
+function empresasDe(c) {
+ const N = NOMBRES[c] || NOMBRES.HIG;
+ return ESQUELETO.map(s => {
+  const [nombre, a] = N[s.id], e = Object.assign({ c, nombre, a }, s);
+  e.del = REGLAS.delegados(e.p); e.com = REGLAS.comite(e.p); const v = REGLAS.plan(e); e.vale = v.ok; e.porPlan = v.por;
+  return e;
+ });
+}
+/* lo que dice la fachada sobre el plan */
+function textoPlan(e) {
+ const q = e.a === 'ella' ? 'La dueña' : 'El dueño', ella = e.a === 'ella';
+ if (e.plan === 'asuncion') {
+  /* 16-12-2026: «la formación necesaria» y no «el nivel básico»: la UD3 corregida avisa de que con el básico solo hace funciones
+     básicas y el resto va a otra modalidad (RD 39/1997, art. 11.1 d); así la frase vale con las dos versiones del libro */
+  const det = [e.habitual ? 'trabaja aquí a diario' : 'no trabaja en el centro: lo lleva desde fuera',
+   e.capacidad ? 'tiene la formación necesaria' : 'no tiene formación en prevención'].join(' y ');
+  return { t: `${q} quiere asumir ${ella ? 'ella misma' : 'él mismo'} la prevención${e.vigilancia ? ', también los reconocimientos médicos' : ''}`, s: det.charAt(0).toUpperCase() + det.slice(1) };
+ }
+ if (e.plan === 'designados') return { t: 'Quiere designar a dos personas de la plantilla', s: 'Con la formación, el tiempo y los medios necesarios' };
+ if (e.plan === 'ajeno') return { t: 'Quiere concertar toda la prevención con un servicio de prevención ajeno', s: '' };
+ return { t: 'Quiere montar su servicio de prevención propio', s: '' };
+}
+
+/* ---------- Nivel 2 · Semáforo de riesgos (CE g): riesgos con su probabilidad y sus consecuencias ----------
+   p: B/M/A · c: LD/D/ED (los da la ficha: el juego pide el nivel de la matriz y, si es grave, qué se hace). Los que llevan
+   «libro» salen tal cual de un caso o actividad del libro. img: ficha de plastilina que ya existe. */
+const RIESGOS = {
+ comun: [
+  { t: 'Cables por el suelo del pasillo', s: 'Caídas al mismo nivel', p: 'M', c: 'LD', img: 'serpiente_ficha_caida', libro: 'act. 3.7' },
+  { t: 'Regleta dañada bajo la mesa', s: 'Contacto eléctrico indirecto', p: 'B', c: 'ED', img: 'serpiente_ficha_enchufe', libro: 'act. 3.7' },
+  { t: 'Cajas en estanterías altas', s: 'Caída de cajas al cogerlas', p: 'B', c: 'D', img: 'serpiente_ficha_estanteria', libro: 'act. 3.7' },
+  { t: 'Reflejos en la pantalla de recepción', s: 'Fatiga visual', p: 'A', c: 'LD', img: 'serpiente_ficha_pantalla', libro: 'act. 3.7' }
+ ],
+ HIG: [
+  { t: 'Pinchazo con una aguja usada', s: 'Al recoger la bandeja del sillón', p: 'M', c: 'ED', img: 'serpiente_ficha_pinchazo', libro: 'caso 3.3' },
+  { t: 'Desinfectante en una sala sin ventilación', s: 'Irritación de ojos y garganta', p: 'A', c: 'D', img: 'serpiente_ficha_bote', libro: 'caso 3.4' },
+  { t: 'Gas en la sala de los hornos de cerámica', s: 'Huele mucho y un compañero se ha mareado', p: 'A', c: 'ED', img: 'serpiente_ficha_llama', libro: 'integrador' },
+  { t: 'Rayos X del ortopantomógrafo', s: 'Radiación al hacer las radiografías', p: 'B', c: 'ED', img: 'serpiente_ficha_radiacion' },
+  { t: 'Aerosoles del aeropulidor', s: 'Contagio por las gotitas de la boca', p: 'M', c: 'D', img: 'serpiente_ficha_casavirus' },
+  { t: 'Postura en el sillón', s: 'Dolor de espalda leve, a diario', p: 'A', c: 'LD', img: 'serpiente_ficha_postura', libro: 'UD2 (HIG)' },
+  { t: 'Salpicadura de desinfectante', s: 'En los ojos, al rellenar los botes', p: 'M', c: 'D', img: 'serpiente_ficha_ojo', libro: 'UD2 (HIG)' },
+  { t: 'Golpe con la lámpara del sillón', s: 'Muy raro y leve', p: 'B', c: 'LD', img: 'serpiente_ficha_dolor', libro: 'UD2 (HIG)' },
+  { t: 'Quemadura al abrir el autoclave', s: 'Vapor caliente, rara vez', p: 'B', c: 'D', img: 'serpiente_ficha_quemado' },
+  { t: 'Sillón con la carcasa en tensión', s: 'Da calambre cada vez que se toca', p: 'A', c: 'ED', img: 'serpiente_ficha_rayo' },
+  { t: 'Estrés con la agenda llena', s: 'Todas las semanas, con bajas por ansiedad', p: 'A', c: 'D', img: 'serpiente_ficha_estres', libro: 'act. 3.7' }
+ ],
+ IFC: [
+  { t: 'Golpe de calor en la cubierta', s: 'Montando unidades exteriores en verano', p: 'M', c: 'ED', img: 'serpiente_ficha_termometro', libro: 'UD2 (IFC)' },
+  { t: 'Fuga de refrigerante en la sala de máquinas', s: 'Sala cerrada y un compañero mareado', p: 'A', c: 'ED', img: 'serpiente_ficha_pulmones' },
+  { t: 'Escalera de mano con un peldaño roto', s: 'Se sigue usando para subir a la cubierta', p: 'A', c: 'ED', img: 'serpiente_ficha_escalera' },
+  { t: 'Cortes con la chapa', s: 'Leves y frecuentes', p: 'A', c: 'LD', img: 'serpiente_ficha_tijeras', libro: 'UD2 (IFC)' },
+  { t: 'Quemadura por frío', s: 'Al desconectar una manguera de refrigerante', p: 'B', c: 'D', img: 'serpiente_ficha_copo', libro: 'UD2 (IFC)' },
+  { t: 'Cuadro de la enfriadora sin cortar tensión', s: 'Contacto eléctrico que puede ser mortal', p: 'M', c: 'ED', img: 'serpiente_ficha_rayo' },
+  { t: 'Ruido de la sala de máquinas', s: 'Jornadas enteras sin protección', p: 'A', c: 'D', img: 'serpiente_ficha_oido' },
+  { t: 'Subir la bomba de vacío por la escalera', s: 'Sobreesfuerzo en la espalda', p: 'M', c: 'D', img: 'serpiente_ficha_carga' },
+  { t: 'Soldar tuberías de cobre', s: 'Quemaduras con el soplete', p: 'M', c: 'D', img: 'serpiente_ficha_llama' },
+  { t: 'Golpe con un conducto bajo', s: 'Raro y leve', p: 'B', c: 'LD', img: 'serpiente_ficha_dolor' }
+ ],
+ ITE: [
+  { t: 'Caída desde una torre', s: 'Ocurre en algunas ocasiones en el sector', p: 'M', c: 'ED', img: 'serpiente_ficha_caida', libro: 'UD2 (ITE)' },
+  { t: 'Azotea sin barandilla con viento fuerte', s: 'Se sigue trabajando en el borde', p: 'A', c: 'ED', img: 'serpiente_ficha_tejado' },
+  { t: 'Escalera de mano con un peldaño roto', s: 'Se sigue usando para subir al mástil', p: 'A', c: 'ED', img: 'serpiente_ficha_escalera' },
+  { t: 'Cortes al pelar cable', s: 'Leves y frecuentes', p: 'A', c: 'LD', img: 'serpiente_ficha_tijeras', libro: 'UD2 (ITE)' },
+  { t: 'Golpe en un cuarto bajo de techo', s: 'Raro y leve', p: 'B', c: 'LD', img: 'serpiente_ficha_dolor', libro: 'UD2 (ITE)' },
+  { t: 'Calor en la azotea en verano', s: 'Mareos y deshidratación', p: 'A', c: 'D', img: 'serpiente_ficha_termometro' },
+  { t: 'Cuadro eléctrico del cuarto de telecomunicaciones', s: 'Contacto eléctrico que puede ser mortal', p: 'M', c: 'ED', img: 'serpiente_ficha_rayo' },
+  { t: 'Postura en el registro del portal', s: 'Molestias en la espalda, a diario', p: 'A', c: 'LD', img: 'serpiente_ficha_postura' },
+  { t: 'Cargar bobinas de cable', s: 'Sobreesfuerzo en la espalda', p: 'M', c: 'D', img: 'serpiente_ficha_carga' },
+  { t: 'Taladrar la fachada', s: 'Polvo en los ojos, alguna vez', p: 'M', c: 'LD', img: 'serpiente_ficha_polvo' }
+ ],
+ STI: [
+  { t: 'Armario eléctrico mal aislado', s: 'Contacto que podría ser mortal', p: 'M', c: 'ED', img: 'serpiente_ficha_rayo', libro: 'UD2 (STI)' },
+  { t: 'Cable pelado con tensión en el centro de datos', s: 'Se sigue trabajando al lado', p: 'A', c: 'ED', img: 'serpiente_ficha_enchufe' },
+  { t: 'Escalera de mano con un peldaño roto', s: 'Se sigue usando para llegar al techo técnico', p: 'A', c: 'ED', img: 'serpiente_ficha_escalera' },
+  { t: 'Pantallas toda la jornada', s: 'Fatiga visual leve, a diario', p: 'A', c: 'LD', img: 'serpiente_ficha_ojo', libro: 'UD2 (STI)' },
+  { t: 'Golpe con la puerta de un armario', s: 'Raro y leve', p: 'B', c: 'LD', img: 'serpiente_ficha_dolor', libro: 'UD2 (STI)' },
+  { t: 'Guardias de noche y avisos sin parar', s: 'Estrés todas las semanas', p: 'A', c: 'D', img: 'serpiente_ficha_estres' },
+  { t: 'Ruido de los equipos del centro de datos', s: 'Jornadas enteras dentro de la sala', p: 'M', c: 'D', img: 'serpiente_ficha_oido' },
+  { t: 'Subir servidores al armario', s: 'Sobreesfuerzo en la espalda', p: 'M', c: 'D', img: 'serpiente_ficha_carga' },
+  { t: 'Calor en la sala de baterías sin climatizar', s: 'Mareos en verano, cada semana', p: 'A', c: 'D', img: 'serpiente_ficha_termometro' },
+  { t: 'Baldosa del suelo técnico levantada', s: 'Tropiezos leves', p: 'M', c: 'LD', img: 'serpiente_ficha_baldosa' },
+  { t: 'Postura al cablear bajo las mesas', s: 'Molestias en la espalda', p: 'M', c: 'LD', img: 'serpiente_ficha_postura' }
+ ]
+};
+
+/* ---------- Nivel 3 · Confidencial (CE h): quién pide qué papel ----------
+   q: quién lo pide (prota, vet, gerente, delegada, medica, compa, recep) · de: de quién son los datos · med: es un dato médico
+   (si se entrega a quien no puede, se rompe un candado) · ok: puede tenerlo · ap: apartado del libro */
+const PIDEN = {
+ gerente: { n: 'El gerente', ficha: 'nomina_ficha_maletin', arte: 'clinica_gerente' },
+ delegada: { n: 'La delegada de prevención', ficha: 'nomina_ficha_megafono', arte: 'clinica_delegada' },
+ medica: { n: 'La médica del trabajo', ficha: 'serpiente_ficha_termometro', arte: 'clinica_medica' },
+ compa: { n: 'Un compañero', ficha: 'nomina_ficha_plantilla', arte: 'clinica_companero' },
+ recep: { n: 'La recepcionista', ficha: 'serpiente_ficha_agenda', arte: 'clinica_recepcionista' }
+};
+const PAPELES = {
+ comun: [
+  { q: 'gerente', de: 'vet', t: 'Análisis de sangre de {vet}', img: 'serpiente_ficha_sangre', med: true, ok: false, ex: 'Es un dato médico: solo el personal sanitario y {vet}. La empresa, solo la aptitud.' },
+  { q: 'gerente', de: 'vet', t: 'Historia clínica de {vet}', img: 'nomina_ficha_convenio', med: true, ok: false, ex: 'La historia clínica es confidencial: solo el personal sanitario y la autoridad sanitaria.' },
+  { q: 'gerente', de: 'prota', t: 'Informe completo del reconocimiento de {prota}', img: 'nomina_ficha_libro', med: true, ok: false, ex: 'El informe médico no va a la empresa: solo las conclusiones de aptitud.' },
+  { q: 'gerente', de: 'vet', t: 'Diagnóstico de la enfermedad de {vet}', img: 'serpiente_ficha_dolor', med: true, ok: false, ex: 'Un diagnóstico es un dato médico: la empresa solo recibe la aptitud y las medidas.' },
+  { q: 'gerente', de: 'prota', t: 'Aptitud de {prota}: apto con adaptaciones', img: 'nomina_ficha_pergamino', med: false, ok: true, ex: 'Sí: la empresa recibe las conclusiones sobre la aptitud y las medidas que debe tomar.' },
+  { q: 'gerente', de: 'vet', t: 'Aptitud de {vet}: apto', img: 'nomina_ficha_pergamino', med: false, ok: true, ex: 'Sí: la conclusión sobre la aptitud (apto, apto con adaptaciones o no apto) va a la empresa.' },
+  { q: 'gerente', de: 'prota', t: 'Aptitud de {prota}: no apto para su puesto', img: 'nomina_ficha_pergamino', med: false, ok: true, ex: 'Sí: la empresa conoce la aptitud para poder tomar medidas, nunca el diagnóstico.' },
+  { q: 'gerente', de: 'prota', t: 'Medidas que hay que tomar en el puesto de {prota}', img: 'nomina_ficha_herramientas', med: false, ok: true, ex: 'Sí: la empresa recibe las medidas preventivas que tiene que aplicar.' },
+  { q: 'gerente', de: 'vet', t: 'Informe médico de {vet}, con su consentimiento expreso firmado', img: 'nomina_ficha_libro', med: true, ok: true, ex: 'Sí: con el consentimiento expreso de {vet}, puede recibirlo.' },
+  { q: 'prota', de: 'prota', t: 'Los resultados de su propio reconocimiento', img: 'nomina_ficha_libro', med: true, ok: true, ex: 'Sí: los resultados se comunican a la propia persona.' },
+  { q: 'vet', de: 'vet', t: 'Su propia historia clínica', img: 'nomina_ficha_convenio', med: true, ok: true, ex: 'Sí: la persona tiene derecho a acceder a su historia clínica.' },
+  { q: 'medica', de: 'prota', t: 'Historia clínica de {prota}', img: 'nomina_ficha_convenio', med: true, ok: true, ex: 'Sí: el personal sanitario que hace la vigilancia de la salud accede a los datos médicos.' },
+  { q: 'medica', de: 'vet', t: 'Análisis de sangre de {vet}', img: 'serpiente_ficha_sangre', med: true, ok: true, ex: 'Sí: la medicina del trabajo hace la vigilancia y accede a los datos médicos.' },
+  { q: 'delegada', de: 'vet', t: 'Análisis de sangre de {vet}', img: 'serpiente_ficha_sangre', med: true, ok: false, ex: 'No: la delegada accede a la información con el límite de la confidencialidad de la salud.' },
+  { q: 'delegada', de: 'prota', t: 'Informe completo del reconocimiento de {prota}', img: 'nomina_ficha_libro', med: true, ok: false, ex: 'No: los datos médicos solo los ve el personal sanitario, salvo consentimiento expreso.' },
+  { q: 'delegada', de: '', t: 'Aviso de los daños a la salud de la plantilla', img: 'serpiente_ficha_tirita', med: false, ok: true, ex: 'Sí: la delegada de prevención tiene derecho a ser informada de los daños a la salud.' },
+  { q: 'delegada', de: '', t: 'Evaluación de riesgos de los puestos', img: 'nomina_ficha_grafica', med: false, ok: true, ex: 'Sí: puede acceder a la información y la documentación sobre las condiciones de trabajo.' },
+  { q: 'compa', de: 'prota', t: 'Informe médico de {prota}', img: 'nomina_ficha_libro', med: true, ok: false, ex: 'No: nadie más ve los datos médicos sin el consentimiento expreso de {prota}.' },
+  { q: 'recep', de: '', t: 'Los informes médicos, para dejarlos en el mostrador', img: 'nomina_ficha_libro', med: true, ok: false, ex: 'No: en el mostrador cualquiera los ve. Son confidenciales.' }
+ ],
+ HIG: [
+  { q: 'gerente', de: 'prota', t: 'Prueba de alergia al látex de {prota}', img: 'serpiente_ficha_guante', med: true, ok: false, ex: 'Es un dato médico. La empresa solo recibe la aptitud y la medida: guantes sin látex.' },
+  { q: 'gerente', de: 'prota', t: 'Medida: guantes sin látex para {prota}', img: 'nomina_ficha_guante', med: false, ok: true, ex: 'Sí: la empresa recibe la medida que tiene que tomar, sin el diagnóstico.' },
+  { q: 'compa', de: 'vet', t: 'Prueba de alergia al látex de {vet}', img: 'serpiente_ficha_guante', med: true, ok: false, ex: 'No: es un dato médico. Nadie más lo ve sin el consentimiento expreso de {vet}.' },
+  { q: 'prota', de: 'prota', t: 'Su prueba de alergia al látex', img: 'serpiente_ficha_guante', med: true, ok: true, ex: 'Sí: los resultados se comunican a la propia persona.' }
+ ],
+ IFC: [
+  { q: 'gerente', de: 'vet', t: 'Audiometría de {vet}', img: 'serpiente_ficha_oido', med: true, ok: false, ex: 'Es un dato médico. La empresa solo recibe la aptitud y las medidas.' },
+  { q: 'vet', de: 'vet', t: 'Su propia audiometría', img: 'serpiente_ficha_oido', med: true, ok: true, ex: 'Sí: los resultados se comunican a la propia persona.' },
+  { q: 'delegada', de: 'prota', t: 'Espirometría de {prota}', img: 'serpiente_ficha_pulmones', med: true, ok: false, ex: 'No: es un dato médico. La delegada no accede a la salud de cada persona.' },
+  { q: 'gerente', de: 'vet', t: 'Medida: protectores auditivos para {vet}', img: 'serpiente_ficha_oido', med: false, ok: true, ex: 'Sí: la empresa recibe las medidas preventivas que tiene que aplicar.' }
+ ],
+ ITE: [
+  { q: 'gerente', de: 'vet', t: 'Prueba de vértigo de {vet}', img: 'serpiente_ficha_caida', med: true, ok: false, ex: 'Es un dato médico. La empresa solo sabe si es apto para trabajar en altura.' },
+  { q: 'gerente', de: 'vet', t: 'Aptitud de {vet} para trabajar en altura: apto', img: 'nomina_ficha_pergamino', med: false, ok: true, ex: 'Sí: la conclusión sobre la aptitud para el puesto va a la empresa.' },
+  { q: 'prota', de: 'prota', t: 'Su propia audiometría', img: 'serpiente_ficha_oido', med: true, ok: true, ex: 'Sí: los resultados se comunican a la propia persona.' },
+  { q: 'delegada', de: 'vet', t: 'Electrocardiograma de {vet}', img: 'serpiente_ficha_reloj', med: true, ok: false, ex: 'No: es un dato médico. Solo lo ve el personal sanitario, salvo consentimiento expreso.' }
+ ],
+ STI: [
+  { q: 'gerente', de: 'prota', t: 'Revisión de la vista de {prota}', img: 'serpiente_ficha_ojo', med: true, ok: false, ex: 'Es un dato médico. La empresa solo recibe la aptitud y las medidas.' },
+  { q: 'gerente', de: 'prota', t: 'Medida: pantalla sin reflejos para {prota}', img: 'serpiente_ficha_pantalla', med: false, ok: true, ex: 'Sí: la empresa recibe las medidas preventivas que tiene que aplicar.' },
+  { q: 'prota', de: 'prota', t: 'Su propia revisión de la vista', img: 'serpiente_ficha_ojo', med: true, ok: true, ex: 'Sí: los resultados se comunican a la propia persona.' },
+  { q: 'compa', de: 'vet', t: 'Electrocardiograma de {vet}', img: 'serpiente_ficha_reloj', med: true, ok: false, ex: 'No: es un dato médico. Nadie más lo ve sin el consentimiento expreso de {vet}.' }
+ ]
+};
+
+/* Apertura y cierre de la oficial de cada grupo: VACÍOS (José: un juego no se abre hasta terminar la unidad). Cuando se abra,
+   las mismas fechas en servicio_intentos/Codigo.js (APERTURAS y CIERRES) y en herramientas/juegos_importar.py (CIERRES). */
+const APERTURAS={};
+const CIERRES={};
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+/* ===== Partida oficial: común a todos los juegos (fase 2, 17-11-2026) =====
+   Antes estaba copiado en cada plantilla; cada arreglo había que hacerlo siete veces. Los montar_*.py lo meten donde la
+   plantilla tiene la marca de oficial (comun_montar.py). Cada juego define antes, o después, sus propios datos:
+   JUEGO, INTENTOS, CLAVE_OF, CLAVE_MEJOR, CIERRES, DIAS, MESES y arrancaOficial(código, intento); y si quiere,
+   OFI_ABAJO (por defecto «los niveles de abajo») y OFI_AVISO() (una frase más antes de «¿Empezamos?»). */
+
+const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const RX_COD=/^(1HIG|1IFC|1ITE|1STI|[12]TEST)-\d{1,2}$/;   /* solo los grupos reales (16-11-2026: alguien jugó como 1HBD en vez de 1HIG y quedó fuera de su grupo) */
+const RANKING='https://docs.google.com/spreadsheets/d/e/2PACX-1vR2cIxoYCpfiDMB0VZ3aItkmhC94xzF-Yue0JJ-DKumX5zx5oHSCCVF2esZ5qoJUclpaxrSheyDKHSu/pub?gid=1235634482&single=true&output=csv';
+const PODIO=['1','0,75','0,50'];
+/* Servicio «Juegos IPE · intentos» (Apps Script de José, juegos/servicio_intentos): cuenta AL MOMENTO y apunta cada inicio. */
+const SERVICIO='https://script.google.com/macros/s/AKfycbw56Jq-wbMnwqNgdTatBKiyfdN3TP8fM0IarXeM2YD1d79qJKXgrPpOLip2Bb0BFRhqrQ/exec';
+const grupoDe=c=>(/^[12]([A-Z]{2,5})-/.exec(c||'')||[])[1]||'';
+const normCod=c=>{const m=/^([12][A-Z]{2,5})-0*(\d{1,2})$/.exec(String(c||'').toUpperCase().replace(/\s+/g,''));return m&&RX_COD.test(m[1]+'-'+m[2])?m[1]+'-'+m[2]:''};
+/* el código tal como se guarda y se envía: siempre con dos cifras (17-11-2026: 1HIG-7 y 1HIG-07 salían como dos códigos) */
+const codOficial=c=>normCod(c)?normCod(c).replace(/-(\d)$/,'-0$1'):String(c||'').trim().toUpperCase().replace(/\s+/g,'');
+
+/* Apertura y cierre de cada grupo (José, 18-11-2026: «apertura y cierre en todos los juegos»). Cada juego pone APERTURAS y
+   CIERRES ({HIG:'2026-12-03T00:00:00',…}); sin apertura, la oficial está abierta; sin cierre, no caduca. Aquí solo se avisa
+   con la hora del móvil: quien decide es el servidor (las mismas fechas en servicio_intentos/Codigo.js). */
+const fechasDe_=n=>{try{return (n==='a'?APERTURAS:CIERRES)||{}}catch(e){return {}}};   // un juego sin APERTURAS no se rompe
+function apertura(c){const l=fechasDe_('a')[grupoDe(c)];return l?new Date(l):null}
+function plazo(c){const l=fechasDe_('c')[grupoDe(c)];return l?new Date(l):null}
+/* 'sin fecha' (25-11-2026): el juego está dado de alta pero la oficial sigue cerrada hasta que José ponga la fecha */
+const sinFecha=c=>fechasDe_('a')[grupoDe(c)]==='sin fecha';
+const sinAbrir=c=>{if(sinFecha(c))return true;const a=apertura(c);return !!a&&!isNaN(a)&&new Date()<a};
+const fechaTxt=(f,hora)=>`el ${DIAS[f.getDay()]} ${f.getDate()} de ${MESES[f.getMonth()]}`+
+ (hora||f.getHours()||f.getMinutes()?` a las ${String(f.getHours()).padStart(2,'0')}:${String(f.getMinutes()).padStart(2,'0')}`:'');
+function textoPlazo(c){const a=apertura(c),f=plazo(c);
+ if(sinFecha(c))return '⏰ La partida oficial de tu grupo aún no tiene fecha: tu profesor te avisará cuando se abra. Mientras tanto, entrena todo lo que quieras.';
+ if(a&&new Date()<a)return `⏰ La partida oficial de tu grupo se abre ${fechaTxt(a)}${f?' y se podrá jugar hasta '+fechaTxt(f,1):''}. Mientras tanto, entrena todo lo que quieras.`;
+ if(!f)return '';
+ const fecha=fechaTxt(f,1);
+ return new Date()>f?`⏰ El plazo de tu grupo terminó ${fecha}. Puedes seguir entrenando, pero la partida oficial ya no cuenta para nota.`:`⏰ Plazo de tu grupo: hasta ${fecha}.`}
+const avisoSinAbrir=(c,abajo,l)=>{const a=l?new Date(l):apertura(c);   // l: la fecha que manda el servidor
+ return 'La partida oficial de tu grupo todavía no está abierta'+(a&&!isNaN(a)?': se abre '+fechaTxt(a):'')+'.\n\nMientras tanto puedes entrenar en '+abajo+' todo lo que quieras.'};
+
+/* récord oficial POR CÓDIGO (16-11-2026: en un dispositivo compartido salía la puntuación de otra persona). El récord antiguo era del
+   dispositivo: solo se le asigna a este código si en el dispositivo no ha jugado partidas oficiales ningún otro código. */
+function mejorDe(c){c=normCod(c);if(!c)return 0;const v=ls.get(CLAVE_MEJOR+'_'+c,null);if(v!==null)return +v||0;const viejo=+ls.get(CLAVE_MEJOR,0);if(!viejo)return 0;
+ let mio=false,otro=false;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.indexOf(CLAVE_OF+'_')!==0||!(+localStorage.getItem(k)>0))continue;if(k===CLAVE_OF+'_'+c)mio=true;else otro=true}}catch(e){}
+ return mio&&!otro?viejo:0}
+const ponMejor=(c,v)=>{if(normCod(c))ls.set(CLAVE_MEJOR+'_'+normCod(c),v)};
+
+/* ===== Intentos por CÓDIGO y en todos los dispositivos (José, 9-11-2026: «que avise y se bloquee un 4.º intento») ===== */
+function locales(c){
+ const k=CLAVE_OF+'_'+normCod(c), v=ls.get(k,null);
+ if(v!==null)return +v||0;
+ return normCod(ls.get('ipe_codigo',''))===normCod(c)?+ls.get(CLAVE_OF,0):0;   // contador antiguo (por dispositivo)
+}
+function ponLocales(c,n){ls.set(CLAVE_OF+'_'+normCod(c),n)}
+const pendientes=c=>enCola().filter(t=>normCod(t.cod||(/\|\s*([0-9A-Z]+-\d+)\s*\|/i.exec(t)||[])[1])===normCod(c)).length;
+/* 18-11-2026: 28 s de espera (el servicio puede tardar 15 s en apuntar si hay cola) y, para «inicio», un id del clic: si se
+   reintenta, el servicio devuelve el mismo intento en vez de gastar otro */
+async function pideServicio(a,c,rid){
+ try{
+  const ctl=new AbortController(),tt=setTimeout(()=>ctl.abort(),28000);
+  const r=await fetch(SERVICIO+'?a='+a+'&j='+encodeURIComponent(JUEGO)+'&cod='+encodeURIComponent(normCod(c))+(rid?'&rid='+rid:'')+'&t='+Date.now(),{signal:ctl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()});
+  clearTimeout(tt);
+  return typeof r.n==='number'?r:r&&r.error==='datos'?{sinJuego:true}:null;   // 19-11-2026: el servidor aún no tiene este juego ≠ sin conexión
+ }catch(e){return null}
+}
+/* 18-11-2026: con conexión manda el servidor (si José devuelve un intento borrando su fila, el móvil ya no lo bloquea) */
+async function intentosDe(c){const r=await pideServicio('consulta',c),l=locales(c);return r&&r.sinJuego?{n:l,sinJuego:true}:{n:r===null?l:r.n,sin:r===null}}
+const noPreparada=abajo=>'La partida oficial de este juego todavía no está preparada en el servidor. Tu profesor te avisará cuando se abra.\n\nMientras tanto puedes entrenar en '+abajo+' todo lo que quieras.';
+function pintaOfi(n,estado){
+ const b=document.getElementById('ofi');if(!b)return;
+ if(estado==='mirando'){b.disabled=true;b.textContent='Comprobando tus intentos…';return}
+ if(estado==='sinred'){b.disabled=false;b.textContent='Sin conexión · pulsa para reintentar';return}   // 18-11-2026: antes se quedaba desactivado
+ if(estado==='sinjuego'){b.disabled=false;b.textContent='Partida oficial aún no preparada · entrena abajo';return}
+ if(estado==='libre'){b.disabled=false;b.textContent='Partida oficial';return}
+ b.disabled=n>=INTENTOS;
+ const ic=document.getElementById('cod'),f=ic&&plazo(ic.value);   // 18-11-2026: aviso con la hora del móvil; quien decide es el servidor
+ const a=ic&&sinAbrir(ic.value)&&apertura(ic.value);
+ b.textContent=n>=INTENTOS?'🔒 Has agotado tus 3 intentos oficiales':ic&&sinFecha(ic.value)?'Partida oficial aún sin fecha · entrena abajo':a?'Se abre '+fechaTxt(a)+' · entrena abajo':f&&new Date()>f?'Plazo cerrado · puedes entrenar abajo':'Partida oficial · intento '+(n+1)+' de '+INTENTOS;
+}
+let tOfi=0;
+/* 19-11-2026: la portada consultaba el servicio en cada vuelta al menú (cada consulta lee las hojas enteras; con un grupo entrenando se
+   acerca al límite de Apps Script). Se recuerda 60 s; «Partida oficial» siempre pregunta de nuevo */
+const INT_MEM={};
+let ofiEnMarcha=false;   // 18-11-2026: mientras se comprueba y se apunta un intento, nada vuelve a activar el botón (dos oficiales a la vez)
+function revisaOfi(){
+ if(ofiEnMarcha)return;
+ clearTimeout(tOfi);
+ {const i=document.getElementById('cod');if(i&&normCod(i.value))pintaOfi(0,'mirando')}
+ tOfi=setTimeout(async()=>{
+  const i=document.getElementById('cod');if(!i)return;
+  const c=i.value;if(!normCod(c)){pintaOfi(0,'libre');return}
+  const k=normCod(c),m=INT_MEM[k];
+  const r=m&&Date.now()-m.t<60000?m.r:(pintaOfi(0,'mirando'),await intentosDe(c));
+  if(!r.sin)INT_MEM[k]={t:m&&m.r===r?m.t:Date.now(),r};
+  if(document.getElementById('cod')===i&&i.value===c)pintaOfi(r.n,r.sinJuego?'sinjuego':r.sin?'sinred':'');
+ },400);
+}
+async function empiezaOficial(c){
+ if(ofiEnMarcha)return;ofiEnMarcha=true;
+ /* 19-11-2026 (revisión total, común): mientras se comprueba y se apunta el intento (hasta 28 + 28 s) la página no responde. Antes se
+    podía entrar a entrenar y la oficial llegaba encima (en Señales, un reloj del entrenamiento seguía vivo y hundía la oficial). Los
+    diálogos van fuera de #app y siguen funcionando */
+ const app=document.getElementById('app');if(app)app.inert=true;
+ try{return await empiezaOficial_(c)}finally{ofiEnMarcha=false;if(app)app.inert=false}
+}
+async function empiezaOficial_(c){
+ const abajo=typeof OFI_ABAJO!=='undefined'?OFI_ABAJO:'los niveles de abajo', aviso=typeof OFI_AVISO!=='undefined'?OFI_AVISO():'';
+ const yaJugadas='Con el código '+c+' ya se han jugado las '+INTENTOS+' partidas oficiales (en este o en otro dispositivo). Una más no contaría para nota, así que no se puede empezar.\n\nPuedes seguir entrenando en '+abajo+'.';
+ const b=document.getElementById('ofi');b.disabled=true;b.textContent='Comprobando tus intentos…';
+ const r=await intentosDe(c);pintaOfi(r.n,r.sinJuego?'sinjuego':r.sin?'sinred':'');
+ if(r.sinJuego){dialogo(noPreparada(abajo));return}
+ if(r.sin){dialogo('Para la partida oficial necesitas conexión a internet: así el juego comprueba cuántos intentos llevas de verdad.\n\nConéctate y vuelve a pulsar «Partida oficial». Mientras tanto puedes entrenar en '+abajo+'.');return}
+ if(r.n>=INTENTOS){dialogo(yaJugadas);return}
+ if(sinAbrir(c)){dialogo(avisoSinAbrir(c,abajo));return}
+ if(!(await dialogo('Vas a gastar el intento '+(r.n+1)+' de '+INTENTOS+' con el código '+c+'.\n\n'+aviso+'¿Empezamos?',{si:'Sí, empezar',no:'Ahora no'})))return;
+ /* el intento se apunta en el servicio AL EMPEZAR: si se abandona, también cuenta */
+ const b2=document.getElementById('ofi');if(b2){b2.disabled=true;b2.textContent='Apuntando tu intento…'}
+ const rid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ let ini=await pideServicio('inicio',c,rid);
+ if(!ini){if(b2)b2.textContent='Reintentando…';ini=await pideServicio('inicio',c,rid)}   // mismo clic: no gasta otro intento
+ if(ini&&ini.sinJuego){pintaOfi(r.n,'sinjuego');dialogo(noPreparada(abajo));return}
+ if(!ini){pintaOfi(r.n,'sinred');dialogo('No se ha podido conectar para apuntar tu intento. Comprueba la conexión a internet y vuelve a pulsar «Partida oficial».');return}
+ if(!ini.ok&&ini.sinabrir){pintaOfi(ini.n);dialogo(avisoSinAbrir(c,abajo,ini.abre));return}
+ if(!ini.ok&&ini.cerrado){pintaOfi(ini.n);dialogo('El plazo de tu grupo ya ha terminado: la partida oficial no cuenta para nota. Puedes seguir entrenando en '+abajo+'.');return}
+ if(!ini.ok){pintaOfi(ini.n);dialogo(yaJugadas);return}
+ ls.set('ipe_codigo',c);ponLocales(c,ini.n);ls.set(claveRef(c,ini.n),ini.ref||'');   // fase 3: el resultado tendrá que traer este «ref»
+ OFI_VIVA=true;OFI_REF={cod:normCod(c),n:ini.n,ref:ini.ref||''};try{if(!history.state||!history.state.ofi)history.pushState({ofi:1},'')}catch(e){}   // desde aquí, la oficial no se pierde con un gesto
+ arrancaOficial(c,ini.n,ini.ref||'',!!ini.lento);   // 25-11-2026 (José): sin vía sin vista en ningún juego; el servidor puede seguir mandando sinVista, se ignora   // 18-11-2026: el ref viaja también en memoria (si el almacenamiento está lleno o bloqueado, no se pierde)
+ /* 19-11-2026: ini.lento = «más tiempo» que el servidor da a los códigos que apunta el profesor (solo en los juegos que lo tienen) */
+}
+
+/* ===== Subida de nota ===== */
+const extraDe=e=>e>=3?'0,50':e>=2?'0,25':e>=1?'0,10':'0';
+/* José, 17-11-2026: la subida sale de la MEDIA de estrellas de los niveles, redondeada hacia abajo (antes, del peor nivel) */
+const mediaEst=a=>Math.floor(a.reduce((s,e)=>s+(+e||0),0)/a.length+1e-9);
+
+/* ===== Envío del resultado (fase 3, 17-11-2026): al servicio, no al formulario. Va con el «ref» que dio el servicio al
+   empezar; el servicio comprueba puntos y duración y lo apunta en la hoja. Si no hay red, se guarda en el dispositivo y se
+   envía solo al volver la conexión (o la próxima vez que se abra el juego). ===== */
+const COLA=()=>'cola_envios_'+JUEGO;
+const claveRef=(c,n)=>'ofi_ref_'+JUEGO+'_'+normCod(c)+'_'+n;
+/* true = apuntado; 'rechazado' = el servicio no lo acepta (no se reintenta); false = sin conexión (se reintenta) */
+async function manda(e){
+ if(typeof e==='string')e={txt:e,cod:(/\|\s*([0-9A-Z]+-\d+)\s*\|/i.exec(e)||[])[1]||'',ref:''};   // envíos guardados antes de la fase 3
+ try{
+  const ctl=new AbortController(),tt=setTimeout(()=>ctl.abort(),30000);   // 19-11-2026: 30 s (con 30 envíos a la vez, el servicio puede tardar 15 s solo en dar turno)
+  const r=await fetch(SERVICIO+'?a=resultado&j='+encodeURIComponent(JUEGO)+'&cod='+encodeURIComponent(normCod(e.cod))+'&ref='+encodeURIComponent(e.ref||'')+'&l='+encodeURIComponent(e.txt)+(e.nv?'&nv='+encodeURIComponent(e.nv):''),{signal:ctl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()});
+  clearTimeout(tt);
+  return r.ok?true:r.error?'rechazado':false;
+ }catch(x){return false}
+}
+function enCola(){try{return JSON.parse(localStorage.getItem(COLA())||'[]')}catch(e){return[]}}
+function guardaCola(c){try{localStorage.setItem(COLA(),JSON.stringify(c))}catch(e){}}
+let vaciando=false;
+async function vaciaCola(){
+ if(vaciando)return;vaciando=true;   // 17-11-2026: «online» y el arranque a la vez podían mandar dos veces lo mismo
+ try{const c=enCola();if(!c.length)return;
+  /* 18-11-2026: al terminar se vuelve a leer la cola y se quita solo lo enviado (antes se perdía lo que entraba mientras tanto) */
+  const hechos=new Set();for(const t of c){if(EN_VUELO.has(JSON.stringify(t)))continue;if((await manda(t))!==false)hechos.add(JSON.stringify(t))}
+  guardaCola(enCola().filter(t=>!hechos.has(JSON.stringify(t))))}finally{vaciando=false}
+}
+/* 19-11-2026: lo que queda en la cola se reintenta también en esta misma visita, cada vez más espaciado (antes, solo al volver
+   la conexión o al abrir otra vez el juego); el servicio responde «ok» si ese resultado ya le había llegado */
+function reintenta(){[20000,60000,180000].forEach(ms=>setTimeout(vaciaCola,ms))}
+addEventListener('online',vaciaCola);addEventListener('online',()=>revisaOfi());setTimeout(vaciaCola,1500);
+function fallosTxt(d){                // los fallos de la partida oficial, para el informe de errores del profesor
+ const l=[...new Set((Array.isArray(d)?d:(d&&d.fallos)||[]).map(x=>String(x).replace(/[|\n\r]/g,' ').replace(/\s+/g,' ').trim().slice(0,60)).filter(Boolean))].slice(0,25);
+ return l.length?' | fallos: '+l.join('; '):'';
+}
+const ahora=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`};
+const EN_VUELO=new Set();   // lo que está mandando envia(): vaciaCola no lo manda a la vez
+function envia(d){
+ const est=d.est||[d.n1,d.n2,d.n3];
+ const txt=`${JUEGO} | ${d.codigo} | intento ${d.intento} | jugada ${ahora()} | ${est.map((e,i)=>'N'+(i+1)+' '+e).join(' | ')}${fallosTxt(d)} | ${d.puntos} pts | +${d.extra}`;
+ const nv=Array.isArray(d.niveles)&&d.niveles.length?d.niveles.map(x=>[x.p,x.s,x.a].map(v=>Math.round(+v||0)).join(',')).join(';'):'';   // puntos, segundos y aciertos de cada nivel (18-11-2026)
+ const mem=OFI_REF&&OFI_REF.cod===normCod(d.codigo)&&OFI_REF.n==d.intento?OFI_REF.ref:'';   // el justificante también en memoria, en todos los juegos
+ const e={txt,cod:d.codigo,ref:d.ref||mem||ls.get(claveRef(d.codigo,d.intento),''),nv};
+ /* 19-11-2026 (revisión total, común): primero a la cola y luego se manda; al llegar respuesta se quita. Antes solo se guardaba si fallaba,
+    y si se cerraba la app durante el envío (hasta 30 s) el resultado se perdía con el intento gastado. El servicio ignora un reenvío */
+ const k=JSON.stringify(e);EN_VUELO.add(k);{const c=enCola();c.push(e);guardaCola(c)}
+ return manda(e).then(ok=>{
+  EN_VUELO.delete(k);
+  if(!OFI_REF||!e.ref||OFI_REF.ref===e.ref)OFI_VIVA=false;   // la respuesta de una oficial anterior no desprotege la que está en marcha
+  if(ok!==false)guardaCola(enCola().filter(t=>JSON.stringify(t)!==k));else reintenta();
+  return ok});
+}
+/* 19-11-2026 (revisión total, común): cierre de la oficial igual en todos los juegos. «Tu mejor» y el puesto, solo si el servicio no
+   rechaza el resultado (antes se apuntaban antes de saberlo); y sin error si ya no está la pantalla del resultado */
+function cierraOficial(d,pref){
+ /* 22-11-2026: un juego puede ordenar su podio por otra cosa que los puntos (RANK_VAL: el Muro, aciertos y luego puntos, igual que la
+    hoja «Ranking»); RANK_TXT dice cómo se lee ese valor. Sin ellos, los puntos de siempre */
+ const val=typeof RANK_VAL==='function'?RANK_VAL(d):(+d.puntos||0);
+ const antes=mejorDe(d.codigo),mejor=Math.max(antes,val);
+ return envia(d).then(ok=>{
+  const e=document.getElementById('envio');if(e)e.textContent=textoEnvio(ok);
+  if(ok!=='rechazado'){
+   ponMejor(d.codigo,mejor);if(!antes)ls.set(pref+'_primer_envio',Date.now());
+   puesto(d.codigo,mejor,true).then(r=>{const q=document.getElementById('puesto');if(q)q.innerHTML=textoPuesto(r,mejor)});
+  }else{const q=document.getElementById('puesto');if(q)q.textContent=''}
+  return ok;
+ });
+}
+
+/* lo que ve el alumno al terminar */
+function textoEnvio(ok){
+ return ok===true?'✔ Resultado enviado a tu profesor.':ok==='rechazado'?'⚠ Este resultado no se ha podido aceptar. Tu profesor lo revisará.':
+  '⚠ Se ha cortado la conexión y tu resultado no ha llegado todavía. Se queda guardado en este dispositivo y se enviará solo en cuanto vuelva internet: vuelve a abrir el juego con conexión.';
+}
+
+/* ===== Puesto en el ranking del grupo (tabla pública con grupo, puntos y juego; sin códigos ni nombres) ===== */
+let RANK_MEM=null;   // 19-11-2026: la clasificación se recuerda 60 s (antes se descargaba en cada vuelta al menú)
+async function puesto(codigo,pts,nuevo){
+ try{
+  let txt=!nuevo&&RANK_MEM&&Date.now()-RANK_MEM.t<60000?RANK_MEM.txt:null;
+  if(txt===null){
+   const ctl=new AbortController(),tt=setTimeout(()=>ctl.abort(),10000);   // 17-11-2026: sin esto podía quedarse en «Consultando…»
+   txt=await fetch(RANKING+'&t='+Date.now(),{signal:ctl.signal}).then(r=>r.text());clearTimeout(tt);RANK_MEM={t:Date.now(),txt};
+  }
+  const g=grupoDe(codigo), sinJuego=JUEGO==='UD2 Señales';   // las primeras filas (solo Señales) no tenían la columna del juego
+  const lista=txt.split(/\r?\n/).slice(1).map(l=>l.split(',')).filter(f=>f[0]===g&&(sinJuego&&!f[2]||(f[2]||'').trim()===JUEGO)).map(f=>parseInt(String(f[1]||'').replace(/\D/g,''),10)||0);   // 18-11-2026: «12.345» (con punto de miles) también se lee bien
+  const pos=1+lista.filter(x=>x>pts).length, total=Math.max(lista.length+(nuevo?1:0),pos);
+  const empate=Math.max(0,lista.filter(x=>x===pts).length-(nuevo?0:1));   // 19-11-2026: otras personas con los mismos puntos
+  return {pos,total,empate};
+ }catch(e){return null}
+}
+const recien=()=>Date.now()-(+ls.get(CLAVE_OF.replace(/_oficiales$/,'')+'_primer_envio',0))<10*60*1000;
+function textoPuesto(r,pts){
+ if(!r)return 'No se ha podido consultar la clasificación. Inténtalo más tarde desde el menú.';
+ const emp=r.empate?` (empatas con ${r.empate===1?'otra persona':r.empate+' personas'}; a igualdad de puntos, cuenta quien llegó antes)`:'';
+ const podio=r.pos<=3?`<br><b>¡Estás en el podio!</b> Si sigues ahí cuando se cierre el plazo, la nota del criterio sube <b>+${PODIO[r.pos-1]}</b>.`:'';
+ return `🏆 Vas <b>${r.pos}.º de ${r.total}</b> en tu grupo con tu mejor partida (${typeof RANK_TXT==='function'?RANK_TXT(pts):pts+' puntos'})${emp}.${podio}<br><small>Clasificación provisional: se actualiza cada pocos minutos.</small>`;
+}
+
+/* ===== Que la partida oficial no se pierda con un gesto (18-11-2026, todos los juegos) =====
+   Desde «Sí, empezar» hasta el envío del resultado: aviso al recargar o cerrar, y el «atrás» de Android o del navegador no
+   sale de la página (si el juego define PAUSA_JUEGO(), además la pausa). Tirar hacia abajo ya no recarga (comun.js). */
+var OFI_VIVA=false,OFI_REF=null;
+addEventListener('beforeunload',e=>{if(OFI_VIVA){e.preventDefault();e.returnValue=''}});
+addEventListener('popstate',()=>{if(!OFI_VIVA)return;try{history.pushState({ofi:1},'')}catch(e){}if(typeof PAUSA_JUEGO==='function')PAUSA_JUEGO()});
+
+function arrancaOficial(c,n,ref,mas){presentaNivel(1,{codigo:c,intento:n,ref:ref||'',lento:!!mas,est:[],pts:0,niveles:[],fallos:[]})}   // lo llama empiezaOficial (oficial.js); mas: «más tiempo» que concede el servidor
+
+const $cod0=()=>(ls.get('ipe_codigo','')||'').toUpperCase();
+const INTENTOS=3;
+const JUEGO='UD3 Clínica en regla';
+const CLAVE_OF='clinica_oficiales';
+const CLAVE_MEJOR='clinica_mejor';
+const OFI_ABAJO='los niveles de abajo';
+const OFI_AVISO=()=>tutoPendiente()?'Aún no has entrenado en este dispositivo: si es tu primera vez, prueba antes el nivel 1 (te enseña a jugar).\n\n':'';
+const ARTE=["clinica_companero.webp", "clinica_companero_HIG.webp", "clinica_delegada.webp", "clinica_delegada_HIG.webp", "clinica_delegada_IFC.webp", "clinica_delegada_ITE.webp", "clinica_delegada_STI.webp", "clinica_edificio_g.webp", "clinica_edificio_m.webp", "clinica_edificio_p.webp", "clinica_gerente.webp", "clinica_gerente_IFC.webp", "clinica_gerente_ITE.webp", "clinica_medica.webp", "clinica_medica_HIG.webp", "clinica_medica_IFC.webp", "clinica_medica_STI.webp", "clinica_recepcionista.webp"];   // montar_clinica.py: las imágenes propias que ya existen (edificios y personas); sin ellas, fichas que ya hay
+
+/* ===== El juego ===== */
+const $=s=>document.querySelector(s), app=$('#app');
+const baraja=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rec=n=>+ls.get('clinica_record_'+n,0)||0;
+const guarda=(n,p)=>{if(p>rec(n))ls.set('clinica_record_'+n,p)};
+const hayElenco=()=>typeof ELENCO!=='undefined'&&typeof personaje==='function'&&typeof presenta==='function';
+const cicloArte=()=>{const c=grupoDe(ls.get('ipe_codigo',''));return c&&NOMBRES[c]?c:hayElenco()?cicloJugador():'HIG'};
+const fondoNivel=(n,c)=>`muro_nivel_${n}_${c||cicloArte()}.webp`;   // las tres escenas de cada ciclo (entrada, puesto y archivo) que ya hizo José para el Muro
+const im=k=>/\.(webp|jpg|png)$/.test(k)?k:k+'.webp';
+const arte=(k,resp)=>ARTE.includes(k+'.webp')?k+'.webp':ARTE.includes(k+'.jpg')?k+'.jpg':im(resp);
+const nombreDe=(c,q)=>hayElenco()?personaje(c,q).nombre:(q==='vet'?'Samuel':'Alba');
+const conNombres=(s,c)=>String(s).split('{prota}').join(nombreDe(c,'prota')).split('{vet}').join(nombreDe(c,'vet'));
+
+/* Pictogramas propios (sin emojis) */
+const ICO={
+ pausa:'<rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/>',
+ altavoz:'<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>',
+ mudo:'<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>',
+ mano:'<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.6L4 14.5a1.5 1.5 0 0 1 2.4-1.8L9 15"/>',
+ racha:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.3 3 2.5 3-1.5-3-.5-6 0-8z" fill="currentColor"/>',
+ candado:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ edificio:'<path d="M4 21V5l8-2v18M12 8h8v13M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/>',
+ semaforo:'<rect x="8" y="2.5" width="8" height="19" rx="3"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/>',
+ reloj:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+ sello:'<path d="M9 3h6v5l3 3v3H6v-3l3-3z"/><path d="M4 18h16v3H4z"/>'
+};
+const ico=(n,cl)=>`<svg class="ico${cl?' '+cl:''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]||''}</svg>`;
+
+/* Los niveles. N = decisiones del nivel (fijas: así las estrellas y el tope del servidor son iguales para todo el mundo) */
+const NIVELES=[
+ {n:1,titulo:'Monta la prevención',ce:'f',sub:'Llegan empresas: ¿cuántos delegados de prevención, hay comité y vale su forma de organizar la prevención?',col:'#0d6b4f',
+  items:6,N:18,t0:20,tmin:13,ap:'3.1-3.2',
+  drama:'En la puerta hay cola de empresas y cada una trae su plantilla en la fachada. Tú dices <strong>cuántos delegados de prevención</strong> le tocan, <strong>si lleva comité</strong> de seguridad y salud y <strong>si vale cómo quiere organizar la prevención</strong>. Rápido: la siguiente ya espera.'},
+ {n:2,titulo:'Semáforo de riesgos',ce:'g',sub:'Cada riesgo trae su probabilidad y sus consecuencias: ¿qué nivel le da la matriz? Y si es grave, ¿qué se hace?',col:'#c24400',
+  items:10,N:14,t0:9,tmin:5.5,tPlan:7,ap:'3.3.3',
+  drama:'La evaluación de riesgos de {lugar} está encima de la mesa. Cada riesgo llega con su <strong>probabilidad</strong> y sus <strong>consecuencias</strong>: dale su nivel con la matriz del INSST. Si sale <strong>importante o intolerable</strong>, decide al momento qué se hace: la empresa ya está trabajando.'},
+ {n:3,titulo:'Confidencial',ce:'h',sub:'Te piden papeles de los reconocimientos médicos: ¿puede tenerlos quien los pide?',col:'#004230',
+  items:12,N:12,t0:7,tmin:4.2,vidas:3,ap:'3.4',
+  drama:'Han llegado los resultados de los reconocimientos y todo el mundo pide papeles. Desliza cada uno: <strong>sí puede tenerlo</strong> o <strong>no puede</strong>. Si un dato médico llega a quien no debe, <strong>se rompe un candado</strong>. Con tres candados rotos, se acaba el nivel.'}
+];
+const EST={1:[17,14,12],2:[13,11,9],3:[12,11,10]};   // aciertos para ★★★, ★★ y ★ (al azar, menos del 2 % saca ★ en cualquier nivel: lo prueba juegos.test.mjs)
+const estrellas=(a,n)=>{const e=EST[n];return a>=e[0]?3:a>=e[1]?2:a>=e[2]?1:0};
+const PUNTOS={acierto:100,fallo:-50,rapido:20};
+let st={}, raf=0, actx=null;
+
+/* el reparto común: la protagonista abre la historia y la persona compañera de ciclo la ayuda */
+function narra(cont,texto,animo,html,compacto,c,q){
+ if(!cont||!hayElenco())return null;
+ const el=presenta(cont,{quien:q||'vet',ciclo:c||cicloArte(),texto,animo,compacto});if(!el)return null;
+ if(html)el.querySelector('.pres-txt').innerHTML=html;
+ return el;
+}
+const lugar=c=>hayElenco()?personaje(c||cicloArte(),'prota').lugar:'tu empresa';
+
+/* ===== Lo que sale en cada partida ===== */
+/* nivel 1: 6 empresas de las 18 del esqueleto: al menos 2 planes que no valen, 2 con comité, 1 sin delegados y 1 de más de 500 */
+function empresasPartida(c){
+ const E=empresasDe(c);
+ for(let k=0;k<400;k++){
+  const s=baraja(E).slice(0,6);
+  if(s.filter(e=>!e.vale).length>=2&&s.filter(e=>e.vale).length>=2&&s.filter(e=>e.com).length>=2&&s.filter(e=>!e.com).length>=2&&s.some(e=>e.del===0)&&s.some(e=>e.del>=4||e.anexo))return s;
+ }
+ return E.slice(0,6);
+}
+/* nivel 2: 10 riesgos: 4 graves (al menos 1 importante y 1 intolerable) y 6 más, con trivial, tolerable y moderado */
+function riesgosPartida(c){
+ const R=(RIESGOS[c]||RIESGOS.HIG).concat(RIESGOS.comun);
+ const grave=r=>!!PLAN_OK[nivelDe(r)];
+ for(let k=0;k<400;k++){
+  const g=baraja(R.filter(grave)).slice(0,4),o=baraja(R.filter(r=>!grave(r))).slice(0,6),ns=new Set(o.map(nivelDe));
+  if(g.some(r=>nivelDe(r)==='Intolerable')&&g.some(r=>nivelDe(r)==='Importante')&&ns.size===3&&new Set(g.concat(o).map(r=>r.img)).size>=8)return baraja(g.concat(o));
+ }
+ return baraja(R.filter(grave).slice(0,4).concat(R.filter(r=>!grave(r)).slice(0,6)));
+}
+/* nivel 3: 12 papeles: de 5 a 7 que sí puede tenerlos, al menos 4 datos médicos que no, y todas las personas que piden */
+function papelesPartida(c){
+ const P=(PAPELES[c]||[]).concat(PAPELES.comun),propios=new Set((PAPELES[c]||[]).map(p=>p.t));
+ for(let k=0;k<600;k++){
+  const s=baraja(P).sort((a,b)=>propios.has(b.t)-propios.has(a.t)).slice(0,2).concat(baraja(P.filter(p=>!propios.has(p.t))).slice(0,10));
+  const t=new Set(s.map(p=>p.t+p.q));if(t.size<12)continue;
+  const si=s.filter(p=>p.ok).length,fuga=s.filter(p=>p.med&&!p.ok).length,qs=new Set(s.map(p=>p.q));
+  if(si>=5&&si<=7&&fuga>=4&&qs.size>=5&&s.some(p=>p.q==='gerente'&&p.ok)&&s.some(p=>p.q==='gerente'&&!p.ok))return baraja(s);
+ }
+ return baraja(P).slice(0,12);
+}
+
+/* ===== Portada ===== */
+const lento=()=>ls.get('clinica_lento','')==='1';
+function portada(){
+ parar();app.classList.remove('jugando');app.style.removeProperty('--fondo');
+ const c=cicloArte();
+ app.innerHTML=`<div class="portada">
+  <div class="heroe clin" id="heroe" style="--brillo:rgba(252,209,0,.3);--fondoP:url(${hayElenco()?fondoPuesto(c):fondoNivel(2,c)})">
+   <div class="hm">IPE I · Unidad 3 · La gestión de la prevención</div>
+   <h1>Clínica<br><span>en regla</span></h1>
+   <div class="tira" aria-hidden="true">${['nomina_ficha_edificio','nomina_ficha_plantilla','serpiente_ficha_pinchazo','serpiente_ficha_radiacion','nomina_ficha_convenio','nomina_ficha_candado'].map(k=>`<img src="${im(k)}" alt="">`).join('')}</div>
+   <div class="narra" id="narraP"></div>
+   <p>Pon en regla la prevención: monta la representación y la organización de cada empresa, valora sus riesgos con el semáforo de la matriz y guarda el secreto de los reconocimientos médicos. Sin paradas: la siguiente ya espera.</p>
+   <div class="chips">${NIVELES.map(l=>`<span>${l.titulo}</span>`).join('')}</div>
+  </div>
+  <div class="oficial">
+   <label for="cod"><b>Tu código de lista</b> <span>(te lo da tu profesor; p. ej. 1HIG-07). No escribas tu nombre.</span></label>
+   <input id="cod" maxlength="9" autocomplete="off" autocapitalize="characters" placeholder="1HIG-07" value="${ls.get('ipe_codigo','')}">
+   <button class="btn p" id="ofi" ${normCod($cod0())?'disabled':''}>${normCod($cod0())?'Comprobando tus intentos…':'Partida oficial'}</button>
+   ${tutoPendiente()?'<div class="primera">¿Primera vez? Antes, entrena el nivel 1: te enseña a jugar.</div>':''}
+   <div class="aviso-of" id="plazo" style="${textoPlazo($cod0())?'':'display:none'}">${textoPlazo($cod0())}</div>
+   <small>La partida oficial son los tres niveles seguidos y cuenta para nota. Cuenta tu mejor intento. Solo valen tus 3 primeras partidas oficiales, juegues en el dispositivo que juegues. Para la partida oficial necesitas conexión a internet. Los tres mejores de cada grupo suben +1, +0,75 y +0,50.</small>
+  </div>
+  ${mejorDe(ls.get('ipe_codigo',''))?`<div class="aviso-of" id="puesto">Consultando tu puesto en la clasificación…</div>`:''}
+  <h2 class="serif entreno">Entrena cuando quieras</h2>
+  <label class="lento"><input type="checkbox" id="lento" ${lento()?'checked':''}><span><b>Más tiempo para leer</b> · el doble de tiempo y, si fallas, sigues cuando hayas leído la explicación (sin puntos de rapidez). Solo al entrenar.</span></label>
+  ${NIVELES.map(l=>`<button class="nivel" data-n="${l.n}"><span class="n" style="background:${l.col}">${l.n}</span><span><b>${l.titulo}</b><span>${l.sub}</span><br><span class="record">Tu récord: ${rec(l.n)} puntos</span></span></button>`).join('')}
+ </div><div class="pie">LPRL (arts. 22 y 33 a 39), RD 39/1997 (arts. 10 a 22 y anexo I) y matriz del INSST<br><small>© José Carlos González Acedo. Todos los derechos reservados.</small></div>`;
+ $('#lento').onchange=e=>ls.set('clinica_lento',e.target.checked?'1':'');
+ app.querySelectorAll('.nivel').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(n===1&&tutoPendiente())return tutorial();presentaNivel(n)});
+ $('#cod').oninput=()=>{revisaOfi();const t=textoPlazo($('#cod').value.trim().toUpperCase().replace(/\s+/g,''));const d=$('#plazo');d.innerHTML=t;d.style.display=t?'':'none';
+  const g=grupoDe(codOficial($('#cod').value));if(g&&NOMBRES[g]&&g!==st.cicloP)pintaHeroe(g)};
+ pintaHeroe(c);
+ if(mejorDe(ls.get('ipe_codigo','')))puesto(ls.get('ipe_codigo',''),mejorDe(ls.get('ipe_codigo','')),recien()).then(r=>{const d=$('#puesto');if(d)d.innerHTML=textoPuesto(r,mejorDe(ls.get('ipe_codigo','')))});
+ $('#ofi').onclick=()=>{
+  const c=codOficial($('#cod').value);
+  if(!RX_COD.test(c)){dialogo('Ese código no es de ningún grupo. Escríbelo tal cual te lo dio tu profesor: curso, letras de tu grupo (HIG, IFC, ITE o STI), guion y tu número de lista. Por ejemplo: 1HIG-07.');$('#cod').classList.add('error');$('#cod').focus();return}
+  {const f=plazo(c);if(f&&new Date()>f){dialogo('El plazo de tu grupo ya ha terminado: la partida oficial no cuenta para nota. Puedes seguir entrenando en los niveles de abajo.');return}}
+  empiezaOficial(c);
+ };
+ revisaOfi();
+}
+/* la protagonista abre la historia, como la UD3 («Alba y Samuel, en la prevención de su empresa») */
+function pintaHeroe(c){
+ st.cicloP=c;const p=hayElenco()?personaje(c,'prota'):{nombre:'Alba'};
+ narra($('#narraP'),`En ${lugar(c)} van a revisar la prevención: quién nos representa, cómo se organiza, qué riesgos tenemos y qué pasa con los reconocimientos médicos. ¿Me ayudas a ponerlo todo en regla?`,'piensa','',true,c,'prota');
+}
+
+/* ===== Presentación de cada nivel ===== */
+const PRECARGADAS=[];
+function precarga(n){
+ const c=cicloArte(),u=[fondoNivel(n,c)];
+ if(n===1)for(const e of empresasDe(c))u.push(edificio(e));
+ if(n===2)for(const r of (RIESGOS[c]||[]).concat(RIESGOS.comun))u.push(im(r.img));
+ if(n===3){for(const p of (PAPELES[c]||[]).concat(PAPELES.comun))u.push(im(p.img));for(const k of ARTE)if(!/edificio/.test(k))u.push(k)}
+ for(const x of new Set(u)){const i=new Image();i.src=x;PRECARGADAS.push(i)}
+}
+function presentaNivel(n,oficial){
+ parar();app.classList.remove('jugando');
+ const l=NIVELES[n-1],c=cicloArte();precarga(n);precarga(n+1);
+ const drama=l.drama.split('{lugar}').join(lugar(c));
+ const reglas={
+  1:`<li>${ico('mano')}<span><b>Toca</b> una placa de cada fila: los delegados de prevención (0 a 5), si hay comité y si vale su plan. En el ordenador, teclas 0-5, S/N y V/X.</span></li>
+   <li>${ico('reloj')}<span>El aro de colores es tu tiempo con cada empresa. Si encadenas aciertos, cada uno vale el doble.</span></li>`,
+  2:`<li>${ico('semaforo')}<span><b>Toca el nivel</b> que da la matriz con la probabilidad y las consecuencias de la ficha. En el ordenador, teclas 1 a 5.</span></li>
+   <li>${ico('reloj')}<span>Si es <b>importante o intolerable</b>, elige enseguida qué se hace (teclas 1 a 3).</span></li>`,
+  3:`<li>${ico('mano')}<span><b>Desliza</b> el papel a la izquierda (<b>no puede</b>) o a la derecha (<b>sí puede</b>), o toca la bandeja. En el ordenador, ← →.</span></li>
+   <li>${ico('candado')}<span>Un dato médico en manos de quien no debe rompe un candado. Tienes tres.</span></li>`}[n];
+ const ley=n===2?`<div class="ley">${NIVEL_R.map(x=>`<span class="pl r${x==='Moderado'?' claro':''}" style="--c1:${COL_R[x][2]};--c2:${COL_R[x][1]};cursor:default;font-size:13px;padding:6px 10px">${x}</span>`).join('')}</div>`:'';
+ app.innerHTML=`<div class="intro">
+  <div class="marca">${oficial?'Partida oficial · ':''}Nivel ${n} de 3 · CE ${l.ce}</div>
+  <h1>${l.titulo}</h1>
+  <div class="escena-n" id="escenaN" style="--fondo:url(${fondoNivel(n,c)})"><div class="drama" style="color:#fff">${drama}</div></div>
+  <div class="reglas"><b>Cómo se juega</b>
+  <ul class="cortas">${reglas}</ul>
+  <details><summary>Puntos y estrellas</summary><ul>
+   <li>Acierto: <b>+100</b>; desde el 3.º seguido, <b>×2</b>. Si decides en menos de ${lento()&&!oficial?'5':'2,5'} s, hasta <b>+20</b> más.</li>
+   <li>Fallo o tiempo agotado: <b>−50</b> y se corta la racha; se ve la respuesta correcta y por qué.</li>
+   <li>Estrellas por aciertos de ${l.N}: ★★★ con ${EST[n][0]}, ★★ con ${EST[n][1]} y ★ con ${EST[n][2]}.</li>
+  </ul></details>${ley}</div>
+  <div class="btns"><button class="btn p" id="vamos">▶ ¡Vamos allá!</button><button class="btn s" id="menu">${oficial?'Abandonar la partida oficial':'Volver al menú'}</button></div>
+ </div>`;
+ narra($('#escenaN'),'','neutro',drama);
+ $('#vamos').onclick=()=>empieza(n,oficial);
+ $('#menu').onclick=async()=>{if(oficial&&!(await dialogo('¿Seguro? El intento '+oficial.intento+' de '+INTENTOS+' ya está gastado y esta partida no contará para nota.',{si:'Sí, salir',no:'Seguir jugando'})))return;if(oficial)OFI_VIVA=false;portada()};
+}
+
+/* ===== Motor común ===== */
+const W=360,H=640;
+const TUTO='clinica_tutorial';
+const tutoPendiente=()=>!ls.get(TUTO,'');
+function parar(){cancelAnimationFrame(raf);raf=0;if(st.obs)st.obs.disconnect();removeEventListener('keydown',tecla);if(st.pm){removeEventListener('pointermove',st.pm);removeEventListener('pointerup',st.pu);removeEventListener('pointercancel',st.pu)}
+ document.removeEventListener('visibilitychange',oculta);removeEventListener('blur',oculta);removeEventListener('pagehide',oculta);st.esperas=[]}
+function pantalla(oficial,n){
+ parar();
+ app.style.zoom='';app.style.maxWidth='';app.style.minHeight='';
+ app.classList.add('jugando');app.style.setProperty('--fondo',`url(${fondoNivel(n)})`);
+ app.innerHTML=`<div class="juego">
+  <div class="hud" id="hud"><span class="pl m" id="hp">0 pts</span><span class="pl m" id="hf">1/1</span><span class="pl n racha" id="hr"></span>
+   <span class="ctl"><button type="button" class="pl m" id="bpa" aria-label="Pausa">${ico('pausa')}</button><button type="button" class="pl m" id="bso" aria-label="Quitar el sonido"></button></span></div>
+  <div class="marco" id="marco"><div class="lienzo" id="lienzo"><div class="esc" id="esc" style="--fondo:url(${fondoNivel(n)})"></div></div></div>
+  <div class="sr" id="avisoSR" role="status" aria-live="polite"></div>
+  <div class="giro" aria-live="assertive"><span aria-hidden="true">↻</span>Gira el móvil: se juega en vertical</div>
+ </div>`;
+ st.obs=new ResizeObserver(ajusta);st.obs.observe($('#marco'));ajusta();
+ const suelta=(b,e)=>{if(e.detail)b.blur()};
+ $('#bpa').onclick=e=>{suelta(e.currentTarget,e);if(!reanuda())pausaManual()};
+ {const bs=$('#bso'),pinta=()=>{bs.innerHTML=ico(window.SILENCIO?'mudo':'altavoz');bs.setAttribute('aria-label',window.SILENCIO?'Poner el sonido':'Quitar el sonido')};
+  pinta();bs.onclick=e=>{suelta(bs,e);window.SILENCIO=!window.SILENCIO;ls.set('ipe_silencio',window.SILENCIO?'1':'0');pinta()}}
+ addEventListener('keydown',tecla);
+ document.addEventListener('visibilitychange',oculta);addEventListener('blur',oculta);addEventListener('pagehide',oculta);
+ if(!oficial)guardaAtras();
+ return $('#esc');
+}
+function ajusta(){
+ const m=$('#marco'),lz=$('#lienzo'),e=$('#esc');if(!m||!lz||!e)return;
+ const r=m.getBoundingClientRect();if(r.width<10||r.height<10)return;
+ const k=Math.min(r.width/W,r.height/H);
+ lz.style.width=Math.floor(W*k)+'px';lz.style.height=Math.floor(H*k)+'px';e.style.transform=`scale(${k})`;st.k=k;
+ {const h=$('#hud');if(h)h.style.maxWidth=Math.max(W*k,340)+'px'}
+}
+function decir(t){const s=$('#avisoSR');if(s)s.textContent=t}
+/* estado nuevo de un nivel */
+function nuevoEstado(n,oficial,items,extra){
+ const l=NIVELES[n-1];
+ st=Object.assign({l,n,c:cicloArte(),lento:oficial?!!oficial.lento:!st.tutoItems&&lento(),oficial:oficial||null,items,i:-1,pts:0,aciertos:0,dec:0,racha:0,maxR:0,fallos:[],tj:0,te:0,
+  t:performance.now(),pausa:false,fin:false,obs:st.obs,k:st.k,esperas:[],vidas:l.vidas||0,tDec:0},extra||{});
+}
+function arranca(){st.inicio=performance.now();raf=requestAnimationFrame(bucle);if(MQ_GIRO.matches)pausaManual()}
+/* el aro de tiempo del elemento a la vista */
+function aroLleno(){const ar=$('#aro');if(!ar)return;ar.style.setProperty('--q',1);ar.dataset.q='1.000';ar.dataset.c='verde';ar.style.setProperty('--aro','url(nomina_aro_verde.webp)');ar.style.display=st.tuto?'none':''}
+function reloj(lim){st.t0=st.tj;st.lim=lim*(st.lento?2:1);st.tDec=st.tj;st.fPausa=false;st.tLlega=performance.now();aroLleno()}
+/* puntos de un acierto: racha ×2 desde el 3.º seguido y rapidez hasta +20 (contada desde la última decisión) */
+function puntosAcierto(){
+ st.racha++;st.maxR=Math.max(st.maxR,st.racha);const s=Math.max(0,st.tj-st.tDec-.3),v=st.lento?5:2.5,x=st.racha>=3?2:1;
+ const rap=!st.fPausa&&(!st.lento||st.oficial)&&!st.tuto&&s<v?Math.round(PUNTOS.rapido*(1-s/v)):0;
+ st.tDec=st.tj;return {p:PUNTOS.acierto*x+rap,x};
+}
+function acierto(pos){st.dec++;st.aciertos++;const {p,x}=puntosAcierto();suma(p);sfx('acierto',Math.min(st.racha-1,9));vibrar(12);if(pos)flota('+'+p+(x>1?' ×2':''),pos,false);if(st.racha===3)aviso('¡Racha!','cada acierto vale el doble',900)}
+/* fallo: f = {img,t,s,b (lo correcto),ex,ud,ap} para el repaso; sinRestar: «sin responder» de la pausa */
+function fallo(pos,f,sinRestar){st.dec++;st.racha=0;st.tDec=st.tj;if(!sinRestar){suma(PUNTOS.fallo);if(pos)flota('−50',pos,true)}sfx('fallo');vibrar([30,40,30]);if(f)st.fallos.push(f)}
+function suma(p){st.pts+=p;hud()}
+function hud(){
+ const e=(id,t)=>{const x=document.getElementById(id);if(x&&x.textContent!==t)x.textContent=t};
+ e('hp',String(st.pts).replace('-','−')+' pts');e('hf',Math.min(st.i+1,st.items.length)+'/'+st.items.length);
+ const r=$('#hr');if(r){const si=st.racha>=3;if(si!==r.classList.contains('si'))r.classList.toggle('si',si);if(si)r.innerHTML=ico('racha')+' ×2'}
+ const v=$('#hv');if(v){[...v.querySelectorAll('img')].forEach((x,i)=>x.classList.toggle('rota',i>=st.vidas));v.setAttribute('aria-label',`Candados: ${st.vidas} de ${st.l.vidas}`)}
+}
+function flota(t,pos,mal){
+ const e=$('#esc');if(!e)return;const d=document.createElement('div');d.className='flota'+(mal?' mal':'');d.textContent=t;d.style.left=(pos.x-30)+'px';d.style.top=(pos.y-40)+'px';e.appendChild(d);
+ d.animate([{transform:'translateY(0) scale(.7)'},{transform:'translateY(-12px) scale(1.1)',opacity:1,offset:.25},{transform:'translateY(-46px) scale(1)',opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>d.remove();
+}
+const junto=t=>String(t).replace(/(\d) (€|%)/g,'$1 $2');
+function porque(tit,txt,bien,dura,top){
+ const e=$('#esc');if(!e)return;let d=$('#porque');if(d)d.remove();
+ d=document.createElement('div');d.id='porque';d.className='porque'+(bien?' bien':'');if(top)d.style.top=top+'px';d.innerHTML=`<span class="tit">${junto(tit)}</span>${junto(txt)}`;e.appendChild(d);
+ if(!MOV_REDUCIDO)d.animate([{transform:'translateY(-10px) scale(.96)'},{transform:'none'}],{duration:160});
+ decir((tit+'. '+txt).replace(/<[^>]*>/g,''));
+ dura=dura||2200;if(!bien&&!st.lento)st.leeHasta=(st.te||0)+dura/1000;
+ quita(st.tPorque);st.tPorque=espera(()=>{if(d.isConnected)d.animate([{opacity:1},{opacity:0}],{duration:200}).onfinish=()=>d.remove()},dura);
+}
+function aviso(t,sub,ms){
+ const e=$('#esc');if(!e)return;let a=$('#avisoC');if(a)a.remove();
+ a=document.createElement('div');a.id='avisoC';a.className='aviso-c';a.innerHTML=t+(sub?`<small>${sub}</small>`:'');e.appendChild(a);
+ a.animate([{transform:'translate(-50%,-50%) scale(.6)'},{transform:'translate(-50%,-50%) scale(1.08)',offset:.2},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.8},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],{duration:ms||1200}).onfinish=()=>a.remove();
+}
+/* tras un fallo: sigue sola o, con «Más tiempo para leer», cuando se pulsa «Seguir» */
+function trasFallo(fn,ms){
+ if(!st.lento){st.tSig=espera(fn,ms);return}
+ quita(st.tPorque);st.alFallo=fn;const d=$('#porque');
+ if(d){const b=document.createElement('button');b.type='button';b.className='pl v seguir';b.textContent='Seguir ▶';b.onclick=e=>{e.stopPropagation();seguirFallo()};d.appendChild(b);b.focus({preventScroll:true})}
+ else{st.alFallo=null;st.tSig=espera(fn,ms)}
+}
+function seguirFallo(){const fn=st.alFallo;if(!fn||st.pausa)return;st.alFallo=null;const d=$('#porque');if(d)d.remove();fn()}
+/* esperas en tiempo de juego: con la pausa se paran */
+function espera(fn,ms){const e={at:(st.te||0)+ms/1000,fn};(st.esperas||(st.esperas=[])).push(e);return e}
+function quita(e){if(e&&st.esperas)st.esperas=st.esperas.filter(x=>x!==e)}
+function bucle(t){
+ raf=requestAnimationFrame(bucle);
+ const dt=Math.min(.25,Math.max(0,(t-st.t)/1000));st.t=t;
+ if(st.pausa)return;
+ st.te=(st.te||0)+dt;
+ if(st.esperas&&st.esperas.length){const ya=st.esperas.filter(e=>e.at<=st.te);if(ya.length){st.esperas=st.esperas.filter(e=>e.at>st.te);ya.forEach(e=>e.fn())}}
+ if(st.fin)return;
+ st.tj+=dt;
+ if(!st.vivo||st.ocupada||st.tuto)return;
+ if(st.te<(st.leeHasta||0)){st.t0+=dt;st.tDec+=dt;return}   // el reloj del elemento nuevo no corre mientras se lee el porqué del fallo
+ const q=Math.max(0,1-(st.tj-st.t0)/st.lim),ar=$('#aro');
+ if(ar){const qe=(Math.ceil(q*120)/120).toFixed(3);if(ar.dataset.q!==qe){ar.dataset.q=qe;ar.style.setProperty('--q',qe)}
+  const col=q<.25?'naranja':q<.55?'amarillo':'verde';if(ar.dataset.c!==col){ar.dataset.c=col;ar.style.setProperty('--aro',`url(nomina_aro_${col}.webp)`)}}
+ if(q<=0){st.ocupada=true;({1:tiempo1,2:tiempo2,3:tiempo3})[st.n]()}
+}
+function terminaNivel(){
+ if(st.fin)return;st.fin=true;st.vivo=false;st.pts=Math.max(0,st.pts);
+ const est=estrellas(st.aciertos,st.n);
+ if(st.oficial&&st.n===3){registraNivel(est);st.oficial.envio=enviaOficial(st.oficial)}
+ aviso(est===3?'¡Perfecto!':est?'¡Nivel superado!':'Fin del nivel',`${st.aciertos} de ${st.l.N}`,1100);
+ if(est===3){sfx('fanfarria');vibrar([30,50,30,50,60])}else sfx('premio');
+ setTimeout(()=>final(est),1150);
+}
+const empieza=(n,oficial)=>({1:empieza1,2:empieza2,3:empieza3})[n](oficial);
+
+/* ---------- nivel 1: monta la prevención ---------- */
+const FILAS=[
+ {k:'del',t:'¿Cuántos delegados de prevención?',ops:[0,1,2,3,4,5].map(v=>({v,t:String(v)})),ap:'3.1.1'},
+ {k:'com',t:'¿Lleva comité de seguridad y salud?',ops:[{v:true,t:'Sí',tec:'s'},{v:false,t:'No',tec:'n'}],ap:'3.1.2'},
+ {k:'plan',t:'¿Vale su plan para organizar la prevención?',ops:[{v:true,t:'Vale',tec:'v'},{v:false,t:'No vale',tec:'x'}],ap:'3.2'}
+];
+const edificio=e=>arte('clinica_edificio_'+e.tam,{p:'nomina_ficha_tejado',m:'nomina_ficha_edificio',g:'serpiente_ficha_fabrica'}[e.tam]);
+const correcta=(e,k)=>k==='del'?e.del:k==='com'?e.com:e.vale;
+const porFila=(e,k)=>k==='del'?REGLAS.porDelegados(e.p):k==='com'?REGLAS.porComite(e.p):e.porPlan;
+const textoOp=(k,v)=>k==='del'?(v===0?'ningún delegado':v===1?'1 delegado':v+' delegados'):k==='com'?(v?'con comité':'sin comité'):(v?'su plan vale':'su plan no vale');
+function empieza1(oficial){
+ const esc=pantalla(oficial,1);
+ nuevoEstado(1,oficial,st.tutoItems||empresasPartida(cicloArte()),{tuto:!!st.tutoItems,tutoN:st.tutoItems?st.tutoItems.length:0});
+ esc.insertAdjacentHTML('beforeend',`<div class="emp" id="emp"></div>
+  ${FILAS.map((f,i)=>`<div class="pl m rot" style="top:${252+i*124}px">${f.t}</div><div class="fila${f.k==='del'?' n6':''}" id="f_${f.k}" style="top:${288+i*124}px">${f.ops.map((o,j)=>`<button type="button" class="pl ${f.k==='del'?'c':o.v?'v':'n'}" data-k="${f.k}" data-j="${j}">${o.t}</button>`).join('')}</div>`).join('')}`);
+ esc.querySelectorAll('.fila .pl').forEach(b=>b.onclick=e=>{e.stopPropagation();elige1(b.dataset.k,+b.dataset.j)});
+ if(st.tuto){const b=document.createElement('button');b.type='button';b.className='pl g saltar';b.textContent='Saltar la explicación';b.onclick=()=>{ls.set(TUTO,'1');st.tutoItems=null;presentaNivel(1)};$('#marco').appendChild(b)}
+ siguiente1();arranca();
+}
+function siguiente1(){
+ st.i++;st.ocupada=false;st.resp={};if(!st.tuto)quitaPorque();
+ if(st.i>=st.items.length){st.vivo=false;return st.tutoN?tutoFin():terminaNivel()}
+ const e=st.items[st.i],pl=textoPlan(e);st.e=e;
+ if(st.tuto&&st.i>=1){st.tuto=false;const s=document.querySelector('.saltar');if(s)s.remove()}   // el tutorial: la primera empresa sin reloj; la segunda, ya de verdad
+ const d=$('#emp');d.className='emp';void d.offsetWidth;d.classList.add('entra');
+ d.innerHTML=`<div class="edif"><img src="${edificio(e)}" alt=""><img class="sec" src="${im(SECTOR_FICHA[st.c]||SECTOR_FICHA.HIG)}" alt=""><div class="aro" id="aro"><i></i></div></div>
+  <div class="pl c fach"><b>${e.nombre}</b><span class="cifra">${e.p.toLocaleString('es-ES')} <small>personas</small></span><span class="cen">${e.centros>1?(e.centros===2?'Dos centros de trabajo':e.centros+' centros de trabajo'):'Un único centro de trabajo'}</span>${e.anexo?'<span class="pl n anexo">Actividad del anexo I</span>':''}</div>
+  <div class="pl y planp">${pl.t}${pl.s?`<small>${pl.s}</small>`:''}</div>`;
+ document.querySelectorAll('.fila .pl').forEach(b=>{b.className=b.className.replace(/ (bien|malo|era|apagada)/g,'');b.disabled=false});
+ reloj(Math.max(st.l.tmin,st.l.t0*Math.pow(.95,Math.floor(st.racha/3))));st.vivo=true;hud();
+ decir(`${e.nombre}: ${e.p} personas, ${e.centros>1?'dos centros':'un centro'}${e.anexo?', actividad del anexo I':''}. ${pl.t}. ${pl.s}`);
+ if(st.tuto)tutoDice1();
+}
+const topFila=k=>k==='plan'?0:136;   // la explicación no tapa lo que hace falta: la fachada para delegados y comité; el plan para el plan
+function posFila(k){return {x:180,y:{del:300,com:424,plan:548}[k]}}
+function elige1(k,j){
+ if(st.ocupada||st.pausa||st.fin||!st.e||k in st.resp)return;
+ const e=st.e,f=FILAS.find(x=>x.k===k),o=f.ops[j],ok=o.v===correcta(e,k),bs=[...document.querySelectorAll(`#f_${k} .pl`)];
+ if(st.tuto&&!ok){sacudir(bs[j],7);sfx('fallo');porque('Casi',porFila(e,k),true,99999,topFila(k));return}
+ st.resp[k]=ok;if(!st.tuto){quitaPorque();st.leeHasta=0}
+ bs.forEach((b,i)=>{b.disabled=true;if(i===j)b.classList.add(ok?'bien':'malo');else if(f.ops[i].v===correcta(e,k))b.classList.add('era');else b.classList.add('apagada')});
+ if(ok){acierto(posFila(k));if(st.tuto)porque('¡Eso es!',porFila(e,k),true,99999,topFila(k))}
+ else{fallo(posFila(k),{img:edificio(e),t:e.nombre,s:`${e.p} personas${e.anexo?' · anexo I':''}${k==='plan'?' · '+textoPlan(e).t.toLowerCase():''}`,b:textoOp(k,correcta(e,k)).replace(/^./,m=>m.toUpperCase()),ex:porFila(e,k),ud:3,ap:f.ap});
+  sacudir(bs[j],8);porque(textoOp(k,correcta(e,k)).replace(/^./,m=>m.toUpperCase()),porFila(e,k),false,0,topFila(k))}
+ if(Object.keys(st.resp).length===3)cierra1(!ok);
+ else if(st.tuto)tutoDice1();
+}
+/* la empresa, sellada: «En regla» si todo estaba bien; y entra la siguiente */
+function cierra1(conFallo){
+ st.ocupada=true;st.vivo=false;const todo=Object.values(st.resp).every(Boolean);
+ const s=document.createElement('div');s.className='sello';s.innerHTML=`<span>${todo?'EN<br>REGLA':'CON<br>FALLOS'}</span>`;$('#esc').appendChild(s);
+ s.animate([{transform:'rotate(-14deg) scale(2.4)',opacity:0},{transform:'rotate(-14deg) scale(.94)',opacity:1,offset:.7},{transform:'rotate(-14deg) scale(1)',opacity:1}],{duration:MOV_REDUCIDO?1:300,fill:'forwards'});
+ sfx('golpe');if(todo){sfx('premio')}
+ const sigue=()=>{s.remove();const d=$('#emp');d.classList.remove('entra');d.classList.add('sale');st.tSig=espera(siguiente1,330)};
+ if(st.tuto)return tutoSigue(()=>{quitaPorque();sigue()});
+ conFallo?trasFallo(sigue,1500):(st.tSig=espera(sigue,520));
+}
+function tiempo1(){
+ const e=st.e;for(const f of FILAS)if(!(f.k in st.resp)){st.resp[f.k]=false;
+  fallo(posFila(f.k),{img:edificio(e),t:e.nombre,s:`${e.p} personas${e.anexo?' · anexo I':''}`,b:textoOp(f.k,correcta(e,f.k)).replace(/^./,m=>m.toUpperCase()),ex:porFila(e,f.k),ud:3,ap:f.ap});
+  document.querySelectorAll(`#f_${f.k} .pl`).forEach((b,i)=>{b.disabled=true;b.classList.add(f.ops[i].v===correcta(e,f.k)?'era':'apagada')})}
+ porque('¡Tiempo!','La siguiente empresa ya espera. Mira en verde lo que tocaba.',false,0,136);
+ cierra1(true);
+}
+
+/* ---------- nivel 2: semáforo de riesgos ---------- */
+const clarito=x=>x==='Moderado';
+function empieza2(oficial){
+ const esc=pantalla(oficial,2);
+ nuevoEstado(2,oficial,riesgosPartida(cicloArte()));
+ esc.insertAdjacentHTML('beforeend',`<div class="pl mz" id="mz"><span class="tit">Matriz del INSST</span><table><tr><th class="pr">Prob. ↓ · Cons. →</th>${Object.values(CONS).map(t=>`<th>${t}</th>`).join('')}</tr>
+  ${Object.entries(PROB).map(([p,pt])=>`<tr><th class="pr">${pt}</th>${Object.keys(CONS).map(cc=>`<td data-c="${p}${cc}"></td>`).join('')}</tr>`).join('')}</table></div>
+  <div class="ficha2" id="f2"></div><div class="ops" id="ops"></div>`);
+ siguiente2();arranca();
+}
+function pintaOps2(plan){
+ const o=$('#ops');
+ if(!plan)o.innerHTML=`<div class="pl m rot" style="top:0">¿Qué nivel de riesgo es?</div>
+  <div class="fila" style="top:38px">${NIVEL_R.slice(0,3).map((x,i)=>botonNivel(x,i)).join('')}</div><div class="fila" style="top:104px;left:60px;right:60px">${NIVEL_R.slice(3).map((x,i)=>botonNivel(x,i+3)).join('')}</div>`;
+ else o.innerHTML=`<div class="pl m rot" style="top:0">${st.c==='HIG'?'La clínica':'La empresa'} ya está trabajando: ¿qué se hace?</div>
+  <div class="fila plan" style="top:42px">${PLAN_R.map((x,i)=>`<button type="button" class="pl ${['n','y','c'][i]}" data-j="${i}">${x.t}<small>${x.s}</small></button>`).join('')}</div>`;
+ o.querySelectorAll('button.pl').forEach(b=>b.onclick=e=>{e.stopPropagation();plan?elige2b(+b.dataset.j):elige2(+b.dataset.j)});
+}
+const botonNivel=(x,i)=>`<button type="button" class="pl r${clarito(x)?' claro':''}" data-j="${i}" style="--c1:${COL_R[x][2]};--c2:${COL_R[x][1]}">${x}</button>`;
+function siguiente2(){
+ st.i++;st.ocupada=false;st.fase='nivel';quitaPorque();
+ if(st.i>=st.items.length){st.vivo=false;return terminaNivel()}
+ const r=st.items[st.i];st.r=r;
+ const d=$('#f2');d.className='ficha2';void d.offsetWidth;d.classList.add('entra');
+ d.innerHTML=`<div class="img"><img src="${im(r.img)}" alt=""><div class="aro" id="aro"><i></i></div></div><div class="pl c chapa">${r.t}<small>${r.s}</small></div>
+  <div class="pyc"><span class="pl a"><small>Probabilidad</small>${PROB[r.p]}</span><span class="pl a"><small>Consecuencias</small>${CONS[r.c]}</span></div>`;
+ document.querySelectorAll('#mz td.aqui').forEach(x=>x.classList.remove('aqui'));{const td=document.querySelector(`#mz td[data-c="${r.p}${r.c}"]`);if(td)td.classList.add('aqui')}
+ pintaOps2(false);reloj(Math.max(st.l.tmin,st.l.t0*Math.pow(.95,Math.floor(st.racha/3))));st.vivo=true;hud();
+ decir(`${r.t}. ${r.s}. Probabilidad ${PROB[r.p].toLowerCase()}; consecuencias: ${CONS[r.c].toLowerCase()}. ¿Qué nivel de riesgo es?`);
+}
+function elige2(j){
+ if(st.ocupada||st.pausa||st.fin||st.fase!=='nivel')return;
+ st.ocupada=true;st.vivo=false;const r=st.r,niv=nivelDe(r),ok=NIVEL_R[j]===niv,bs=[...document.querySelectorAll('#ops .pl[data-j]')];
+ bs.forEach((b,i)=>{b.disabled=true;b.classList.add(i===j?(ok?'bien':'malo'):NIVEL_R[i]===niv?'era':'apagada')});
+ llenaCelda(r);
+ if(ok)acierto({x:180,y:470});
+ else{fallo({x:180,y:470},{img:im(r.img),t:r.t,s:`${PROB[r.p]} × ${CONS[r.c].toLowerCase()}`,b:niv,ex:ACCION[niv],ud:2,ap:'2.1'});sacudir(bs[j],8);
+  porque(`${PROB[r.p]} × ${CONS[r.c].toLowerCase()} = ${niv}`,ACCION[niv],false)}
+ const grave=!!PLAN_OK[niv];
+ const luego=()=>{if(grave){st.fase='plan';st.ocupada=false;pintaOps2(true);reloj(st.l.tPlan);st.vivo=true;decir('Es un riesgo '+niv.toLowerCase()+'. ¿Qué se hace?')}else st.tSig=espera(siguiente2,200)};
+ if(ok){if(!grave)porque(niv,ACCION[niv],true,1300);st.tSig=espera(luego,grave?380:650)}else trasFallo(luego,1700);
+}
+function llenaCelda(r){const td=document.querySelector(`#mz td[data-c="${r.p}${r.c}"]`),niv=nivelDe(r);if(!td)return;
+ const n=(+td.dataset.n||0)+1;td.dataset.n=n;td.className='lleno'+(clarito(niv)?' claro':'');td.style.setProperty('--c1',COL_R[niv][2]);td.style.setProperty('--c2',COL_R[niv][1]);
+ td.innerHTML=niv+(n>1?`<i>×${n}</i>`:'');td.classList.remove('brilla');void td.offsetWidth;td.classList.add('brilla')}
+function elige2b(j){
+ if(st.ocupada||st.pausa||st.fin||st.fase!=='plan')return;
+ st.ocupada=true;st.vivo=false;const r=st.r,niv=nivelDe(r),bien=PLAN_OK[niv],ok=PLAN_R[j].k===bien,bs=[...document.querySelectorAll('#ops .pl[data-j]')];
+ bs.forEach((b,i)=>{b.disabled=true;b.classList.add(i===j?(ok?'bien':'malo'):PLAN_R[i].k===bien?'era':'apagada')});
+ const pb=PLAN_R.find(x=>x.k===bien);
+ if(ok){acierto({x:180,y:500});porque(`${niv}: ${pb.t.toLowerCase()}`,ACCION[niv],true,1500);st.tSig=espera(siguiente2,900)}
+ else{fallo({x:180,y:500},{img:im(r.img),t:r.t,s:`Riesgo ${niv.toLowerCase()}`,b:pb.t+' '+pb.s,ex:ACCION[niv],ud:3,ap:'3.3.3'});sacudir(bs[j],8);
+  porque(`${niv}: ${pb.t.toLowerCase()} ${pb.s}`,ACCION[niv],false);trasFallo(siguiente2,1700)}
+}
+function tiempo2(){
+ const r=st.r,niv=nivelDe(r);
+ if(st.fase==='nivel'){st.fase='nada';st.ocupada=false;st.vivo=false;const j=-1;
+  document.querySelectorAll('#ops .pl[data-j]').forEach((b,i)=>{b.disabled=true;b.classList.add(NIVEL_R[i]===niv?'era':'apagada')});llenaCelda(r);
+  fallo({x:180,y:470},{img:im(r.img),t:r.t,s:`${PROB[r.p]} × ${CONS[r.c].toLowerCase()}`,b:niv,ex:ACCION[niv],ud:2,ap:'2.1'});porque(`¡Tiempo! ${PROB[r.p]} × ${CONS[r.c].toLowerCase()} = ${niv}`,ACCION[niv],false);
+  st.ocupada=true;trasFallo(()=>{if(PLAN_OK[niv]){st.fase='plan';st.ocupada=false;pintaOps2(true);reloj(st.l.tPlan);st.vivo=true}else siguiente2()},1700);return}
+ if(st.fase==='plan'){st.fase='nada';const bien=PLAN_OK[niv],pb=PLAN_R.find(x=>x.k===bien);
+  document.querySelectorAll('#ops .pl[data-j]').forEach((b,i)=>{b.disabled=true;b.classList.add(PLAN_R[i].k===bien?'era':'apagada')});
+  fallo({x:180,y:500},{img:im(r.img),t:r.t,s:`Riesgo ${niv.toLowerCase()}`,b:pb.t+' '+pb.s,ex:ACCION[niv],ud:3,ap:'3.3.3'});porque(`¡Tiempo! ${niv}: ${pb.t.toLowerCase()}`,ACCION[niv],false);st.vivo=false;trasFallo(siguiente2,1700)}
+}
+
+/* ---------- nivel 3: confidencial ---------- */
+function empieza3(oficial){
+ const esc=pantalla(oficial,3);
+ nuevoEstado(3,oficial,papelesPartida(cicloArte()));
+ esc.insertAdjacentHTML('beforeend',`<div class="pide" id="pide"></div><div class="doc3" id="d3"></div>
+  <button type="button" class="bandeja b-izq" data-p="izq" aria-label="No puede tenerlo"><img src="nomina_bandeja2_azul.webp" alt=""><img class="ic" src="nomina_ficha_candado.webp" alt=""><span class="pl a">No puede</span></button>
+  <button type="button" class="bandeja b-der" data-p="der" aria-label="Sí puede tenerlo"><img src="nomina_bandeja_verde.webp" alt=""><img class="ic" src="nomina_ficha_pergamino.webp" alt=""><span class="pl v">Sí puede</span></button>
+  <div class="pl m vidas" id="hv" role="img"><b>Secreto<br>médico</b>${Array.from({length:st.l.vidas},()=>'<img src="nomina_ficha_candado.webp" alt="">').join('')}</div>`);
+ esc.querySelectorAll('.bandeja').forEach(b=>b.onclick=e=>{e.stopPropagation();elige3(b.dataset.p==='der')});
+ siguiente3();hud();arranca();
+}
+function quienPide(p){
+ if(p.q==='prota'||p.q==='vet'){const pe=hayElenco()?personaje(st.c,p.q):{nombre:p.q==='vet'?'Samuel':'Alba',cara:''};return {n:pe.nombre,img:pe.cara,cara:true}}
+ const P=PIDEN[p.q],a=[P.arte+'_'+st.c,P.arte].flatMap(k=>[k+'.webp',k+'.jpg']).find(k=>ARTE.includes(k))||'';   // la cara del ciclo (recortada de las imágenes de la UD3 del libro) o la común
+ return {n:P.n,img:a||im(P.ficha),cara:!!a};
+}
+const quienTxt=p=>{const n=quienPide(p).n;return p.q==='prota'||p.q==='vet'?n:n.toLowerCase()};
+function siguiente3(){
+ st.i++;st.ocupada=false;quitaPorque();
+ if(st.i>=st.items.length||st.vidas<=0){st.vivo=false;return terminaNivel()}
+ const p=st.items[st.i],q=quienPide(p),t=conNombres(p.t,st.c);st.p=p;st.pt=t;
+ $('#pide').innerHTML=`<div class="cara${q.cara?'':' icono'}"><img src="${q.img}" alt=""></div><span class="pl m quien">${q.n}</span><div class="pl c globo">«¿Me pasas esto, por favor?»</div>`;
+ const d=$('#d3');d.className='doc3';void d.offsetWidth;d.classList.add('entra');
+ d.innerHTML=`<div class="img" id="act"><img src="${im(p.img)}" alt="" draggable="false"><div class="aro" id="aro"><i></i></div></div><div class="pl c chapa">${t}</div>`;
+ st.cx=0;mando3($('#act'));
+ reloj(Math.max(st.l.tmin,st.l.t0*Math.pow(.95,Math.floor(st.racha/3))));st.vivo=true;hud();
+ decir(`${q.n} pide: ${t}. ¿Puede tenerlo?`);
+}
+function mando3(el){
+ el.onpointerdown=e=>{if(st.pausa||st.fin||st.ocupada)return;e.preventDefault();st.arr={id:e.pointerId,x0:e.clientX,y0:e.clientY,dx:0}};
+ if(!st.pm){
+  st.pm=e=>{const a=st.arr;if(!a||a.id!==e.pointerId||st.ocupada)return;a.dx=(e.clientX-a.x0)/st.k;const x=$('#act');if(x)x.style.transform=`translateX(${a.dx*.85}px) rotate(${a.dx*.05}deg)`};
+  st.pu=e=>{const a=st.arr;if(!a||a.id!==e.pointerId)return;st.arr=null;const x=$('#act');
+   if(e.type==='pointerup'&&!st.ocupada&&Math.abs(a.dx)>=44)elige3(a.dx>0);
+   else if(x){x.animate([{transform:x.style.transform},{transform:'none'}],{duration:180,easing:'cubic-bezier(.3,1.5,.5,1)'});x.style.transform=''}};
+  addEventListener('pointermove',st.pm,{passive:true});addEventListener('pointerup',st.pu);addEventListener('pointercancel',st.pu);
+ }
+}
+function vuela3(der){
+ const a=$('#act');if(!a)return;const fin=`translate(${der?110:-110}px,280px) scale(.3) rotate(${der?30:-30}deg)`;
+ a.animate([{transform:a.style.transform||'none',opacity:1},{transform:fin,opacity:.2}],{duration:220,easing:'cubic-bezier(.5,0,.9,.5)'});a.style.transform=fin;a.style.opacity='0';
+ setTimeout(()=>{const b=document.querySelector(der?'.b-der':'.b-izq');if(b){b.classList.remove('traga');void b.offsetWidth;b.classList.add('traga')}sfx('golpe')},200);
+}
+function elige3(da){
+ if(st.ocupada||st.pausa||st.fin||!st.p)return;
+ st.ocupada=true;st.vivo=false;const p=st.p,ok=da===p.ok,ex=conNombres(p.ex,st.c),q=quienPide(p).n,pos={x:da?289:71,y:470};
+ vuela3(da);
+ if(ok){acierto(pos);porque(da?'Sí puede':'No puede',ex,true,1200);st.tSig=espera(siguiente3,700);return}
+ const fuga=da&&p.med;
+ fallo(pos,{img:im(p.img),t:st.pt,s:'Lo pide: '+quienTxt(p),b:p.ok?'Sí puede tenerlo':'No puede tenerlo',ex,ud:3,ap:'3.4'});
+ const bb=document.querySelector(p.ok?'.b-der':'.b-izq');if(bb){bb.classList.add('buena');setTimeout(()=>bb.classList.remove('buena'),900)}
+ if(fuga)rompeCandado();
+ porque(fuga?'¡Se ha roto un candado!':`${q} ${p.ok?'sí podía tenerlo':'no puede tenerlo'}`,ex,false);
+ trasFallo(siguiente3,fuga?2000:1600);
+}
+function rompeCandado(){
+ st.vidas=Math.max(0,st.vidas-1);hud();
+ const r=document.createElement('div');r.className='roto';r.innerHTML='<img src="nomina_ficha_candado.webp" alt="">';$('#esc').appendChild(r);
+ r.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1.1)',opacity:1,offset:.3},{transform:'scale(1) rotate(-28deg) translateY(30px)',opacity:1,filter:'grayscale(1) brightness(.5)',offset:.75},{transform:'scale(.9) rotate(-40deg) translateY(90px)',opacity:0,filter:'grayscale(1) brightness(.5)'}],{duration:MOV_REDUCIDO?1:1100}).onfinish=()=>r.remove();
+ ruido(.25,.25,900);sacudir($('#esc'),9);vibrar([60,40,60]);
+ if(st.vidas<=0)aviso('Sin candados','el secreto médico no se ha guardado',1400);
+}
+function tiempo3(){
+ const p=st.p;st.vivo=false;
+ fallo({x:180,y:300},{img:im(p.img),t:st.pt,s:'Lo pide: '+quienTxt(p),b:p.ok?'Sí puede tenerlo':'No puede tenerlo',ex:conNombres(p.ex,st.c),ud:3,ap:'3.4'});
+ porque(`¡Tiempo! ${quienPide(p).n} ${p.ok?'sí podía tenerlo':'no puede tenerlo'}`,conNombres(p.ex,st.c),false);
+ const a=$('#act');if(a)a.style.opacity='.3';trasFallo(siguiente3,1600);
+}
+
+/* ---------- pausa sin atajos (25-11-2026, como en «Tres en red» y la nómina): la 1.ª pausa del nivel deja el elemento igual,
+   sin rapidez; desde la 2.ª, al seguir, lo que había que decidir cuenta como «sin responder» (ni acierto ni −50, corta la racha
+   y va al repaso) ---------- */
+function enPausa(){
+ st.sinRap=false;if(!st.vivo||st.ocupada||st.tuto||st.fin)return;
+ st.fPausa=st.sinRap=true;
+ if(st.pausaGratis)st.saltaAlSeguir=true;else st.pausaGratis=true;
+}
+function sinResponder(){
+ st.saltaAlSeguir=false;if(!st.vivo||st.ocupada||st.fin)return;st.ocupada=true;st.vivo=false;
+ if(st.n===1){const e=st.e;for(const f of FILAS)if(!(f.k in st.resp)){st.resp[f.k]=false;fallo(null,{img:edificio(e),t:e.nombre,s:'Sin responder (pausa)',b:textoOp(f.k,correcta(e,f.k)).replace(/^./,m=>m.toUpperCase()),ex:porFila(e,f.k),ud:3,ap:f.ap},true);
+   document.querySelectorAll(`#f_${f.k} .pl`).forEach((b,i)=>{b.disabled=true;b.classList.add(f.ops[i].v===correcta(e,f.k)?'era':'apagada')})}
+  porque('Sin responder (pausa)','Solo la primera pausa de cada nivel es gratis.',false,0,136);return cierra1(true)}
+ if(st.n===2){const r=st.r,niv=nivelDe(r),plan=st.fase==='plan',pb=PLAN_R.find(x=>x.k===PLAN_OK[niv]);
+  if(!plan)llenaCelda(r);
+  fallo(null,{img:im(r.img),t:r.t,s:'Sin responder (pausa)',b:plan?pb.t:niv,ex:ACCION[niv],ud:plan?3:2,ap:plan?'3.3.3':'2.1'},true);
+  porque('Sin responder (pausa) · '+(plan?pb.t:niv),ACCION[niv],false);
+  return trasFallo(()=>{if(!plan&&PLAN_OK[niv]){st.fase='plan';st.ocupada=false;pintaOps2(true);reloj(st.l.tPlan);st.vivo=true}else siguiente2()},1700)}
+ const p=st.p;fallo(null,{img:im(p.img),t:st.pt,s:'Sin responder (pausa)',b:p.ok?'Sí puede tenerlo':'No puede tenerlo',ex:conNombres(p.ex,st.c),ud:3,ap:'3.4'},true);
+ porque('Sin responder (pausa)',conNombres(p.ex,st.c),false);trasFallo(siguiente3,1600);
+}
+
+/* ---------- tutorial jugable (la primera vez que se entrena el nivel 1): una empresa sin reloj, con la explicación al lado ---------- */
+function tutorial(){
+ const E=empresasDe(cicloArte());st.tutoItems=[E.find(e=>e.id==='e12'),E.find(e=>e.id==='e55')];
+ empieza1(null);
+}
+function tutoDice1(){
+ const falta=FILAS.find(f=>!(f.k in st.resp));if(!falta)return;
+ const txt={del:'Mira cuántas personas tiene y <b>toca sus delegados de prevención</b>. Hasta 30, uno: el de personal.',
+  com:'Ahora, <b>¿lleva comité de seguridad y salud?</b> Solo desde 50 personas.',plan:'Por último, <b>¿vale su plan?</b> Sin obligación de servicio propio, puede concertarla con uno ajeno.'}[falta.k];
+ const e=st.e;setTimeout(()=>{if(st.tuto&&!st.pausa&&st.e===e&&!(falta.k in st.resp))porque('Así se juega',txt,true,99999,topFila(falta.k))},Object.keys(st.resp).length?1100:300);
+}
+function tutoSigue(fn){
+ setTimeout(()=>{const d=$('#porque');if(!d||!st.tuto)return fn();const b=document.createElement('button');b.type='button';b.className='pl v seguir';b.textContent='Continuar ▶';
+  b.onclick=e=>{e.stopPropagation();fn();setTimeout(()=>{if(!st.fin)porque('Ahora, de verdad','El aro de colores es tu tiempo. ¡A por la siguiente!',true,2200,136)},500)};d.appendChild(b);b.focus({preventScroll:true})},600);
+}
+function quitaPorque(){const d=$('#porque');if(d)d.remove()}
+function tutoFin(){
+ st.fin=true;ls.set(TUTO,'1');
+ const m=$('#marco');if(!m)return;const t=document.createElement('div');t.className='tarjeta';t.innerHTML=`<div class="ficha"><div class="eti">Ya sabes jugar</div><div id="narraT"></div><div class="btns"><button class="btn p" id="tA">▶ Entrenar el nivel 1</button><button class="btn s" id="tM">Volver al menú</button></div></div>`;m.appendChild(t);
+ narra($('#narraT'),'¡Listo! Mira bien la plantilla, los centros y el anexo I: ahí está la clave de cada empresa. Y con racha, cada acierto vale el doble.','bien','',true);
+ $('#tA').onclick=()=>{st.tutoItems=null;presentaNivel(1)};$('#tM').onclick=()=>{st.tutoItems=null;portada()};$('#tA').focus({preventScroll:true});
+}
+
+/* ===== Teclado, pausa, giro y «atrás» (como en la nómina) ===== */
+function tecla(e){
+ if(e.key==='p'||e.key==='P'||e.key==='Escape'){e.preventDefault();if(!reanuda())pausaManual();return}
+ if(document.getElementById('velo')){if(e.key===' '){e.preventDefault();reanuda()}return}
+ if(st.alFallo){if(!e.repeat&&/^( |Enter)$/.test(e.key)){e.preventDefault();seguirFallo()}return}
+ if(e.target&&e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+ if(e.repeat||performance.now()-(st.tLlega||0)<120)return;   // la tecla dejada pulsada no decide a ciegas la siguiente
+ const k=e.key.toLowerCase();
+ if(st.n===1){if(/^[0-5]$/.test(k)){e.preventDefault();elige1('del',+k)}else if(k==='s'||k==='n'){e.preventDefault();elige1('com',k==='s'?0:1)}else if(k==='v'||k==='x'){e.preventDefault();elige1('plan',k==='v'?0:1)}}
+ else if(st.n===2){if(st.fase==='nivel'&&/^[1-5]$/.test(k)){e.preventDefault();elige2(+k-1)}else if(st.fase==='plan'&&/^[1-3]$/.test(k)){e.preventDefault();elige2b(+k-1)}}
+ else if(st.n===3){if(k==='arrowleft'||k==='a'){e.preventDefault();elige3(false)}else if(k==='arrowright'||k==='d'){e.preventDefault();elige3(true)}}
+}
+const jugando=()=>app.classList.contains('jugando')&&!!$('#marco');
+function oculta(e){if(!(document.hidden||e&&(e.type==='blur'||e.type==='pagehide'))||!jugando())return;if(!st.fin)pausa(true)}
+function pausaManual(){if(!jugando()||document.getElementById('velo')||st.fin)return;pausa(true)}
+function reanuda(){const v=document.getElementById('velo');if(!v)return false;v.remove();const f=st.alSeguir;st.alSeguir=null;if(f)f();return true}
+function pausa(si){
+ if(si){if(st.pausa)return;st.pausa=true;if(st.arr){st.arr=null;const x=$('#act');if(x)x.style.transform=''}enPausa();app.classList.add('pausado');document.getAnimations&&document.getAnimations().forEach(a=>{try{a.pause()}catch(x){}});menuPausa(()=>pausa(false))}
+ else{st.pausa=false;app.classList.remove('pausado');document.getAnimations&&document.getAnimations().forEach(a=>{try{a.play()}catch(x){}});const v=document.getElementById('velo');if(v)v.remove();st.alSeguir=null;st.t=performance.now();if(st.saltaAlSeguir)sinResponder()}
+}
+function menuPausa(alSeguir){
+ const m=$('#marco');if(!m)return;const of=st.oficial;
+ const d=document.createElement('div');d.id='velo';d.className='tarjeta tapa';
+ d.innerHTML=`<div class="ficha" role="dialog" aria-modal="true" aria-labelledby="veloT" style="text-align:center"><div class="eti" id="veloT">Pausa</div><div class="caso">El reloj está parado y el juego, tapado.${st.saltaAlSeguir?' Al seguir, lo que tenías a la vista contará como sin responder: solo la primera pausa de cada nivel es gratis.':st.sinRap?' Es tu pausa gratis: te espera igual, pero ya no suma rapidez.':''}</div>
+  <div class="btns" style="margin-top:6px"><button type="button" class="btn p" data-pausa="sigue">▶ Seguir</button><button type="button" class="btn s" data-pausa="sal">Salir al menú</button></div>
+  ${of?`<p class="libro" style="margin:10px 0 0">Si sales, el intento ${of.intento} de ${INTENTOS} cuenta como jugado y no contará para nota.</p>`:''}</div>`;
+ m.appendChild(d);st.alSeguir=alSeguir;
+ const b=d.querySelector('[data-pausa="sigue"]');b.onclick=reanuda;d.querySelector('[data-pausa="sal"]').onclick=salirPartida;b.focus({preventScroll:true});
+ d.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const bs=[...d.querySelectorAll('button')],i=bs.indexOf(document.activeElement);e.preventDefault();bs[(i+(e.shiftKey?-1:1)+bs.length)%bs.length].focus()});
+}
+async function salirPartida(){
+ const of=st.oficial;
+ if(of&&!(await dialogo('¿Seguro? El intento '+of.intento+' de '+INTENTOS+' ya está gastado y esta partida no contará para nota.',{si:'Sí, salir',no:'Seguir jugando'})))return;
+ if(of)OFI_VIVA=false;
+ st.fin=true;app.classList.remove('pausado');portada();
+}
+const MQ_GIRO=matchMedia('(orientation:landscape) and (max-height:500px) and (pointer:coarse)');
+{const f=()=>{if(MQ_GIRO.matches)pausaManual()};MQ_GIRO.addEventListener?MQ_GIRO.addEventListener('change',f):MQ_GIRO.addListener(f)}
+const PAUSA_JUEGO=()=>oculta({type:'blur'});
+function guardaAtras(){try{if(!history.state||!history.state.clinica)history.pushState({clinica:1},'')}catch(e){}}
+addEventListener('popstate',()=>{if(typeof OFI_VIVA!=='undefined'&&OFI_VIVA)return;if(jugando()){guardaAtras();oculta({type:'blur'})}});
+
+/* ===== Final de cada nivel ===== */
+function faltan(a,n){const e=EST[n],m=a>=e[1]?e[0]:a>=e[2]?e[1]:e[2],f=m-a;return `Te ${f===1?'faltó 1 acierto':'faltaron '+f+' aciertos'} para ${'★'.repeat(estrellas(m,n))}`}
+function cierreNivel(est,n){
+ const clave={1:'La clave: menos de 6 personas, sin delegados; hasta 49, uno; desde 50, comité. La asunción personal, solo hasta 10 (o 25 con un centro) y fuera del anexo I; más de 500, servicio propio.',
+  2:'La clave: la matriz cruza probabilidad y consecuencias. Moderado, en un plazo; importante, con urgencia si ya se trabaja; intolerable, se para.',
+  3:'La clave: los datos médicos, solo para la propia persona y el personal sanitario; la empresa, solo la aptitud y las medidas.'}[n];
+ return {3:'¡Impecable! Así se pone en regla la prevención. Nada se te ha escapado.',2:'Muy bien: casi todo en regla. Repasa lo que se te ha escapado y a por las tres estrellas.',
+  1:'Vas cogiendo el criterio, pero hay que mirar otra vez varias cosas. '+clave,0:'Hoy se nos ha torcido. Repasa la unidad y vuelve a intentarlo. '+clave}[est];
+}
+function final(est){
+ parar();app.classList.remove('jugando','pausado');
+ const l=st.l,antes=rec(st.n);guarda(st.n,st.pts);
+ if(est===3)confeti(['#004230','#ff5900','#fcd100','#2f8a5b'],70);
+ app.innerHTML=`<div class="final">
+  <div class="marca" id="finT" tabindex="-1">Nivel ${st.n} · ${l.titulo}</div>
+  <div class="estrellas" role="img" aria-label="${est} de 3 estrellas">${'★'.repeat(est)}${'☆'.repeat(3-est)}</div>
+  <div class="gran">${st.pts}</div><div>puntos · ${st.aciertos} de ${l.N} aciertos${st.n===3?` · ${st.vidas} de 3 candados`:''}</div>
+  ${est<3?`<div class="falta">${faltan(st.aciertos,st.n)}${st.maxR>1?` · Mejor racha: ${st.maxR}`:''}</div>`:''}
+  ${st.pts>antes?'<p style="color:var(--ok);font-weight:700">¡Nuevo récord!</p>':''}
+  ${hayElenco()?`<div class="escena-n" id="escenaF" style="--fondo:url(${fondoNivel(st.n)})"></div>`:''}
+  ${st.fallos.length?`<div class="fallos"><h2 class="serif" style="color:var(--verde);font-size:19px;margin:8px 0">Repasa</h2>${st.fallos.map(f=>`<div class="fallo"><img src="${f.img}" alt=""><div>${f.t}${f.s?` <small>· ${f.s}</small>`:''}<b>${f.b}</b><small>${f.ex} ${libro(f.ud,f.ap)}</small></div></div>`).join('')}</div>`:''}
+  ${st.oficial?bloqueOficial(est):''}
+  <div class="btns" ${st.oficial?'style="display:none"':''}><button class="btn p" id="otra">Jugar otra vez</button>${st.n<3?`<button class="btn s" id="sigui">Siguiente nivel</button>`:''}<button class="btn s" id="menu">Volver al menú</button></div>
+ </div>`;
+ narra($('#escenaF'),cierreNivel(est,st.n),est>=2?'bien':est===1?'piensa':'mal');
+ {const t=$('#finT');if(t)t.focus({preventScroll:true})}
+ if(st.oficial)return finOficial();
+ $('#otra').onclick=()=>presentaNivel(st.n);
+ $('#menu').onclick=portada;
+ if($('#sigui'))$('#sigui').onclick=()=>presentaNivel(st.n+1);
+}
+function confeti(cols,n){if(MOV_REDUCIDO)return;for(let k=0;k<n;k++){const c=document.createElement('i');c.className='confeti';c.style.left=Math.random()*100+'vw';c.style.background=cols[k%cols.length];c.style.animationDuration=(1.4+Math.random()*1.5)+'s';c.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}}
+/* la duración es el tiempo de juego (st.tj: sin pausas) */
+function registraNivel(est){
+ const o=st.oficial;if(!o||o.niveles[st.n-1])return;
+ o.est[st.n-1]=est;o.pts+=st.pts;
+ o.niveles[st.n-1]={p:st.pts,s:Math.round(st.tj),a:st.aciertos};
+ o.fallos=o.fallos.concat(st.fallos.map(f=>`N${st.n} ${f.t}${f.s?' ('+f.s+')':''}`));
+}
+function enviaOficial(o){
+ const antes=mejorDe(o.codigo);
+ return envia({codigo:o.codigo,intento:o.intento,ref:o.ref,fallos:o.fallos,est:o.est,niveles:o.niveles,puntos:o.pts,extra:extraDe(mediaEst(o.est))}).then(ok=>{
+  const mejor=ok==='rechazado'?antes:Math.max(antes,o.pts);
+  if(ok!=='rechazado'){ponMejor(o.codigo,mejor);if(!antes)ls.set('clinica_primer_envio',Date.now())}
+  return {ok,mejor};
+ });
+}
+function bloqueOficial(est){
+ const o=st.oficial;registraNivel(est);
+ if(st.n<3)return `<div class="aviso-of">Partida oficial · intento ${o.intento} de ${INTENTOS}</div><div class="btns"><button class="btn p" id="ofsig">Seguir al nivel ${st.n+1}</button></div>`;
+ const m=mediaEst(o.est);
+ return `<div class="aviso-of"><b>Partida oficial terminada · ${o.pts} puntos</b><br>Estrellas: ${o.est.map((e,i)=>'N'+(i+1)+' '+'★'.repeat(e)+'☆'.repeat(3-e)).join(' · ')}<br>Subida de nota (media de tus estrellas): <b>+${extraDe(m)}</b> en los criterios f), g) y h) del RA2 (cuenta tu mejor intento)<div id="envio">Enviando resultado…</div></div><div class="aviso-of" id="puesto">Consultando tu puesto en la clasificación…</div><div class="btns"><button class="btn p" id="ofmenu">Volver al menú</button></div>`;
+}
+function finOficial(){
+ const o=st.oficial;
+ if(st.n<3){$('#ofsig').onclick=()=>presentaNivel(st.n+1,o);return}
+ $('#ofmenu').onclick=portada;
+ (o.envio||(o.envio=enviaOficial(o))).then(({ok,mejor})=>{
+  const e=$('#envio');if(e)e.textContent=textoEnvio(ok);
+  if(mejor)puesto(o.codigo,mejor,recien()).then(r=>{const d=$('#puesto');if(d)d.innerHTML=textoPuesto(r,mejor)});
+  else{const d=$('#puesto');if(d)d.textContent=''}
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',portada,{once:true});else portada();
+</script>
+<style>
+/* 24-11-2026 (José, jugando): arriba a la derecha y sin flotar, para no tapar el contenido al bajar */
+#pcomp{position:absolute;right:14px;top:14px;z-index:20;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 16px;min-height:44px;font:700 14px "Helvetica Neue",Arial,sans-serif;
+ background:rgba(0,66,48,.92);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;display:none}
+</style>
+<button id="pcomp" type="button">⛶ Pantalla completa</button>
+<script>
+/* Tabletas y ordenadores: igual que en los otros juegos. Mientras se juega (.juego) no se escala: el escenario ya llena la pantalla. */
+(function(){
+ const app=document.getElementById('app'),btn=document.getElementById('pcomp');
+ let midiendo=false;
+ /* 25-11-2026 (José: «dentro de la franja oscura de arriba»; «todos los juegos deben quedar igual»): el botón va dentro de la
+    cabecera de la portada, a la derecha y a la altura de la línea «IPE I · Unidad…» (.hm), en los ocho juegos */
+ function colocaBtn(){
+  const hm=app.querySelector('.portada .hm, .hm'),cab=hm&&(hm.closest('.heroe')||hm.parentElement);
+  if(!hm||!cab||btn.style.display==='none'){btn.style.top='';btn.style.right='';return}
+  const r=hm.getBoundingClientRect(),c=cab.getBoundingClientRect(),banda=r.top-c.top<4&&r.height<64;   // Señales: la línea es una franja propia
+  btn.style.minHeight=banda?Math.max(30,Math.round(r.height-10))+'px':'';btn.style.padding=banda?'4px 14px':'';
+  const h=btn.offsetHeight||44,top=(banda?r.top+(r.height-h)/2:Math.max(c.top+8,r.top+(r.height-h)/2))+scrollY;
+  btn.style.top=Math.round(top)+'px';btn.style.right=Math.max(8,Math.round(innerWidth-c.right+14))+'px';
+ }
+ function ajusta(){
+  if(midiendo)return;midiendo=true;
+  const fija=app.querySelector('.juego');
+  btn.style.visibility=fija?'hidden':'';
+  if(innerWidth<700||fija){app.style.zoom='';app.style.minHeight='';app.style.maxWidth='';midiendo=false;requestAnimationFrame(colocaBtn);return}
+  app.style.zoom='1';app.style.minHeight='0';app.style.maxWidth='';
+  const alto=()=>{const t=app.getBoundingClientRect().top;return Math.max(...[...app.children].map(c=>c.getBoundingClientRect().bottom))-t+16};
+  const H=innerHeight-8,zw=innerWidth/540,zMin=innerWidth>=1000?1.35:1.15;
+  let z=H/alto();
+  if(z>=zw){z=zw}
+  else if(z<1){z=zMin;app.style.maxWidth=Math.floor(innerWidth/z)+'px'}
+  else{
+   for(let k=0;k<3;k++){app.style.maxWidth=Math.floor(innerWidth/z)+'px';z=Math.min(2.4,H/alto())}
+   z=Math.max(1,z);app.style.maxWidth=Math.floor(innerWidth/z)+'px';
+  }
+  app.style.zoom=Math.max(1,Math.min(z,2.4)).toFixed(3);
+  midiendo=false;requestAnimationFrame(colocaBtn);
+ }
+ new MutationObserver(()=>requestAnimationFrame(ajusta)).observe(app,{childList:true});
+ addEventListener('resize',ajusta);ajusta();
+ const fs=document.documentElement;
+ function boton(){
+  const puede=(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&innerWidth>=700;
+  btn.style.display=puede&&!(document.fullscreenElement||document.webkitFullscreenElement)?'block':'none';colocaBtn();
+ }
+ const pide=()=>{try{const r=(fs.requestFullscreen||fs.webkitRequestFullscreen).call(fs);if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+ btn.onclick=()=>{salio=false;pide()};
+ let salio=false;
+ function auto(e){
+  if(e&&e.target&&e.target.closest&&e.target.closest('#pcomp'))return;
+  if(salio||innerWidth<700||!(document.fullscreenEnabled||document.webkitFullscreenEnabled))return;
+  if(document.fullscreenElement||document.webkitFullscreenElement)return;
+  pide();
+ }
+ document.addEventListener('click',auto,true);document.addEventListener('touchend',auto,true);
+ const sale=()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement))salio=true};
+ document.addEventListener('fullscreenchange',sale);document.addEventListener('webkitfullscreenchange',sale);
+ document.addEventListener('fullscreenchange',()=>{boton();setTimeout(ajusta,150)});
+ document.addEventListener('webkitfullscreenchange',()=>{boton();setTimeout(ajusta,150)});
+ addEventListener('resize',boton);boton();
+})();
+</script>
+<script>
+/* Generado por herramientas/juegos_paginas.py: no tocar a mano. */
+const PAGINAS={"UD1": {"HIG": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "IFC": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "ITE": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "STI": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}}, "UD2": {"HIG": {"2.2.3": 10}, "IFC": {"2.2.3": 9}, "ITE": {"2.2.3": 9}, "STI": {"2.2.3": 9}}, "UD4": {"HIG": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 9, "PLS": 12}, "IFC": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 8, "PLS": 11}, "ITE": {"4.1": 4, "4.1.2": 5, "4.1.3": 7, "4.2": 9, "4.2.1": 9, "PLS": 12}, "STI": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 8, "PLS": 11}}};
+const ELENCO_GESTOS=["elenco_prota_HIG_bien.jpg"];
+/* ===== Universo plastilina: el reparto común de los juegos (arte, 17-11-2026) =====
+   Los mismos personajes de «Mi primer día» en todos los juegos: por ciclo, una persona protagonista recién titulada y su
+   compañero o compañera de ciclo (ver la ficha del libro, más abajo). Sus imágenes (plastilina, José) van junto a cada juego: elenco_prota_XXX.jpg,
+   elenco_vet_XXX.jpg y elenco_puesto_XXX.jpg (su puesto de trabajo). comun_montar.py mete este archivo y copia las imágenes.
+
+   cicloJugador()                      ciclo del código de lista (o el elegido para entrenar, o uno fijo por dispositivo)
+   personaje(ciclo, 'prota'|'vet')     {nombre, ella, cara, puesto, sector, empresa, visita}
+   fondoPuesto(ciclo)                  url de la escena de su puesto de trabajo
+   presenta(contenedor, {quien, texto, animo, ciclo})   cara + nombre + bocadillo; animo: 'neutro' | 'bien' | 'mal' | 'piensa'
+   reacciona(contenedor, animo, texto)                    cambia gesto y texto del presentador que ya está pintado */
+
+/* FICHA DEL LIBRO (libro/ipe1/ud01_casos.py, PERSONAJES; José, 17-11-2026: «la Alba que elegimos definitivamente en los
+   libros»). Por ciclo, dos personas que ACABAN DE TERMINAR el mismo ciclo y empiezan su primer empleo, cada una en una
+   empresa distinta: la protagonista (19-20 años, primer empleo en la empresa de su formación en empresa) y su compañero o
+   compañera de ciclo (23 años, primer trabajo estable). No hay «veteranos»: se ayudan entre iguales. Las caras salen de las
+   portadas del libro (recursos/libro/img/portada_ud01_XXX.jpg). La clave «vet» se mantiene por compatibilidad: es la
+   persona compañera.
+   vetVisita (José, 17-11-2026, opción B): por qué la persona compañera está ese día en el trabajo de la protagonista
+   (Auxilios y Evacuación), con «para…» y sin posesivos, para que valga en primera y en tercera persona. */
+const ELENCO = {
+  HIG: { prota: 'Alba', ella: true, edad: 20, de: 'Triana', puesto: 'higienista', lugar: 'la clínica dental de Triana',
+         vet: 'Samuel', vetElla: false, vetEdad: 23, vetDe: 'Sevilla', vetPuesto: 'higienista', vetLugar: 'el centro de salud',
+         vetVisita: 'para preparar una campaña de salud bucodental con el centro de salud',
+         sector: 'la clínica dental' },
+  IFC: { prota: 'Rafa', ella: false, edad: 20, de: 'Dos Hermanas', puesto: 'técnico de climatización', lugar: 'los hoteles que mantiene',
+         vet: 'Curro', vetElla: false, vetEdad: 23, vetDe: 'el Cerro del Águila', vetPuesto: 'técnico de climatización', vetLugar: 'la empresa instaladora',
+         vetVisita: 'para cambiar una enfriadora de la sala de máquinas',
+         sector: 'la sala de máquinas' },
+  ITE: { prota: 'Claudia', ella: true, edad: 19, de: 'Alcalá de Guadaíra', puesto: 'instaladora de telecomunicaciones', lugar: 'los hoteles y oficinas donde instala',
+         vet: 'Marcos', vetElla: false, vetEdad: 23, vetDe: 'Bellavista', vetPuesto: 'instalador de telecomunicaciones', vetLugar: 'las azoteas donde instala antenas',
+         vetVisita: 'para instalar la nueva antena del edificio',
+         sector: 'la azotea' },
+  STI: { prota: 'Fran', ella: false, edad: 20, de: 'Mairena del Aljarafe', puesto: 'técnico de sistemas', lugar: 'el centro de datos del aeropuerto',
+         vet: 'Alma', vetElla: true, vetEdad: 23, vetDe: 'la Macarena', vetPuesto: 'técnica de sistemas', vetLugar: 'las empresas clientes',
+         vetVisita: 'para montar la red de una empresa cliente de la terminal',
+         sector: 'el centro de datos' }
+};
+
+function cicloJugador() {
+  try {
+    const m = /^[12]([A-Z]{2,5})-/.exec((localStorage.getItem('ipe_codigo') || '').toUpperCase());
+    if (m && ELENCO[m[1]]) return m[1];
+    const e = localStorage.getItem('ipe_ciclo_elegido');
+    if (e && ELENCO[e]) return e;
+    let f = localStorage.getItem('ipe_ciclo_dispositivo');
+    if (!f || !ELENCO[f]) { f = Object.keys(ELENCO)[Math.floor(Math.random() * 4)]; localStorage.setItem('ipe_ciclo_dispositivo', f) }
+    return f;
+  } catch (e) { return 'HIG' }
+}
+
+/* Caras con gesto (elenco_prota_HIG_bien.jpg, _mal, _piensa…): comun_montar.py escribe en ELENCO_GESTOS las que existen.
+   Sin el archivo, se usa la cara de siempre y el gesto lo pone el aro de color. */
+const gestoDe = (cara, animo) => { const g = cara.replace(/\.jpg$/, '_' + animo + '.jpg');
+  return typeof ELENCO_GESTOS !== 'undefined' && ELENCO_GESTOS.indexOf(g) >= 0 ? g : cara };
+
+function personaje(ciclo, quien) {
+  const c = ELENCO[ciclo] || ELENCO.HIG, k = ELENCO[ciclo] ? ciclo : 'HIG', vet = quien === 'vet';
+  return { nombre: vet ? c.vet : c.prota, ella: vet ? c.vetElla : c.ella, cara: `elenco_${vet ? 'vet' : 'prota'}_${k}.jpg`,
+    edad: vet ? c.vetEdad : c.edad, de: vet ? c.vetDe : c.de, puesto: vet ? c.vetPuesto : c.puesto,
+    lugar: vet ? c.vetLugar : c.lugar, empresa: vet ? c.vetLugar : c.lugar, sector: c.sector, visita: vet ? c.vetVisita : '' };
+}
+
+const fondoPuesto = ciclo => `elenco_puesto_${ELENCO[ciclo] ? ciclo : 'HIG'}.jpg`;
+
+function presenta(cont, op) {
+  if (!cont) return null;
+  op = op || {};
+  const p = personaje(op.ciclo || cicloJugador(), op.quien || 'prota');
+  const el = document.createElement('div');
+  el.className = 'pres pres-' + (op.animo || 'neutro') + (op.compacto ? ' pres-compacto' : '');
+  el.dataset.cara = p.cara;
+  el.innerHTML = `<div class="pres-cara"><img src="${gestoDe(p.cara, op.animo || 'neutro')}" alt="" draggable="false"></div>
+    <div class="pres-globo" role="status" aria-live="polite"><b>${p.nombre}</b><span class="pres-txt"></span></div>`;
+  el.querySelector('.pres-txt').textContent = op.texto || '';
+  cont.innerHTML = ''; cont.appendChild(el);
+  return el;
+}
+
+function reacciona(cont, animo, texto) {
+  const el = cont && (cont.classList && cont.classList.contains('pres') ? cont : cont.querySelector('.pres'));
+  if (!el) return;
+  el.classList.remove('pres-neutro', 'pres-bien', 'pres-mal', 'pres-piensa');
+  void el.offsetWidth;
+  el.classList.add('pres-' + (animo || 'neutro'));
+  const img = el.querySelector('.pres-cara img');
+  if (img && el.dataset.cara) img.src = gestoDe(el.dataset.cara, animo || 'neutro');
+  if (texto != null) el.querySelector('.pres-txt').textContent = texto;
+}
+
+(function () {
+  const css = document.createElement('style');
+  css.textContent = `
+.pres{display:flex;align-items:flex-end;gap:10px;text-align:left}
+.pres-cara{flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;background:#e9e2d6;
+ box-shadow:inset 0 -3px 6px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.25);border:3px solid #fff;transform-origin:50% 90%}
+.pres-cara img{width:100%;height:100%;object-fit:cover;display:block}
+.pres-globo{position:relative;flex:1;min-width:0;background:#fffaf0;color:#1d2a30;border-radius:16px;padding:9px 12px;
+ font:15px/1.4 "Helvetica Neue",Arial,sans-serif;box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.18)}
+.pres-globo:before{content:"";position:absolute;left:-7px;bottom:14px;border:8px solid transparent;border-right-color:#fffaf0;border-left:0}
+.pres-globo b{display:block;font:800 14px Aleo,Georgia,serif;color:#004230;margin-bottom:1px}
+.pres-compacto .pres-cara{width:48px;height:48px;border-width:2px}
+.pres-compacto .pres-globo{font-size:14px;padding:7px 10px}
+.pres-bien .pres-cara{box-shadow:0 0 0 3px #2fd47a,0 4px 10px rgba(0,0,0,.25)}
+.pres-mal .pres-cara{box-shadow:0 0 0 3px #c24400,0 4px 10px rgba(0,0,0,.25);filter:saturate(.85)}
+.pres-piensa .pres-cara{box-shadow:0 0 0 3px #fcd100,0 4px 10px rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:no-preference){
+ .pres-cara{animation:presRespira 3.2s ease-in-out infinite}
+ .pres-bien .pres-cara{animation:presSalta .55s cubic-bezier(.3,1.6,.5,1) 1,presRespira 3.2s ease-in-out .55s infinite}
+ .pres-mal .pres-cara{animation:presNo .5s ease-in-out 1,presRespira 3.2s ease-in-out .5s infinite}
+ .pres-piensa .pres-cara{animation:presPiensa 1.6s ease-in-out infinite}
+ .pres-globo{animation:presGlobo .28s ease-out}
+}
+@keyframes presRespira{0%,100%{transform:scale(1)}50%{transform:scale(1.025) translateY(-1px)}}
+@keyframes presSalta{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-10px) scale(1.06,.95)}70%{transform:translateY(0) scale(.97,1.04)}100%{transform:none}}
+@keyframes presNo{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+@keyframes presPiensa{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(-1px)}}
+@keyframes presGlobo{from{transform:translateY(6px) scale(.97)}to{transform:none}}   /* sin opacidad: si el navegador congela la animación, el texto se sigue viendo */`;
+  document.head.appendChild(css);
+})();
+/* ===== Común a los tres juegos (José, 9-11-2026): libro, sonido sí/no, accesibilidad e instalable =====
+   Lo meten los montar_*.py antes de </body>, junto con PAGINAS (paginas_libro.js). */
+
+/* «Repasa» con la página del libro de tu ciclo (sale del código de lista; sin código, solo el apartado). */
+function libro(ud, ap, txt) {
+  let c = '';
+  try { c = (/^[12]([A-Z]{2,5})-/.exec((localStorage.getItem('ipe_codigo') || '').toUpperCase()) || [])[1] || '' } catch (e) {}
+  const p = (((typeof PAGINAS !== 'undefined' && PAGINAS['UD' + ud]) || {})[c] || {})[ap];
+  return `📖 En el libro: UD ${ud}, apartado ${txt || ap}${p ? `, página ${p}` : ''}`;
+}
+
+/* Diálogo propio (fase 2, 17-11-2026): sustituye a alert y confirm del navegador, que en el móvil parecen un error y no
+   llevan los colores del centro. dialogo(texto) avisa; dialogo(texto, {si, no}) pregunta y devuelve true o false. */
+function dialogo(txt, op) {
+  return new Promise(res => {
+    const antes = document.activeElement;
+    const fondo = document.createElement('div'); fondo.className = 'dlg-fondo';
+    const caja = document.createElement('div'); caja.className = 'dlg';
+    caja.setAttribute('role', op ? 'alertdialog' : 'dialog'); caja.setAttribute('aria-modal', 'true');
+    const p = document.createElement('p'); p.id = 'dlg-txt'; p.textContent = txt; caja.setAttribute('aria-describedby', 'dlg-txt');
+    const bs = document.createElement('div'); bs.className = 'dlg-btns';
+    const boton = (texto, clase, v) => { const b = document.createElement('button'); b.type = 'button'; b.className = clase; b.textContent = texto; b.onclick = e => { e.stopPropagation(); fin(v) }; bs.appendChild(b); return b };
+    const tecla = e => {
+      e.stopPropagation();                                   // el juego no se entera de las teclas mientras está abierto
+      if (e.key === 'Escape') { e.preventDefault(); fin(!op) }
+      else if (e.key === 'Tab') { const l = [...bs.children], i = l.indexOf(document.activeElement); e.preventDefault(); l[(i + (e.shiftKey ? l.length - 1 : 1)) % l.length].focus() }
+    };
+    const fin = v => { document.removeEventListener('keydown', tecla, true); fondo.remove(); try { antes && antes.focus && antes.focus({ preventScroll: true }) } catch (e) {} res(v) };
+    if (op) boton(op.no || 'No', 'no', false);
+    const si = boton(op ? (op.si || 'Sí') : 'Entendido', 'si', true);
+    caja.append(p, bs); fondo.appendChild(caja);
+    ['pointerdown', 'touchstart', 'mousedown', 'click'].forEach(ev => fondo.addEventListener(ev, e => e.stopPropagation()));
+    document.addEventListener('keydown', tecla, true);
+    document.body.appendChild(fondo); si.focus({ preventScroll: true });
+  });
+}
+
+/* ===== Sonido y respuesta física comunes (fase 5, 17-11-2026) =====
+   Todo sintetizado con WebAudio (sin archivos). Un solo contexto: el «actx» del juego si lo declara (let actx=null) y,
+   si no, uno propio. Pasa por un volumen general y un compresor para que nada sature. Respeta «Sin sonido» (SILENCIO),
+   que también quita la vibración. Se desbloquea con el primer toque (iOS).
+   sfx('toque'|'acierto'|'fallo'|'tic'|'golpe'|'rompe'|'premio'|'fanfarria'|'alarma'|'barrido'|'paso', n) · vibrar(ms o patrón)
+   sacudir(elemento, px) · parada(ms) → promesa (pausa de impacto; el juego decide qué congela) */
+const AUDIO = { ctx: null, maestro: null, ruido: null };
+function audio() {
+  try {
+    let c = typeof actx !== 'undefined' ? actx : AUDIO.ctx;
+    if (!c) { c = new (window.AudioContext || window.webkitAudioContext)(); if (typeof actx !== 'undefined') actx = c; }
+    AUDIO.ctx = c;
+    if (!AUDIO.maestro || AUDIO.maestro.context !== c) {
+      const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+      AUDIO.maestro = c.createGain(); AUDIO.maestro.gain.value = .8; AUDIO.maestro.connect(comp).connect(c.destination);
+      const b = c.createBuffer(1, c.sampleRate * .5, c.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      AUDIO.ruido = b;
+    }
+    if (c.state === 'suspended' && !window.SILENCIO) c.resume();
+    return c;
+  } catch (e) { return null }
+}
+function nota(f, dur, tipo = 'sine', vol = .2, d = 0, hasta = 0) {
+  const c = audio(); if (!c || window.SILENCIO) return;
+  const t0 = c.currentTime + d, o = c.createOscillator(), g = c.createGain();
+  o.type = tipo; o.frequency.setValueAtTime(f, t0); if (hasta) o.frequency.exponentialRampToValueAtTime(hasta, t0 + dur);
+  g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .012); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+  o.connect(g).connect(AUDIO.maestro); o.start(t0); o.stop(t0 + dur + .03);
+}
+function ruido(dur, vol = .2, filtro = 1200, d = 0, q = 1) {
+  const c = audio(); if (!c || window.SILENCIO) return;
+  const t0 = c.currentTime + d, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = AUDIO.ruido; f.type = 'bandpass'; f.frequency.value = filtro; f.Q.value = q;
+  g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+  s.connect(f).connect(g).connect(AUDIO.maestro); s.start(t0); s.stop(t0 + dur + .02);
+}
+const PENTA = [0, 2, 4, 7, 9];
+const escala = n => 523.25 * Math.pow(2, (PENTA[n % 5] + 12 * Math.floor(n / 5)) / 12);   // do pentatónico que sube con n
+function sfx(nombre, n = 0) {
+  switch (nombre) {
+    case 'toque': nota(1400, .035, 'triangle', .12); break;
+    case 'paso': nota(320 + n * 6, .03, 'sine', .05); break;
+    case 'tic': nota(1000, .03, 'square', .07); break;
+    case 'acierto': { const b = escala(Math.min(n, 9)); nota(b, .12, 'triangle', .22); nota(b * 1.5, .16, 'triangle', .2, .07); break }
+    case 'fallo': nota(220, .16, 'square', .14); nota(155, .2, 'square', .14, .12); break;
+    case 'golpe': nota(160, .09, 'sine', .3, 0, 60); ruido(.05, .12, 900); break;
+    case 'rompe': ruido(.09, .22, 1800 + Math.min(n, 12) * 180, 0, 2); nota(escala(Math.min(n, 12)), .07, 'triangle', .1); break;
+    case 'premio': [0, 2, 4].forEach((k, i) => nota(escala(k + 5), .14, 'sine', .18, i * .07)); break;
+    case 'fanfarria': [523, 659, 784, 1047].forEach((f, i) => nota(f, .22, 'triangle', .2, i * .11)); break;
+    case 'alarma': nota(880, .12, 'square', .1); nota(880, .12, 'square', .1, .2); break;
+    case 'barrido': ruido(.25, .08, 600, 0, .7); break;
+  }
+}
+function vibrar(p) { try { if (!window.SILENCIO && navigator.vibrate) navigator.vibrate(p) } catch (e) {} }
+const MOV_REDUCIDO = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches } catch (e) { return false } })();
+function sacudir(el, px = 6) {
+  if (!el || MOV_REDUCIDO || !el.animate) return;
+  el.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${-px}px,${px / 2}px)` }, { transform: `translate(${px}px,${-px / 2}px)` }, { transform: `translate(${-px / 2}px,0)` }, { transform: 'translate(0,0)' }], { duration: 220, easing: 'ease-out' });
+}
+const parada = ms => new Promise(r => setTimeout(r, MOV_REDUCIDO ? 0 : ms));
+['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (!window.SILENCIO) audio() }, { capture: true, passive: true }));
+
+/* Movimiento reducido (fase 2): si el sistema lo pide, también las animaciones hechas con JavaScript duran un instante. */
+try {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate) {
+    const anima = Element.prototype.animate;
+    Element.prototype.animate = function (k, o) { o = typeof o === 'number' ? 1 : Object.assign({}, o || {}, { duration: 1, iterations: 1 }); return anima.call(this, k, o) };
+  }
+} catch (e) {}
+
+(function () {
+  const L = {
+    get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v } catch (e) { return d } },
+    set: (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} }
+  };
+  const app = document.getElementById('app');
+  const css = document.createElement('style');
+  css.textContent = `
+.libro{display:block;margin-top:5px;color:#004230;font-weight:700;font-size:13px}
+p.libro{margin:0 0 8px}
+.opcs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 4px}
+html,body{overscroll-behavior:none}   /* 18-11-2026: tirar hacia abajo no recarga la página (se perdía la partida) */
+.opc{min-height:44px;border:0;border-radius:999px;padding:10px 16px;font:700 14px "Helvetica Neue",Arial,sans-serif;background:#004230;color:#fff;cursor:pointer}
+.opc[aria-pressed="false"]{background:#5b6b70}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #fcd100;outline-offset:2px}
+.op.ok::after{content:"✓";margin-left:auto;font-size:20px;font-weight:900}
+.op.mal::after{content:"✗";margin-left:auto;font-size:20px;font-weight:900}
+@media (prefers-reduced-motion:reduce){.confeti{display:none}.sacude{animation:none}*{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+button,a,input,.op,.resp{touch-action:manipulation}
+.dlg-fondo{position:fixed;inset:0;z-index:1000;background:rgba(0,30,22,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.dlg{background:#fff;color:#1d2a30;border-radius:18px;max-width:420px;width:100%;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35);font:16px/1.5 "Helvetica Neue",Arial,sans-serif;text-align:left}
+.dlg p{white-space:pre-line;margin:0 0 18px}
+.dlg-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.dlg button{border:0;border-radius:12px;padding:12px 18px;min-height:44px;font:700 16px Aleo,Georgia,serif;cursor:pointer;background:#004230;color:#fff}
+.dlg button.no{background:#e3efe9;color:#004230}
+/* portada común de la colección (fase 2): la tarjeta oscura de Serpiente, Auxilios y Aventura, para todos */
+:where(.heroe){position:relative;border-radius:24px;padding:22px 18px 18px;text-align:left;color:#fff;overflow:hidden;background:radial-gradient(circle at 85% 10%,var(--brillo,rgba(252,209,0,.28)),transparent 45%),linear-gradient(160deg,#0b5a40,#062a1f 70%);box-shadow:0 14px 30px rgba(0,66,48,.35)}
+:where(.heroe) .hm{font:700 12px "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a8e6cc}
+:where(.heroe) h1{color:#fff;font-size:40px;line-height:1;margin:8px 0 4px}
+:where(.heroe h1) span{color:#fcd100}
+:where(.heroe) p{color:#d8efe6;font-size:14.5px;line-height:1.45;margin:6px 0 10px}
+:where(.heroe) .chips{display:flex;flex-wrap:wrap;gap:6px}
+:where(.heroe .chips) span{font:700 12px "Helvetica Neue",Arial,sans-serif;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 10px;color:#fff}`;
+  document.head.appendChild(css);
+
+  /* Botones de opciones: al final de la portada, para no tapar nada mientras se juega. */
+  const caja = document.createElement('div');
+  caja.className = 'opcs';
+  /* lee (opcional): de dónde sale el estado real. 18-11-2026: el sonido también se cambia desde el marcador de los juegos; al
+     volver a la portada, el botón se repinta con el estado real (antes enseñaba el antiguo y el primer toque no hacía nada) */
+  function boton(texto, activo, alCambiar, lee) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opc';
+    const pinta = v => { b.setAttribute('aria-pressed', v ? 'true' : 'false'); b.textContent = texto(v) };
+    let v = activo; pinta(v);
+    b.sync = () => { if (lee) { v = lee(); pinta(v) } };
+    b.onclick = e => { e.stopPropagation(); b.sync(); v = !v; pinta(v); alCambiar(v) };
+    caja.appendChild(b);
+    return b;
+  }
+  const muestra = () => { const p = app && app.querySelector('.portada'); [...caja.children].forEach(b => b.sync && b.sync()); if (p && caja.children.length && caja.parentNode !== p) p.appendChild(caja) };
+  if (app) new MutationObserver(muestra).observe(app, { childList: true });
+
+  /* Sonido sí/no: en todos los juegos desde la fase 5 (también quita la vibración). */
+  {
+    const aplica = () => {
+      try {
+        const c = typeof actx !== 'undefined' && actx ? actx : AUDIO.ctx;
+        if (window.SILENCIO) { if (c) c.suspend(); try { window.speechSynthesis && speechSynthesis.cancel() } catch (e) {} }
+        else if (c && c.state === 'suspended') c.resume();
+      } catch (e) {}
+    };
+    window.SILENCIO = L.get('ipe_silencio', '0') === '1';
+    boton(v => v ? '🔊 Sonido y vibración' : '🔇 Sin sonido ni vibración', !window.SILENCIO, v => { window.SILENCIO = !v; L.set('ipe_silencio', v ? '0' : '1'); aplica() }, () => !window.SILENCIO);
+    aplica();
+    /* si el juego crea el sonido después, se vuelve a silenciar */
+    document.addEventListener('click', () => setTimeout(aplica, 0), true);
+    document.addEventListener('touchend', () => setTimeout(aplica, 0), true);
+  }
+
+  /* Ayuda de colores para daltonismo (solo señales: escribe el color de la señal en el nivel 1). */
+  if (typeof GIRO !== 'undefined') {
+    window.AYUDA_COLOR = L.get('ipe_ayuda_color', '0') === '1';
+    boton(v => v ? '👁 Ayuda de colores: sí' : '👁 Ayuda de colores: no', window.AYUDA_COLOR,
+      v => { window.AYUDA_COLOR = v; L.set('ipe_ayuda_color', v ? '1' : '0') });
+  }
+  muestra();
+
+  /* Instalable (solo en línea desde el 9-11-2026: sw.js no guarda copias, siempre carga de internet). */
+  if ('serviceWorker' in navigator && location.protocol === 'https:')
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+/* 16-12-2026 (José: «debe aparecer siempre el RA y el o los criterios asociados a cada juego»). En la portada de cada juego:
+   una etiqueta de plastilina «RA2 · Criterio i)» bajo la línea «IPE I · Unidad…» y, encima del recuadro de la partida oficial,
+   el desplegable «Qué evalúa este juego» con el texto oficial del RA y de sus criterios (RD 659/2023, anexo V; el enunciado del
+   RA2, modificado por el RD 658/2024). El juego se reconoce por el nombre del archivo; la relación juego → criterio es la de la
+   hoja «Juegos» de los Excel de calificaciones. Se vuelve a poner sola cada vez que el juego repinta la portada. */
+(function(){
+ const JUEGOS={serpiente:{ra:2,ce:['a']},muro:{ra:2,ce:['b']},senales:{ra:2,ce:['c']},evacuacion:{ra:2,ce:['d']},
+  clinica:{ra:2,ce:['f','g','h']},rueda:{ra:2,ce:['f','g','h']},auxilios:{ra:2,ce:['i']},
+  aventura:{ra:3,ce:['a']},carril:{ra:3,ce:['b']},nomina:{ra:3,ce:['d']},red:{ra:3,ce:['f','g']}};
+ const RA={
+  2:'Adquiere las competencias necesarias para el desempeño de las funciones de nivel básico en Prevención de Riesgos Laborales.',
+  3:'Analiza sus condiciones laborales como persona trabajadora por cuenta ajena identificándolas en los principales tipos de cambios y vicisitudes relevantes que se pueden presentar en la relación laboral en la normativa laboral y especialmente en el convenio colectivo del sector.'};
+ const CE={2:{
+   a:'Se ha valorado la importancia de la cultura preventiva en todos los ámbitos actividades de la empresa u organismo equiparado relacionado las condiciones laborales con la salud de la persona trabajadora identificando y clasificando los factores de riesgo en la actividad y los daños derivados de los mismos, especialmente las situaciones de riesgo más habituales en los entornos de trabajo del sector profesional relacionado con el título.',
+   b:'Se han clasificado y descrito los tipos de daños profesionales, con especial referencia a accidentes de trabajo y enfermedades profesionales, relacionados con el perfil profesional del título.',
+   c:'Se ha determinado la evaluación de riesgos en la empresa u organismo equiparado y definido las técnicas de prevención y de protección que deben aplicarse para evitar los daños en su origen y minimizar sus consecuencias.',
+   d:'Se han analizado los protocolos de actuación en caso de emergencia.',
+   f:'Se han clasificado las distintas formas de gestión de la prevención en la empresa u organismo equiparado, en función de los distintos criterios establecidos en la normativa sobre prevención de riesgos laborales y determinado las formas de representación de las personas trabajadoras en la empresa u organismo equiparado en materia de prevención de riesgos.',
+   g:'Se ha valorado la importancia de la existencia de un plan preventivo en la empresa u organismo equiparado que incluya la secuenciación de actuaciones a realizar en caso de emergencia y reflexionado sobre el contenido del mismo.',
+   h:'Se han determinado los requisitos y condiciones para la vigilancia de la salud de la persona trabajadora y su importancia como medida de prevención.',
+   i:'Se han identificado las técnicas básicas de primeros auxilios que han de ser aplicadas en el lugar del accidente ante distintos tipos de daños y la composición y uso del botiquín.'},
+  3:{
+   a:'Se han analizado los derechos y obligaciones derivados de la relación laboral, así como las condiciones de trabajo pactadas en un convenio colectivo aplicable al sector profesional relacionado con el título.',
+   b:'Se han comparado las principales modalidades de contratación, localizando los diferentes modelos en las fuentes oficiales.',
+   d:'Se han identificado los diferentes componentes del recibo de salario.',
+   f:'Se ha valorado el papel de la Seguridad Social como pilar esencial para la mejora de la calidad de vida de los ciudadanos.',
+   g:'Se han analizado las principales prestaciones derivadas de la suspensión y extinción de la relación laboral.'}};
+ const id=(location.pathname.split('/').pop()||'').replace(/(_plantilla)?\.html?$/,'');
+ const J=JUEGOS[id];if(!J)return;
+ const letras=l=>l.length===1?l[0]+')':l.slice(0,-1).map(x=>x+')').join(', ')+' y '+l[l.length-1]+')';
+ const etiqueta=`RA${J.ra} · ${J.ce.length>1?'Criterios':'Criterio'} ${letras(J.ce)}`;
+ window.EVALUA_TXT=`${J.ce.length>1?'los criterios':'el criterio'} ${letras(J.ce)} del RA${J.ra}`;   // para los avisos de nota
+ const css=`.eva-chip{display:inline-block;width:max-content;max-width:100%;align-self:flex-start;justify-self:start;margin:4px 0 6px;padding:3px 11px 4px;border-radius:999px;background:#fcd100;color:#2b2100;
+  font:800 12.5px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;
+  box-shadow:inset 0 -3px 0 rgba(120,80,0,.28),inset 0 2px 0 rgba(255,255,255,.55),0 2px 4px rgba(0,0,0,.35)}
+ .eva-det{margin:10px 0;border-radius:16px;background:#fffaf0;color:#1d2a24;border:2px solid #004230;
+  box-shadow:inset 0 -3px 0 rgba(0,66,48,.12),0 3px 8px rgba(0,0,0,.18);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+ .eva-det summary{cursor:pointer;padding:10px 14px;font-weight:800;color:#004230;list-style:none;display:flex;align-items:center;gap:8px}
+ .eva-det summary::-webkit-details-marker{display:none}
+ .eva-det summary::before{content:"";width:9px;height:9px;border-right:3px solid #004230;border-bottom:3px solid #004230;transform:rotate(-45deg);transition:transform .2s;flex:none;margin-right:2px}
+ .eva-det[open] summary::before{transform:rotate(45deg)}
+ .eva-det summary small{font-weight:700;color:#5c6b64;margin-left:auto}
+ .eva-det .eva-c{padding:0 14px 12px}
+ .eva-det p{margin:0 0 8px}
+ .eva-det .eva-f{font-size:12px;color:#5c6b64;margin:0}`;
+ function pon(){
+  const p=document.querySelector('.portada');if(!p)return;
+  const hm=p.querySelector('.heroe .hm');
+  if(hm&&!(hm.nextElementSibling&&hm.nextElementSibling.classList.contains('eva-chip'))){
+   const c=document.createElement('div');c.className='eva-chip';c.textContent=etiqueta;c.title='Resultado de aprendizaje y criterio que evalúa este juego';hm.after(c)}
+  if(!p.querySelector('.eva-det')){
+   const d=document.createElement('details');d.className='eva-det';
+   d.innerHTML=`<summary>Qué evalúa este juego <small>${etiqueta}</small></summary><div class="eva-c"><p><b>RA${J.ra}.</b> ${RA[J.ra]}</p>`+
+    J.ce.map(l=>`<p><b>Criterio ${l})</b> ${CE[J.ra][l]}</p>`).join('')+
+    `<p class="eva-f">Real Decreto 659/2023, anexo V (Itinerario personal para la empleabilidad I)${J.ra===2?'; enunciado del RA2 según el Real Decreto 658/2024':''}.</p></div>`;
+   const of=p.querySelector('.oficial'),he=p.querySelector('.heroe');
+   if(of)of.before(d);else if(he)he.after(d);else p.prepend(d);
+  }
+ }
+ function arranca(){
+  const s=document.createElement('style');s.id='eva-css';s.textContent=css;document.head.appendChild(s);
+  pon();new MutationObserver(pon).observe(document.body,{childList:true,subtree:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
+})();
+</script>
+</body>
+</html>
