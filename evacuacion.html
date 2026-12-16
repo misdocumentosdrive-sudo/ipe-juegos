@@ -1179,28 +1179,56 @@ function abreSalida(){
 }
 /* ===== Riesgos ===== */
 const retroceden=()=>st.equipo>st.tj;
-/* su zona: alrededor de su origen, que va cambiando poco a poco (se extienden, no van a una esquina) */
-const zona=r=>[r.o[0]+(Math.floor(st.tj/2.3)%2?3:-3),r.o[1]+(Math.floor(st.tj/3.1)%2?2:-2)];
+/* 16-12-2026 (José: «a veces los riesgos se quedan en bucle en una esquina porque no te ven»). Antes, al extenderse (y el cortocircuito
+   siempre que no te veía) iban a una «zona» de ±3 casillas alrededor de su origen, que está en una esquina: el punto caía fuera del plano
+   o detrás de un muro y daban vueltas en la esquina (simulado: el cortocircuito del nivel 3, hasta el 24 % del tiempo). Ahora hacen
+   RONDA: eligen un punto alcanzable de su lado de la planta, entre su origen y el centro, y van por el camino real; al llegar o a los
+   5 s, otro. Y si aun así un riesgo lleva 6 s dando vueltas en un hueco de 5×5 lejos de ti, sale a buscarte 3 s por el camino real.
+   La persecución sigue como antes (en línea recta, como en el juego clásico): no se vuelven más listos, solo no se quedan parados */
+function pasos(x0,y0,r){   // casillas por el camino real desde (x0,y0), para un riesgo (−1: no se llega)
+ const W=st.W,H=st.H,d=new Int16Array(W*H).fill(-1);if(x0<0||y0<0||x0>=W||y0>=H)return d;
+ const q=[x0+y0*W];d[q[0]]=0;
+ for(let i=0;i<q.length;i++){const c=q[i],x=c%W,y=(c-x)/W;
+  for(const [dx,dy] of [[0,-1],[-1,0],[0,1],[1,0]]){const nx=x+dx,ny=y+dy,k=nx+ny*W;if(nx<0||ny<0||nx>=W||ny>=H||d[k]>=0||!pasaRiesgo(r,nx,ny))continue;d[k]=d[c]+1;q.push(k)}}
+ return d;
+}
+function ronda(r){
+ if(r.ronda&&st.tj<r.rondaHasta&&!(r.cx===r.ronda[0]&&r.cy===r.ronda[1]))return r.ronda;
+ const d=pasos(r.o[0],r.o[1],r),W=st.W,mx=(r.o[0]+st.W/2)/2,my=(r.o[1]+st.H/2)/2,op=[];   // su lado: entre su origen y el centro
+ for(let k=0;k<d.length;k++){if(d[k]<2)continue;const x=k%W,y=(k-x)/W;if(Math.abs(x-mx)+Math.abs(y-my)<=6&&Math.abs(x-r.cx)+Math.abs(y-r.cy)>=4)op.push([x,y])}
+ r.ronda=op.length?op[Math.floor(Math.random()*op.length)]:[r.o[0],r.o[1]];r.rondaHasta=st.tj+5;
+ return r.ronda;
+}
+function atascado(r){   // 6 s en un hueco de 5×5 casillas y a más de 6 casillas de ti
+ const h=r.hist||(r.hist=[]);h.push([st.tj,r.cx,r.cy]);while(h.length&&h[0][0]<st.tj-6)h.shift();
+ if(h.length<8||h[0][0]>st.tj-5.5)return false;
+ let x0=99,x1=-1,y0=99,y1=-1;for(const [,x,y] of h){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ return x1-x0<=4&&y1-y0<=4&&Math.abs(r.cx-st.p.cx)+Math.abs(r.cy-st.p.cy)>6;
+}
 function objetivo(r){
- const p=st.p;
+ const p=st.p;r.real=false;
  if(retroceden())return r.o;                                   /* el equipo de primera intervención los hace retroceder */
+ if(r.busca>st.tj){r.real=true;return [p.cx,p.cy]}             /* se había quedado dando vueltas: sale a buscarte */
  const extiende=(st.tj-st.tVida)%(TURNO[0]+TURNO[1])>=TURNO[0];
- if(extiende&&r.k!=='derrame')return zona(r);
+ if(extiende&&r.k!=='derrame'){r.real=true;return ronda(r)}    /* se extienden por su lado de la planta */
  if(r.k==='fuego')return [p.cx,p.cy];                           /* va directo a por ti */
  if(r.k==='humo'){const h=st.huella;return h.length>6?h[h.length-7]:[p.cx,p.cy]}   /* sigue tu rastro: por donde pasaste hace 6 casillas */
- if(r.k==='corto')return Math.abs(r.cx-p.cx)+Math.abs(r.cy-p.cy)<7?[p.cx,p.cy]:zona(r);   /* vigila su zona */
+ if(r.k==='corto'){if(Math.abs(r.cx-p.cx)+Math.abs(r.cy-p.cy)<7)return [p.cx,p.cy];r.real=true;return ronda(r)}   /* vigila su lado: te persigue si te acercas */
  return [Math.floor(Math.random()*st.W),Math.floor(Math.random()*st.H)];
 }
 function decide(r){
  const op=[[0,-1],[-1,0],[0,1],[1,0]].filter(d=>pasaRiesgo(r,r.cx+d[0],r.cy+d[1])&&!(d[0]===-r.d[0]&&d[1]===-r.d[1]&&(r.d[0]||r.d[1])));
  const todas=op.length?op:[[-r.d[0],-r.d[1]]];
- if(!retroceden()&&r.k==='derrame'&&Math.random()<.6){r.d=todas[Math.floor(Math.random()*todas.length)];return}
+ if(retroceden())r.hist=[];else if(!(r.busca>st.tj)&&atascado(r)){r.busca=st.tj+3;r.hist=[]}
+ if(!retroceden()&&r.k==='derrame'&&!(r.busca>st.tj)&&Math.random()<.6){r.d=todas[Math.floor(Math.random()*todas.length)];return}
  const [tx,ty]=objetivo(r);
- r.d=todas.reduce((m,d)=>{const a=(r.cx+d[0]-tx)**2+(r.cy+d[1]-ty)**2,b=(r.cx+m[0]-tx)**2+(r.cy+m[1]-ty)**2;return a<b?d:m},todas[0]);
+ const g=d=>(r.cx+d[0]-tx)**2+(r.cy+d[1]-ty)**2;
+ if(r.real){const dd=pasos(tx,ty,r),c=d=>{const v=dd[(r.cx+d[0])+(r.cy+d[1])*st.W];return v<0?1e9:v*1000+g(d)};r.d=todas.reduce((m,d)=>c(d)<c(m)?d:m,todas[0]);return}
+ r.d=todas.reduce((m,d)=>g(d)<g(m)?d:m,todas[0]);
 }
 function mueveRiesgo(r,dt){
  if(st.quietos>st.tj&&r.estado==='fuera')return;
- if(r.estado==='casa'){if(st.tj>=r.sale){r.estado='fuera';r.d=[0,0];r.p=0}else return}
+ if(r.estado==='casa'){if(st.tj>=r.sale){r.estado='fuera';r.d=[0,0];r.p=0;r.hist=[];r.busca=0;r.ronda=null}else return}
  let v=st.l.vr*(retroceden()?.6:1)*(st.prisa>st.tj?1.35:1);
  let paso=v*dt;
  while(paso>0){
