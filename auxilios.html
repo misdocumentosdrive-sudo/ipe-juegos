@@ -661,7 +661,7 @@ const sinAbrir=c=>{if(sinFecha(c))return true;const a=apertura(c);return !!a&&!i
 const fechaTxt=(f,hora)=>`el ${DIAS[f.getDay()]} ${f.getDate()} de ${MESES[f.getMonth()]}`+
  (hora||f.getHours()||f.getMinutes()?` a las ${String(f.getHours()).padStart(2,'0')}:${String(f.getMinutes()).padStart(2,'0')}`:'');
 function textoPlazo(c){const a=apertura(c),f=plazo(c);
- if(sinFecha(c))return '⏰ La partida oficial de tu grupo aún no tiene fecha: tu profe te avisará cuando se abra. Mientras tanto, entrena todo lo que quieras.';
+ if(sinFecha(c))return '⏰ La partida oficial de tu grupo aún no tiene fecha: tu profesor te avisará cuando se abra. Mientras tanto, entrena todo lo que quieras.';
  if(a&&new Date()<a)return `⏰ La partida oficial de tu grupo se abre ${fechaTxt(a)}${f?' y se podrá jugar hasta '+fechaTxt(f,1):''}. Mientras tanto, entrena todo lo que quieras.`;
  if(!f)return '';
  const fecha=fechaTxt(f,1);
@@ -696,7 +696,7 @@ async function pideServicio(a,c,rid){
 }
 /* 18-11-2026: con conexión manda el servidor (si José devuelve un intento borrando su fila, el móvil ya no lo bloquea) */
 async function intentosDe(c){const r=await pideServicio('consulta',c),l=locales(c);return r&&r.sinJuego?{n:l,sinJuego:true}:{n:r===null?l:r.n,sin:r===null}}
-const noPreparada=abajo=>'La partida oficial de este juego todavía no está preparada en el servidor. Tu profe te avisará cuando se abra.\n\nMientras tanto puedes entrenar en '+abajo+' todo lo que quieras.';
+const noPreparada=abajo=>'La partida oficial de este juego todavía no está preparada en el servidor. Tu profesor te avisará cuando se abra.\n\nMientras tanto puedes entrenar en '+abajo+' todo lo que quieras.';
 function pintaOfi(n,estado){
  const b=document.getElementById('ofi');if(!b)return;
  if(estado==='mirando'){b.disabled=true;b.textContent='Comprobando tus intentos…';return}
@@ -757,7 +757,7 @@ async function empiezaOficial_(c){
  ls.set('ipe_codigo',c);ponLocales(c,ini.n);ls.set(claveRef(c,ini.n),ini.ref||'');   // fase 3: el resultado tendrá que traer este «ref»
  OFI_VIVA=true;OFI_REF={cod:normCod(c),n:ini.n,ref:ini.ref||''};try{if(!history.state||!history.state.ofi)history.pushState({ofi:1},'')}catch(e){}   // desde aquí, la oficial no se pierde con un gesto
  arrancaOficial(c,ini.n,ini.ref||'',!!ini.lento);   // 25-11-2026 (José): sin vía sin vista en ningún juego; el servidor puede seguir mandando sinVista, se ignora   // 18-11-2026: el ref viaja también en memoria (si el almacenamiento está lleno o bloqueado, no se pierde)
- /* 19-11-2026: ini.lento = «más tiempo» que el servidor da a los códigos que apunta el profe (solo en los juegos que lo tienen) */
+ /* 19-11-2026: ini.lento = «más tiempo» que el servidor da a los códigos que apunta el profesor (solo en los juegos que lo tienen) */
 }
 
 /* ===== Subida de nota ===== */
@@ -834,7 +834,7 @@ function cierraOficial(d,pref){
 
 /* lo que ve el alumno al terminar */
 function textoEnvio(ok){
- return ok===true?'✔ Resultado enviado a tu profe.':ok==='rechazado'?'⚠ Este resultado no se ha podido aceptar. Tu profe lo revisará.':
+ return ok===true?'✔ Resultado enviado a tu profesor.':ok==='rechazado'?'⚠ Este resultado no se ha podido aceptar. Tu profesor lo revisará.':
   '⚠ Se ha cortado la conexión y tu resultado no ha llegado todavía. Se queda guardado en este dispositivo y se enviará solo en cuanto vuelva internet: vuelve a abrir el juego con conexión.';
 }
 
@@ -872,7 +872,7 @@ addEventListener('popstate',()=>{if(!OFI_VIVA)return;try{history.pushState({ofi:
 function arrancaOficial(c,n,ref,mas){empieza(1,{codigo:c,intento:n,ref:ref||'',lento:!!mas,est:[],pts:0,niveles:[]})}   // lo llama empiezaOficial (oficial.js); el ref viaja también en memoria (18-11-2026); mas: «más tiempo» que da el servidor (19-11-2026)
 /* Más tiempo para leer (19-11-2026, revisión total, decisión 3; como en «Cuadra la nómina»): el doble de tiempo en cada escena, en la
    llamada al 112 y en la posición lateral de seguridad. Al entrenar, con la casilla de la portada y sin puntos de rapidez; en la oficial,
-   la casilla no cuenta: solo lo da el servidor a los códigos que el profe apunta en MAS_TIEMPO, con la rapidez medida sobre el doble
+   la casilla no cuenta: solo lo da el servidor a los códigos que el profesor apunta en MAS_TIEMPO, con la rapidez medida sobre el doble
    de tiempo (puede puntuar igual que el resto) */
 const lentoLs=()=>ls.get(PREF+'_lento','')==='1';
 const K=()=>st.lento?2:1;
@@ -1114,7 +1114,7 @@ function portada(){
    <button class="empieza" id="empieza" type="button">${ico('corazon')}Empieza a entrenar</button>
   </div>
   <div class="oficial">
-   <label for="cod"><b>Tu código de lista</b> <span>(te lo da tu profe; p. ej. 1HIG-07). No escribas tu nombre.</span></label>
+   <label for="cod"><b>Tu código de lista</b> <span>(te lo da tu profesor; p. ej. 1HIG-07). No escribas tu nombre.</span></label>
    <input id="cod" maxlength="9" autocomplete="off" autocapitalize="characters" placeholder="1HIG-07" value="${ls.get('ipe_codigo','')}">
    <button class="btn p" id="ofi" ${normCod($cod0())?'disabled':''}>${normCod($cod0())?'Comprobando tus intentos…':'Partida oficial'}</button>
    <small>La partida oficial son los ${ULT} niveles seguidos y cuenta para nota. Cuenta tu mejor intento. Solo valen tus 3 primeras partidas oficiales, juegues en el dispositivo que juegues. Para la partida oficial necesitas conexión a internet. Los tres mejores de cada grupo suben +1, +0,75 y +0,50.</small>
@@ -1135,7 +1135,7 @@ function portada(){
  if(mejorDe(ls.get('ipe_codigo','')))puesto(ls.get('ipe_codigo',''),mejorDe(ls.get('ipe_codigo','')),recien()).then(r=>{const d=$('#puesto');if(d)d.innerHTML=textoPuesto(r,mejorDe(ls.get('ipe_codigo','')))});
  $('#ofi').onclick=()=>{
   const c=codOficial($('#cod').value);   // siempre 1HIG-07
-  if(!RX_COD.test(c)){dialogo('Ese código no es de ningún grupo. Escríbelo tal cual te lo dio tu profe: curso, letras de tu grupo (HIG, IFC, ITE o STI), guion y tu número de lista. Por ejemplo: 1HIG-07.');$('#cod').classList.add('error');$('#cod').focus();return}
+  if(!RX_COD.test(c)){dialogo('Ese código no es de ningún grupo. Escríbelo tal cual te lo dio tu profesor: curso, letras de tu grupo (HIG, IFC, ITE o STI), guion y tu número de lista. Por ejemplo: 1HIG-07.');$('#cod').classList.add('error');$('#cod').focus();return}
   empiezaOficial(c);
  };
  $('#cod').oninput=()=>{revisaOfi();const m=/^[12]([A-Z]{2,5})-/.exec(normCod($('#cod').value)||'');if(m&&typeof ELENCO!=='undefined'&&ELENCO[m[1]])pintaHeroe(m[1])};   // al escribir el código, el presentador de su ciclo
