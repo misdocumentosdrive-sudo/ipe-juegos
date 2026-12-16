@@ -263,6 +263,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #fcd100;outline-offse
 @media (min-width:381px) and (max-width:430px){.rcp .arriba{padding:12px 10px 0;gap:4px}.rcp .izq{gap:4px}.rcp .arriba .pill{padding:9px 12px}.rcp .arriba .crono{padding:7px 13px;min-width:0}.rcp .ctl button,.rcp .salir{width:46px;height:44px}.ctl{gap:4px}}
 @media (max-width:380px){.rcp .arriba{padding:10px 8px 0;gap:3px}.rcp .izq{gap:3px}.rcp .arriba .pill{padding:8px 11px;font-size:13px}.rcp .arriba .crono{font-size:19px;letter-spacing:0;padding:7px 12px;min-width:0}.ctl{gap:3px}.rcp .ctl button,.rcp .salir,.cab .ctl button{width:44px;height:44px}}
 .rcp .btn.vent{--placa:url(aux_rect_azul.webp);color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.5)}   /* lote 6: placa azul (texto blanco, más de 10:1) */
+.rcp .btn.vent.alarma{--placa:url(aux_rect_naranja.webp)}   /* 16-12-2026: a los 30, naranja y latiendo (la placa azul, declarada después, tapaba la alarma) */
+/* 16-12-2026 (José: «cuando salen las ventilaciones no sé qué hacer»): las 2 ventilaciones se dan tocando la boca; diana amarilla que late */
+.boca-obj{pointer-events:none}
+.boca-obj .aro{fill:rgba(252,209,0,.22);stroke:#fcd100;stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:bocaLate 1s ease-in-out infinite}
+.boca-obj .eti{font:800 12px system-ui,-apple-system,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.7);stroke-width:3.5px;stroke-linejoin:round}
+@keyframes bocaLate{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.2);opacity:.7}}
+@media (prefers-reduced-motion:reduce){.boca-obj .aro{animation:none}}
 /* RCP en un móvil de 360 px: el marcador se salía por la derecha y arrastraba el botón «¡Relevo!» fuera de la pantalla */
 @media (max-width:380px){.rcp .gauge{width:124px;height:70px}.rcp .cuenta{min-width:78px;font-size:30px}.rcp .bpm{min-width:72px;font-size:21px}}
 /* móvil girado (apaisado y bajo): el cuerpo quedaba diminuto; se pide girarlo y la partida se pausa */
@@ -1559,7 +1566,7 @@ function acabaPls(completa){
 /* ===== Nivel 4: RCP con relevo y DEA ===== */
 /* 19-11-2026 (revisión total): el parche lateral, en la línea axilar media izquierda bajo la axila (antes, x 184 con radio 30: llegaba
    casi al esternón y se solapaba con las manos) */
-const SITIO={x:150,y:152}, PARCHES=[{x:127,y:125,r:30,m:34,w:32,h:24},{x:192,y:168,r:22,m:40,w:32,h:24}];   // m: tope del radio (lote 5), por debajo de su distancia al centro del pecho
+const SITIO={x:150,y:152}, BOCA={x:150,y:80}, PARCHES=[{x:127,y:125,r:30,m:34,w:32,h:24},{x:192,y:168,r:22,m:40,w:32,h:24}];   // m: tope del radio (lote 5), por debajo de su distancia al centro del pecho
 /* 20-11-2026: la víctima nueva (aux_mujer1 y aux_mujer_dea) es más estrecha que la de antes: con sus sitios, el parche del costado caía sobre
    su brazo y el de la clavícula sobre el tirante. Sitios medidos sobre aux_mujer_dea, en piel; parches algo más pequeños, a su escala */
 const PARCHES_SITIOS={antes:[{x:127,y:125,m:34,w:32,h:24},{x:192,y:168,m:40,w:32,h:24}],mujer:[{x:137,y:123,m:29,w:24,h:18},{x:171,y:162,m:21,w:24,h:18}]};
@@ -1629,14 +1636,14 @@ function rcp(){
 const crono=()=>st.t0?(ahoraJ()-st.t0)/1000:0;
 /* 19-11-2026 (revisión total, lote 7): la RCP también con el teclado. Zonas del dibujo que se recorren con el tabulador (Intro o espacio para tocar), en orden
    al azar para no chivar nada, y la barra espaciadora para comprimir. Las zonas no se ven hasta que tienen el foco */
-const ZONAS_T={sitio:[['Centro del pecho',150,152],['Sobre el corazón, a la izquierda de su pecho',176,140],['Boca del estómago',150,212],['Junto al cuello',150,98]],
+const ZONAS_T={vent:[['Boca de la persona',150,80]],sitio:[['Centro del pecho',150,152],['Sobre el corazón, a la izquierda de su pecho',176,140],['Boca del estómago',150,212],['Junto al cuello',150,98]],
  dea2:[['Bajo la clavícula derecha de la persona',127,125],['Bajo la clavícula izquierda de la persona',173,125],['Centro del pecho',150,152],['Su costado izquierdo, bajo la axila',192,168],['Estómago',150,212]],
  dea2m:[['Bajo la clavícula derecha de la persona',137,123],['Bajo la clavícula izquierda de la persona',163,123],['Centro del pecho',150,152],['Su costado izquierdo, bajo la axila',171,162],['Estómago',150,190]]};   // la víctima nueva (20-11-2026)
 function zonasTeclado(f){const g=$('#zt');if(g)g.innerHTML=baraja(ZONAS_T[f]||[]).map(([n,x,y])=>`<circle class="zt" cx="${x}" cy="${y}" r="16" tabindex="0" role="button" aria-label="${n}" data-x="${x}" data-y="${y}"/>`).join('')}
 document.addEventListener('keydown',e=>{
- if(e.key!==' '||e.repeat||!st.l||st.l.modo!=='rcp'||st.parado||st.fase!=='comp'||!$('.rcp'))return;
+ if(e.key!==' '||e.repeat||!st.l||st.l.modo!=='rcp'||st.parado||!(st.fase==='comp'||st.fase==='vent')||!$('.rcp'))return;
  if(e.target&&e.target.closest&&e.target.closest('button,input,.zt'))return;   // un botón con el foco hace lo suyo
- e.preventDefault();toque({x:SITIO.x,y:SITIO.y},e);
+ e.preventDefault();toque(st.fase==='vent'?{x:BOCA.x,y:BOCA.y}:{x:SITIO.x,y:SITIO.y},e);
 });
 /* arte, 17-11-2026: la persona compañera de ciclo llama al 112, trae el DEA y te releva; habla en los momentos clave */
 function msgInicio(){
@@ -1702,12 +1709,14 @@ function toque(p,ev){
  }
  if(st.fase==='pecho'){if(dist(p,SITIO)<70)descubre();return}   // fase 4: también con el gesto de tocar el pecho
  if(st.fase==='dea2')return poneParche(p);
+ if(st.fase==='vent'){if(dist(p,BOCA)<radio(30))sopla();else aviso('Ahora no se comprime: toca la <b>boca</b> para las 2 ventilaciones.');return}   // 16-12-2026: tocar fuera no es fallo
  if(st.fase!=='comp')return;
+ if(dist(p,BOCA)<radio(30))return ventilar(true);   // 16-12-2026: tocar la boca a los 30 es la primera ventilación (antes de 30, fallo como el botón)
  if(dist(p,SITIO)>60){st.errores++;fallo();marca(p,'#ff6b4a');aviso('¡Las manos en el centro del pecho!');return pintaPts()}
  if(st.cuenta>=30){
   /* 19-11-2026 (revisión total, lote 5): el primer toque de más en el segundo siguiente a la 30.ª es inercia del ritmo, no un fallo */
   if(!st.inercia&&st.ultimo&&ahoraJ()-st.ultimo<1000){st.inercia=true;return}
-  st.errores++;fallo();aviso('Ya van 30: ahora, <b>2 ventilaciones</b>.');return pintaPts()}
+  st.errores++;fallo();aviso('Ya van 30: ahora, <b>2 ventilaciones</b>. Toca la <b>boca</b>.');return pintaPts()}
  const tarde=ev&&ev.timeStamp?Math.min(150,Math.max(0,performance.now()-ev.timeStamp)):0;   // 17-11-2026: la hora del toque, no la de cuando se atiende
  const ahora=ahoraJ()-tarde;if(!st.t0)st.t0=ahora;
  st.cuenta++;st.ecg.push(ahora);vibra(25);hunde(1);
@@ -1731,7 +1740,7 @@ function toque(p,ev){
  st.ultimo=ahora;
  $('#cuenta').innerHTML=st.cuenta+'<small>/30</small>';
  if(st.cuenta===10&&st.oficial)metronomo(false);
- if(st.cuenta===30){st.inercia=false;tocDoble();$('#vent').disabled=false;$('#vent').classList.add('alarma');aviso('¡30! Ahora, <b>2 ventilaciones</b>.');metronomo(false)}
+ if(st.cuenta===30){st.inercia=false;tocDoble();$('#vent').disabled=false;$('#vent').classList.add('alarma');bocaObj('Toca la boca');aviso('¡30! Ahora, <b>2 ventilaciones</b>: toca la <b>boca</b> de la persona.');metronomo(false)}
  pintaPts();
 }
 /* el círculo de «tus manos» en el pecho: se quita durante el análisis y la descarga del DEA, y vuelve al reanudar (19-11-2026) */
@@ -1753,13 +1762,39 @@ function metronomo(on){
  if(!on)return;
  pulsoMet(()=>st.fase==='comp'&&!(st.oficial&&st.cuenta>=10)&&st.cuenta<30,()=>{const c=$('#cuenta');if(c&&c.animate)c.animate([{color:'#7dffb5'},{color:'#fcd100'}],{duration:200})});
 }
-function ventilar(){
+/* 16-12-2026 (José: «cuando salen las ventilaciones no sé qué hacer»): antes, el botón daba las 2 ventilaciones y el juego esperaba 2,6 s
+   sin nada que hacer. Ahora a los 30 sale una diana en la boca: se abre la vía aérea y se toca la boca 2 veces (con el botón o tocando la
+   boca directamente); el pecho sube con cada una. No suma ni resta puntos (el servidor no cambia). Si en 6 s no se dan, el juego sigue solo
+   para no pasar de los 10 s sin comprimir */
+function bocaObj(t){
+ let g=$('#bocag');const s=$('#svg');
+ if(!t){if(g)g.remove();return}
+ if(!g&&s){s.insertAdjacentHTML('beforeend','<g id="bocag" class="boca-obj" aria-hidden="true"></g>');g=$('#bocag')}
+ if(g)g.innerHTML=`<circle class="aro" cx="${BOCA.x}" cy="${BOCA.y}" r="15"/><text class="eti" x="${BOCA.x}" y="${BOCA.y-24}" text-anchor="middle">${t}</text>`;
+}
+function infla(){   // el pecho sube con la ventilación (1 s) y el aire sale de la boca
+ const s=$('#svg');if(s&&s.animate&&!MOV_REDUCIDO)s.animate([{transform:'scale(1)'},{transform:'translateY(-3px) scale(1.012)',offset:.5},{transform:'scale(1)'}],{duration:1000,easing:'ease-in-out'});
+ marca(BOCA,'#bfe9ff');
+}
+function sopla(){
+ if(st.fase!=='vent'||st.soplos>=2)return;
+ st.soplos++;sfx('toque');vibra(30);infla();bocaObj(st.soplos+' de 2');
+ if(st.soplos===2){combo('2 ventilaciones',900);aviso('¡Bien! El pecho sube con cada ventilación. <b>Vuelve a comprimir.</b>');const n=st.ventN;tras(1100,()=>{if(st.fase==='vent'&&st.ventN===n)sigueTrasVent()})}
+ else aviso('¡Una! Mira cómo sube el pecho. <b>Toca otra vez la boca.</b>');
+}
+function ventilar(boca){   // boca === true: se ha tocado la boca (el clic del botón trae un evento)
  if(st.fase!=='comp')return;
  if(st.cuenta<30){st.errores++;fallo();aviso('Aún no llevas 30 compresiones.');return pintaPts()}
- st.fase='vent';$('#vent').disabled=true;$('#vent').classList.remove('alarma');
- aviso('Abre la vía aérea (frente atrás y mentón arriba) y da 2 ventilaciones de 1 segundo cada una…');
- tras(2600,()=>{   // 19-11-2026 (revisión total): en tiempo de juego (pausar aquí ya no avanza al DEA por detrás de la pausa)
+ st.fase='vent';st.soplos=0;st.ventN=(st.ventN||0)+1;$('#vent').disabled=true;$('#vent').classList.remove('alarma');
+ manos(false);zonasTeclado('vent');bocaObj('Toca la boca');
+ aviso('Frente atrás y mentón arriba, tápale la nariz y <b>toca su boca: 2 ventilaciones</b> de 1 segundo.');
+ const n=st.ventN;
+ tras(6000,()=>{if(st.fase==='vent'&&st.ventN===n){aviso('No alargues las ventilaciones: <b>¡vuelve a comprimir!</b>');sigueTrasVent()}});
+ if(boca===true)sopla();
+}
+function sigueTrasVent(){
   if(st.fase!=='vent')return;
+  bocaObj();manos(true);zonasTeclado('');
   st.cicloN++;st.cuenta=0;st.ultimo=0;st.inter=[];
   // fase 4, 17-11-2026 (ERC 2025: el DEA se pone en cuanto llega y la otra persona sigue comprimiendo mientras se colocan los parches):
   // la compañera vuelve con el DEA tras el primer ciclo; el relevo de los 2 minutos llega después de la descarga
@@ -1771,13 +1806,12 @@ function ventilar(){
   st.fase='comp';
   if(!st.avisoRel)aviso(st.compa&&!st.relevo?'Otra vez: 30 compresiones. <b>Relevaos cada 2 minutos.</b>':'Otra vez: 30 compresiones.');
   metronomo(true);
- });
 }
 function relevar(solo){   // solo: la compañera releva sin que se lo pidas (a los 2:05)
  if(!st.compa||st.relevo||!(st.fase==='comp'||solo&&st.fase==='vent'))return;
  if(!solo&&crono()<RELEVO_DESDE){st.errores++;aviso('Aún no: el relevo es <b>cada 2 minutos</b>. Mira el cronómetro.');fallo();return pintaPts()}
  st.relevo=solo||st.agotado?'tarde':'ok';st.tFin=ahoraJ();$('#rel').disabled=true;$('#rel').classList.remove('alarma');
- st.fase='fin';clearInterval(st.metro);ritmoCompa();
+ st.fase='fin';clearInterval(st.metro);ritmoCompa();bocaObj();manos(true);
  combo(ico('relevo')+' ¡Relevo!',900);if(st.relevo==='ok')acierto();
  if(st.relevo==='ok')dice('¡Cambio! Sigo yo. Así, con el DEA puesto y relevándonos cada 2 minutos, hasta que llegue la ambulancia. <b>Cada minuto cuenta.</b>','bien');
  else dice('Ya van más de 2 minutos y el cansancio te quita profundidad: <b>sigo yo</b>. La próxima vez, pídeme el relevo a los 2 minutos.','mal');
