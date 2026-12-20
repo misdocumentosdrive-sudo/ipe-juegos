@@ -815,7 +815,7 @@ function leyenda(n){
    {id:'luzem',t:'Alumbrado de emergencia',d:'Luminarias en cruces y puertas: se encienden solas cuando se va la luz.',p:(g,X,Y)=>{g.fillStyle='#0b1512';rr(g,0,0,T,T,5);g.fill();g.drawImage(sprLuzEmergencia(),0,0,T,T)}},
    {id:'contadores',t:'Sala de contadores',d:'Por el camino, el fuego llega aquí y se va la luz.',p:g=>puertaContadores(g,{x:0,y:0})},
    {id:'apagon',t:'Apagón',d:'Sin luz solo ves cerca de ti, pero las señales de evacuación brillan.',p:(g,X,Y)=>{g.fillStyle='#0b1512';rr(g,0,0,T,T,5);g.fill();const gr=g.createRadialGradient(X,Y,1,X,Y,T*.5);gr.addColorStop(0,'rgba(255,240,200,.55)');gr.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=gr;g.fillRect(0,0,T,T);pintaPJ(g,X,Y,T*.3,[1,0],{t:1})}},
-   {id:'puesto',t:'Tu puesto',d:'Aquí empiezas, lejos de la salida.',p:g=>puesto(g,0,0)},
+   {id:'puesto',t:'Tu puesto',d:'Aquí empiezas, lejos de la salida.',p:g=>mesaPuesto(g,0,0)},
    {id:'supuesto',t:'Supuesto: pasillo cortado',d:'Más adelante se corta un pasillo: sigue las señales nuevas del recorrido alternativo.',p:g=>cinta(g,0,0)},
    Object.assign({},C.find(c=>c.id==='salida'),{d:'Cambia de sitio en cada partida, y tú empiezas lejos de ella.'}),
    {id:'falsa',t:'Puerta que no es salida',d:'Almacén, archivo… Si vas hacia ella, +3 s.',p:g=>puertaFalsa(g,0,0)},
@@ -1575,7 +1575,7 @@ function humoCelda(g,x,y,t,capa){
  g.globalAlpha=1;
 }
 /* tu puesto (27-11-2026): mesa y silla de plastilina contra el muro, donde empiezas */
-function puesto(g,x,y){
+function mesaPuesto(g,x,y){
  /* contra otro muro que el de la señal (si lo hay), para que no se tapen */
  const ps=[[0,-1],[0,1],[-1,0],[1,0]].filter(([a,b])=>celda(x+a,y+b)==='#'),[a,b]=ps.length>1?ps[ps.length-1]:(ps[0]?[-ps[0][0],-ps[0][1]]:[0,1]),X=x*T+T/2+a*T*.3,Y=y*T+T/2+b*T*.3;
  sombra(g,X+1,Y+T*.2,T*.4,T*.09,.25);
@@ -1869,7 +1869,7 @@ function pintaObjetos(){
  /* lote 1: los pasillos sin revisar, más oscuros (antes, bolitas en todos los pasillos); al pisarlos, quedan revisados */
  g.fillStyle='rgba(0,12,6,.34)';
  if(!st.l.simulacro)for(let y=0;y<st.H;y++)for(let x=0;x<st.W;x++)if(st.map[y][x]==='.'){rr(g,x*T+1.5,y*T+1.5,T-3,T-3,5);g.fill()}
- if(st.l.simulacro){if(st.inicio)puesto(g,...st.inicio);if(st.contadores)puertaContadores(g,st.contadores);for(const k in st.falsas||{}){const [x,y]=k.split(',').map(Number);puertaFalsa(g,x,y)}}
+ if(st.l.simulacro){if(st.inicio)mesaPuesto(g,...st.inicio);if(st.contadores)puertaContadores(g,st.contadores);for(const k in st.falsas||{}){const [x,y]=k.split(',').map(Number);puertaFalsa(g,x,y)}}
  for(const [q,[x,y]] of Object.entries(st.origenes||{})){const X=x*T+T/2,Y=y*T+T/2;sombra(g,X+1,Y+T*.4,T*.34,T*.09);g.drawImage(sprOrigen(q),X-T*.5,Y-T*.55,T,T)}
  for(let y=0;y<st.H;y++)for(let x=0;x<st.W;x++){
   const ch=st.map[y][x],X=x*T+T/2,Y=y*T+T/2;
