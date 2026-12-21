@@ -1065,8 +1065,8 @@ function cierreRueda(est){
  return {3:'¡En regla! La foto está a todo color: no se te ha escapado ni una palabra.',2:'Muy bien: casi todo en regla. Repasa las letras rojas y a por las tres estrellas.',
   1:'Vas cogiendo las palabras de la unidad, pero hay que mirar otra vez varias. '+clave,0:'Hoy la rueda se nos ha torcido. Repasa la unidad y vuelve a girarla. '+clave}[est];
 }
-/* PROVISIONAL (16-12-2026, José): mientras se juega con la UD3 antigua, su vigilancia de la salud era el 3.5. QUITAR el lunes 21-12 (ANTIGUA_UD3=false) */
-const ANTIGUA_UD3=true;
+/* PROVISIONAL (16-12-2026, José): mientras se juega con la UD3 antigua, su vigilancia de la salud era el 3.5. Quitado el 21-12-2026 (José) */
+const ANTIGUA_UD3=false;
 const repasoLibro=e=>e.ap==='glosario'?libro(3,'glosario','«Palabras del oficio»'):libro(e.ud||3,e.ap,e.txt)+(ANTIGUA_UD3&&(e.ud||3)===3&&/^3\.4/.test(e.ap)?' (en la UD3 antigua, el 3.5)':'');
 function final(est){
  parar();app.classList.remove('jugando','pausado');
@@ -1184,7 +1184,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <script>
 /* Generado por herramientas/juegos_paginas.py: no tocar a mano. */
-const PAGINAS={"UD1": {"HIG": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "IFC": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "ITE": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "STI": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}}, "UD2": {"HIG": {"2.2.3": 10}, "IFC": {"2.2.3": 9}, "ITE": {"2.2.3": 9}, "STI": {"2.2.3": 9}}, "UD4": {"HIG": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 9, "4.2.1": 10, "PLS": 14}, "IFC": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 8, "PLS": 11}, "ITE": {"4.1": 4, "4.1.2": 5, "4.1.3": 7, "4.2": 9, "4.2.1": 9, "PLS": 12}, "STI": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 8, "PLS": 11}}};
+const PAGINAS={"UD1": {"HIG": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "IFC": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "ITE": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "STI": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}}, "UD2": {"HIG": {"2.2.3": 10}, "IFC": {"2.2.3": 9}, "ITE": {"2.2.3": 9}, "STI": {"2.2.3": 9}}, "UD4": {"HIG": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 9, "4.2.1": 10, "PLS": 14}, "IFC": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 8, "PLS": 11}, "ITE": {"4.1": 4, "4.1.2": 5, "4.1.3": 7, "4.2": 9, "4.2.1": 9, "PLS": 12}, "STI": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 9, "4.2.1": 10, "PLS": 13}}};
 const ELENCO_GESTOS=["elenco_prota_HIG_bien.jpg"];
 /* ===== Universo plastilina: el reparto común de los juegos (arte, 17-11-2026) =====
    Los mismos personajes de «Mi primer día» en todos los juegos: por ciclo, una persona protagonista recién titulada y su

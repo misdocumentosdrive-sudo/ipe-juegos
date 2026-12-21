@@ -255,8 +255,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #fcd100;outline-offse
 <body>
 <div id="app"></div>
 <script>
-/* Generado por generar_laberintos.py (no editar a mano) */
-const LABERINTOS={"1": ["######S######", "#...#...#...#", "#.#F#.#.#F#.#", "#o..#.#.#..o#", "#.###.#.###.#", "#...........#", "###.##-##.###", "#..F#GGG#F..#", "#.#.#####.#.#", "#...........#", "#.###.#.###.#", "#o..#.#.#..o#", "#.#F#.#.#F#.#", "#.....P.....#", "#############"], "2": ["#######S#######", "#...#.....#...#", "#.#A#.#.#.#.#.#", "#o#F..#.#..F#o#", "#.#.###.###.#.#", "#.#.........#.#", "#.###.#.#.###.#", "#V............#", "####.##-##.####", "#..FD#GGG#DF..#", "#.##.#####.##.#", "#.............#", "###.###.###.###", "#...#.....#...#", "#.###.###.###.#", "#o.F#.....#F.o#", "#.#.###.###B#.#", "#......P......#", "###############"], "3": ["########S########", "#...............#", "#.#A###.#.###.#.#", "#o.F#...#..F#..o#", "#.###.#.#.#.###.#", "#...#.#.#.#.#...#", "###.#.#.#.#.#.###", "#...#.#.#.#.#...#", "#.###.#.#.#.###.#", "#V..F...........#", "#####.##-##F#####", "#...#D#GGG#D#...#", "#.#.#.#####.#.#.#", "#.#...........#.#", "#.#.#.#.#.#.#.#.#", "#...#...#...#...#", "#.#####.#.#####.#", "#o#.F.#.#.#.F.#o#", "#.#.#.#.#.#.#B#.#", "#...#...P...#...#", "#################"]};
+/* Generado por generar_pacman.py (no editar a mano). «sim» es la planta del simulacro (la de antes del nivel 3). */
+const LABERINTOS={"1": ["########S########", "#F.............F#", "#.###.#.#.#.###.#", "#.###...#...###.#", "#.###.#.#.#.###.#", "#.....#...#.....#", "#.###.#.#.#.###.#", "#...#.#.#.#.#...#", "###.#.#.#.#.#.###", "#...#...#...#...#", "#.###.#####.###.#", "#...#.......#...#", "#F#.##.###.##.#F#", "#.#....###....#.#", "#.####.###.####.#", "#.#...........#.#", "#.#.#.#.#.#.#.#.#", "#.F.#...P...#.F.#", "#################"], "2": ["########S########", "#...A...........#", "#.#####.#.#####.#", "#.F.....#.....F.#", "#.#.###.#.###.#.#", "#.#.###.#.###.#.#", "#.#.###.#.###.#.#", "#.......#.......#", "#.###.#.#.#.###.#", "#.#.V.#D#D#...#.#", "#F#.###.#.###.#F#", "#...#.......#...#", "#.###.#F#F#.###.#", "#.#.....#.....#.#", "#.#.###.#.###.#.#", "#...###...###...#", "###.###.#.###.###", "#.......#.......#", "#.#####.#.#####.#", "#.......P......B#", "#################"], "3": ["########S########", "#.F..A........F.#", "#.#.###.#.###.#.#", "#.#.###...###.#.#", "#.#.###.#.###.#.#", "#...............#", "######.###.######", "#F.....###.....F#", "#.####.###.####.#", "#...............#", "#####.#.#.#.#####", "#.....#.#.#.....#", "#.#.###.#.###.#.#", "#.#....V......#.#", "#D###.#####.###D#", "#...............#", "#.#.###.#.###.#.#", "#...###..B###...#", "###.###.#.###.###", "#F.............F#", "#.###.#####.###.#", "#.......P.......#", "#################"], "sim": ["########S########", "#.....#.........#", "#.###.#.#.#.###.#", "#.###..A#...###.#", "#.###.#.#.#.###.#", "#.....#.#.#.....#", "###.#.#.#.#.#.###", "#...#.#.#.#.#...#", "#.###.#.#.#.###.#", "#V..F.#.........#", "#####.#####F#####", "#...#.......#...#", "#.#.#D#####D#.#.#", "#.#.#.........#.#", "#.#.#.#.#.#.#.#.#", "#.#.....#...#...#", "#.###.#.#.#####.#", "#.###.#.#B#...#.#", "#.###.#.#.#.#.#.#", "#.......P...#...#", "#################"]};
 
 /* «¡Evacuación!» (CE d del RA2) · fichas de actuación. Fuente: UD4 del libro, apartado 4.1 (antes UD3, 3.4; tablas y recuadros).
    Guion: juegos/fuente/evacuacion/«GUION - Evacuación (UD4).md» (aprobado por José el 13-11-2026).
@@ -589,8 +589,19 @@ const rec=n=>+ls.get('evac_record_'+n,0)||0;
 const guarda=(n,p)=>{if(n===4){if(!rec(4)||p<rec(4))ls.set('evac_record_4',p)}else if(p>rec(n))ls.set('evac_record_'+n,p)};
 const ciclo=()=>grupoDe(ls.get('ipe_codigo',''));
 const LG=()=>LUGAR[typeof cicloJugador==='function'?cicloJugador():ciclo()]||LUGAR[''];   /* el lugar del reparto común (sin código, el del dispositivo) */
-const PUNTOS={senal:10,acierto:250,fallo:-50,salida:300,vida:100,visita:300,ascensor:-100,cosa:-50};   /* cosa: volver a por tus cosas (José, 26-11-2026: «que reste 50») */
+const PUNTOS={sala:150,acierto:250,fallo:-50,salida:300,vida:100,visita:300,ascensor:-100,cosa:-50};   /* cosa: volver a por tus cosas (José, 26-11-2026: «que reste 50») */
 const FICHAS_N=6, SEGUNDOS=12, T=24;
+/* 21-12-2026 (José: «los cuadros que se borran al pasar… ¿los ves necesarios?»): ya no se barren los pasillos. El equipo de alarma y
+   evacuación revisa las DEPENDENCIAS: 4, 5 y 6 salas por nivel; al pasar por delante, «no queda nadie» y la puerta se cierra, y cada
+   puerta cerrada frena un 4 % el fuego y el humo (cerrar puertas al salir frena su avance). La visita espera en una de ellas (niveles 2 y 3). */
+const SALAS_N={1:3,2:4,3:5};
+const MURO_M=3.5;   /* margen del muro dentro de su casilla; desde el 16-12-2026 los muros van huecos (contorno doble, como en Pacman) */
+/* 16-12-2026 (José: «construir habitaciones, como en los planos», y luego «más pacman»): las plantas son de estilo Pacman
+   (generar_pacman.py) y algunos bloques de 2×5 son habitaciones dibujadas como en un plano (suelo, nombre, puerta con su arco).
+   Se revisan al pasar por delante de la puerta: «no queda nadie» y la cierras (sin llave), que frena el humo y el fuego */
+const SALAS_PLANO={1:[{r:[2,2,4,4],p:[4,4],f:[4,5]},{r:[12,2,14,4],p:[12,4],f:[12,5]},{r:[7,12,9,14],p:[7,12],f:[7,11]}],2:[{r:[4,4,6,6],p:[6,6],f:[6,7]},{r:[10,4,12,6],p:[10,6],f:[10,7]},{r:[4,14,6,16],p:[4,16],f:[4,17]},{r:[10,14,12,16],p:[12,16],f:[12,17]}],3:[{r:[4,2,6,4],p:[6,4],f:[6,5]},{r:[10,2,12,4],p:[10,4],f:[10,5]},{r:[7,6,9,8],p:[7,8],f:[7,9]},{r:[4,16,6,18],p:[4,16],f:[4,15]},{r:[10,16,12,18],p:[12,16],f:[12,15]}]};   /* lo escribe generar_pacman.py: r = bloque [x0,y0,x1,y1], p = puerta (en el bloque), f = la casilla de pasillo delante */
+const SALAS_COMUNES=[['Aseo','🚻'],['Almacén','📦'],['Despacho','💼'],['Sala de espera','🪑'],['Archivo','🗄️'],['Sala de descanso','☕']];
+const SALA_SECTOR={HIG:'Gabinete',IFC:'Taller',ITE:'Taller',STI:'Sala de servidores'};
 /* lote 7 (22-11-2026): «Más tiempo para leer», el doble por ficha. Solo al entrenar (José: en la oficial, nunca) */
 const lento=()=>ls.get('evac_lento','')==='1';            /* T: tamaño lógico de una casilla */
 const RIESGOS={
@@ -604,7 +615,7 @@ const NIVELES=[
   drama:'La emergencia ya afecta a un sector y hay que <b>evacuar esa zona</b>. Salta un <b>cortocircuito ⚡</b> en el cuadro eléctrico. Cuidado con las tentaciones: <b>el ascensor 🛗</b> y <b>volver a por tus cosas</b>. Y hay una <b>visita</b> que no conoce el edificio: como equipo de evacuación, sale contigo.'},
  {n:3,titulo:'Emergencia general',sub:'Todo el centro: cuatro riesgos y humo que no deja ver.',col:'#ff5900',lab:3,riesgos:['fuego','humo','corto','derrame'],vp:5.1,vr:3.35,niebla:true,premio:'linterna',
   drama:'<b>Emergencia general</b>: todo el centro evacua. Hay <b>humo</b> por todas partes y solo ves lo que tienes cerca. Se ha volcado un <b>bidón 🧪</b> y el derrame es el más imprevisible. Mantén la calma, revisa la planta y sal la última.'},
- {n:4,titulo:'Simulacro',sub:'Sin riesgos: sigue las señales y bate tu tiempo. Solo entrenamiento.',col:'#1d5fa0',lab:3,riesgos:[],vp:4.8,simulacro:true,
+ {n:4,titulo:'Simulacro',sub:'Sin riesgos: sigue las señales y bate tu tiempo. Solo entrenamiento.',col:'#1d5fa0',lab:'sim',riesgos:[],vp:4.8,simulacro:true,
   drama:'Hoy no hay emergencia: es un <b>simulacro</b>. En cada simulacro la <b>salida de emergencia</b> está en un sitio distinto y hay puertas que <b>no son salidas</b>: <b>sigue las señales verdes</b> del recorrido de evacuación. Y, como en los simulacros de verdad, habrá un <b>supuesto</b>: un pasillo cortado por el camino. Y ojo: si el fuego llega a la sala de contadores, <b>se irá la luz</b>; las señales de evacuación brillan en la oscuridad. Se trata de comprobar cuánto se tarda en evacuar, y tu <b>sombra</b> corre contigo. Hay pasillos con <b>humo</b>: agáchate para cruzarlos. En la realidad: paso rápido, sin correr ni empujar.'}
 ];
 /* premios: equipos de emergencia que aparecen un rato en un pasillo (José, 14-11-2026), uno por nivel */
@@ -618,8 +629,8 @@ const DIR={ar:[0,-1],ab:[0,1],iz:[-1,0],de:[1,0]};
    esquinas (se reconocía otro juego). Cada riesgo nace del ORIGEN de la emergencia (la papelera del almacén, el cuadro eléctrico,
    el bidón) y en la planta hay dos PULSADORES DE ALARMA: al pulsarlo llega el equipo de primera intervención (EQUIPO_S s). */
 const ORIGEN={fuego:'papelera',humo:'papelera',corto:'cuadro',derrame:'bidon'};
-const ORIGENES={1:{papelera:[1,1]},2:{papelera:[1,1],cuadro:[13,13]},3:{papelera:[15,1],cuadro:[1,13],bidon:[15,15]}};
-const PULSADORES={1:[[1,5],[11,9]],2:[[3,5],[11,11]],3:[[7,9],[9,13]]};
+const ORIGENES={1:{papelera:[7,6]},2:{papelera:[7,4],cuadro:[9,4]},3:{papelera:[3,4],cuadro:[13,4],bidon:[4,7]}};
+const PULSADORES={1:[[3,9],[13,9]],2:[[3,13],[13,13]],3:[[2,11],[14,11]]};
 const EQUIPO_S=7, CONTROL=[50,100,150,200];
 /* turnos propios: avanzan TURNO[0] s y se extienden por su zona TURNO[1] s, siempre igual; vuelven a empezar al perder una vida */
 const TURNO=[9,4];
@@ -779,6 +790,17 @@ function desfile(){
 /* presentación de cada nivel: la escena con la alarma, la persona compañera cuenta el «drama», las reglas y el botón para empezar */
 /* 25-11-2026 (José: «explicar antes de empezar lo que significa cada icono, brevísimo y para tontos»): leyenda con el dibujo
    del juego y una línea por cosa. Lo nuevo del nivel, a la vista con «Nuevo»; lo de los niveles anteriores, plegado */
+/* icono de la leyenda para «Habitación por revisar» (16-12-2026: el de antes salía vacío): suelo de la planta, muro fino con el
+   hueco de la puerta abajo, la hoja abierta con su arco y baldosas */
+function icoSala(g){
+ const m=3,X0=m,Y0=m,L=T-2*m;g.fillStyle='#24453a';rr(g,0,0,T,T,5);g.fill();
+ g.fillStyle='rgba(255,236,200,.2)';g.fillRect(X0+2,Y0+2,L-4,L-4);
+ g.strokeStyle='rgba(255,236,200,.22)';g.lineWidth=.6;for(const k of [1,2]){g.beginPath();g.moveTo(X0+L*k/3,Y0+2);g.lineTo(X0+L*k/3,Y0+L-2);g.stroke()}
+ g.strokeStyle='#8fcfac';g.lineWidth=2.4;g.lineCap='round';g.beginPath();
+ g.moveTo(X0+L*.42,Y0+L);g.lineTo(X0,Y0+L);g.lineTo(X0,Y0);g.lineTo(X0+L,Y0);g.lineTo(X0+L,Y0+L);g.lineTo(X0+L*.86,Y0+L);g.stroke();
+ const hx=X0+L*.86;g.strokeStyle='#b07a44';g.lineWidth=2.2;g.beginPath();g.moveTo(hx,Y0+L);g.lineTo(hx,Y0+L-L*.42);g.stroke();
+ g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=.8;g.setLineDash([1.6,1.6]);g.beginPath();g.arc(hx,Y0+L,L*.42,Math.PI,Math.PI*1.5);g.stroke();g.setLineDash([]);
+}
 function icoLey(id,pinta){
  try{const c=sprite('ley'+id,T,T,g=>pinta(g,T/2,T/2));const u=c.getContext&&c.getContext('2d')?c.toDataURL():'';if(u)return `<img src="${u}" alt="" width="34" height="34">`}catch(e){}return ''
 }
@@ -793,32 +815,31 @@ function leyenda(n){
  const C=[
   {id:'tu',n:1,t:'Tú',d:'Muévete con las flechas, W A S D o deslizando el dedo.',p:(g,X,Y)=>pintaPJ(g,X,Y,T*.46,[1,0],{t:1})},
   {id:'ficha',n:1,t:'Ficha de actuación',d:'Písala y elige: +250 si aciertas, −50 si fallas.',p:(g,X,Y)=>{const s=T*.92;g.drawImage(sprFicha(),X-s/2,Y-s/2,s,s)}},
-  {id:'oscuro',n:1,t:'Pasillo oscuro',d:'Pásale por encima para revisarlo: +10.',p:g=>{g.fillStyle='rgba(0,12,6,.34)';rr(g,1,4,T/2-2,T-8,3);g.fill();
-   g.strokeStyle='#1a8a4a';g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.moveTo(T*.6,T*.52);g.lineTo(T*.7,T*.64);g.lineTo(T*.88,T*.38);g.stroke()}},
   {id:'fuego',n:1,t:'Fuego',d:'Sale de la papelera y va directo a por ti.',p:dibRiesgo('fuego')},
   {id:'humo',n:1,t:'Humo',d:'Sale con el fuego y sigue tu rastro.',p:dibRiesgo('humo')},
   {id:'puls',n:1,t:'Pulsador de alarma',d:`Púlsalo: ${EQUIPO_S} s en que los riesgos huyen y puedes atraparlos.`,p:(g,X,Y)=>{const s=T*.9;g.drawImage(sprPulsador(),X-s/2,Y-s/2,s,s)}},
-  {id:'cortado',n:1,t:'Pasillo cortado',d:'Por ahí no se pasa: busca otro camino.',p:g=>cinta(g,0,0)},
-  {id:'salida',n:1,t:'Salida de emergencia',d:`Se abre cuando hayas respondido las ${FICHAS_N} fichas y revisado casi todos los pasillos oscuros (80 %). Entonces, sal por aquí: eres la última.`,p:salida},
+  {id:'salida',n:1,t:'Salida de emergencia',d:`Lleva su señal verde. Se enciende cuando hayas respondido las ${FICHAS_N} fichas y revisado todas las habitaciones. Entonces, sal por aquí: eres la última.`,p:salida},
+  {id:'senal',n:1,t:'Señal de evacuación',d:'En el muro: al salir de cada habitación, donde hay que girar y en los pasillos principales. Indica el recorrido más corto hasta la salida.',p:g=>senalEv(g,0,0,1,0,false,true)},
+  {id:'sala',n:1,t:'Habitación por revisar',d:'Pasa por delante de su puerta. Compruebas que no queda nadie y la cierras (sin llave): +150. Cerrada, frena el humo y el fuego.',p:icoSala},
   {id:'corto',n:2,t:'Cortocircuito',d:'Sale del cuadro eléctrico y te persigue si te acercas.',p:dibRiesgo('corto')},
   {id:'ascensor',n:2,t:'Ascensor',d:'No lo pises: en una evacuación no se usa (−100).',p:dibObj('🛗')},
   {id:'cosa',n:2,t:cosa,d:'No vuelvas a por nada (−50): los riesgos corren más rápido 5 s.',p:dibObj(lg.cosa)},
   {id:'puerta',n:2,t:'Puerta cortafuegos',d:'Se cierra al pasar y frena a los riesgos.',p:(g,X,Y)=>{g.fillStyle='#8e9a94';g.fillRect(0,0,T,4);g.fillRect(0,T-4,T,4);barro(g,q=>rr(q,X-2.5,3,5,T-6,2.5),'#d33a1f',X,Y,7,true)}},
-  {id:'visita',n:2,t:'Visita (borde azul)',d:'Pásale por encima y te sigue: si sale contigo, +300.',p:(g,X,Y)=>pintaPJ(g,X,Y,T*.46,[0,0],{t:1,borde:'#2f7fd0',visita:true})},
+  {id:'visita',n:2,t:'Visita (borde azul)',d:'Espera junto a una habitación. Pásale por encima y te sigue: si sale contigo, +300.',p:(g,X,Y)=>pintaPJ(g,X,Y,T*.46,[0,0],{t:1,borde:'#2f7fd0',visita:true})},
   {id:'derrame',n:3,t:'Derrame',d:'Sale del bidón volcado y se mueve al azar: nunca sabes por dónde irá.',p:dibRiesgo('derrame')},
   {id:'niebla',n:3,t:'Humo denso',d:'Solo ves cerca de ti; los ojos de los riesgos y las fichas brillan entre el humo.',p:(g,X,Y)=>{g.fillStyle='#4a4f4c';rr(g,0,0,T,T,5);g.fill();
    const gr=g.createRadialGradient(X,Y,1,X,Y,T*.5);gr.addColorStop(0,'rgba(220,226,222,.9)');gr.addColorStop(1,'rgba(220,226,222,0)');g.fillStyle=gr;g.fillRect(0,0,T,T);pintaPJ(g,X,Y,T*.3,[1,0],{t:1})}}];
  if(l.premio){const P=PREMIOS[l.premio];C.push({id:l.premio,n,t:P.n[0].toUpperCase()+P.n.slice(1),d:`Si aparece, cógelo: ${P.ley}.`,p:dibObj(P.i)})}
  const fila=c=>`<li>${icoLey(c.id+(c.id==='cosa'?lg.cosa:''),c.p)}<span><b>${c.t}</b><br>${c.d}</span></li>`;
  if(l.simulacro){const S=[C[0],
+   {id:'aula',t:'Tu aula',d:'Empiezas dentro, en la puerta. Sal y sigue las señales; las otras aulas están cerradas.',p:icoSala},
    {id:'senal',t:'Señal de evacuación',d:'Brilla en la oscuridad y marca el recorrido de evacuación: síguela. Si sales por otro lado, +1 s.',p:g=>senalEv(g,0,0,1,0,false,true)},
    {id:'luzem',t:'Alumbrado de emergencia',d:'Luminarias en cruces y puertas: se encienden solas cuando se va la luz.',p:(g,X,Y)=>{g.fillStyle='#0b1512';rr(g,0,0,T,T,5);g.fill();g.drawImage(sprLuzEmergencia(),0,0,T,T)}},
    {id:'contadores',t:'Sala de contadores',d:'Por el camino, el fuego llega aquí y se va la luz.',p:g=>puertaContadores(g,{x:0,y:0})},
    {id:'apagon',t:'Apagón',d:'Sin luz solo ves cerca de ti, pero las señales de evacuación brillan.',p:(g,X,Y)=>{g.fillStyle='#0b1512';rr(g,0,0,T,T,5);g.fill();const gr=g.createRadialGradient(X,Y,1,X,Y,T*.5);gr.addColorStop(0,'rgba(255,240,200,.55)');gr.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=gr;g.fillRect(0,0,T,T);pintaPJ(g,X,Y,T*.3,[1,0],{t:1})}},
-   {id:'puesto',t:'Tu puesto',d:'Aquí empiezas, lejos de la salida.',p:g=>mesaPuesto(g,0,0)},
    {id:'supuesto',t:'Supuesto: pasillo cortado',d:'Más adelante se corta un pasillo: sigue las señales nuevas del recorrido alternativo.',p:g=>cinta(g,0,0)},
    Object.assign({},C.find(c=>c.id==='salida'),{d:'Cambia de sitio en cada partida, y tú empiezas lejos de ella.'}),
-   {id:'falsa',t:'Puerta que no es salida',d:'Almacén, archivo… Si vas hacia ella, +3 s.',p:g=>puertaFalsa(g,0,0)},
+   {id:'falsa',t:'Puerta que no es salida',d:'Almacén, archivo… Llevan al lado la señal «Sin salida». Si vas hacia una, +3 s.',p:g=>puertaFalsa(g,0,0,true)},
    {id:'humosim',t:'Pasillo con humo',d:'Agáchate para cruzarlo (botón del muñeco a gatas o barra espaciadora): vas más lento, pero no toses. De pie, +2 s.',p:g=>{humoCelda(g,0,0,0,0);pintaPJ(g,T/2,T/2,T*.42,[1,0],{t:1,agachado:true});humoCelda(g,0,0,0,1)}},
    {id:'sombra',t:'Tu sombra',d:'Repite tu mejor recorrido con esa salida: ¡gánale!',p:(g,X,Y)=>{pintaPJ(g,X,Y,T*.46,[1,0],{t:1});g.fillStyle='rgba(233,220,195,.55)';g.fillRect(0,0,T,T)}},
    Object.assign({},C.find(c=>c.id==='ascensor'),{d:'No lo pises: suma 5 s a tu tiempo.'}),Object.assign({},C.find(c=>c.id==='cosa'),{d:'No vuelvas a por nada: suma 3 s.'})];
@@ -833,19 +854,19 @@ function presentaNivel(n,oficial){
  const reglas=l.simulacro?[
    'Muévete con las flechas, W A S D, deslizando el dedo o con la cruceta de la pantalla.',
    'La <b>salida de emergencia</b> cambia de sitio en cada partida y empiezas lejos de ella. Hay puertas que no son salidas (si vas hacia una, +3 s). Las <b>señales verdes</b> marcan el recorrido de evacuación: si en una señal sales por otro lado que el de la flecha, +1 s. El reloj corre desde que te mueves.',
-   'Por el camino, el fuego llega a la sala de contadores y hay un <b>apagón</b>: solo ves cerca de ti y lo que alumbran las luminarias de <b>emergencia</b> (cruces y puertas), pero las señales de evacuación brillan en la oscuridad. Empiezas en <b>tu puesto</b>; al salir, preséntate al <b>recuento</b> en el punto de encuentro.',
+   'Por el camino, el fuego llega a la sala de contadores y hay un <b>apagón</b>: solo ves cerca de ti y lo que alumbran las luminarias de <b>emergencia</b> (cruces y puertas), pero las señales de evacuación brillan en la oscuridad. Empiezas en la puerta de <b>tu aula</b>; al salir, preséntate al <b>recuento</b> en el punto de encuentro.',
    'Más adelante llega el <b>supuesto</b>: se corta un pasillo de tu recorrido y las señales cambian al <b>recorrido alternativo</b>. Síguelas.',
    'Hay <b>pasillos con humo</b>: agáchate para cruzarlos (botón del muñeco a gatas o barra espaciadora; vuelve a pulsar para levantarte). Agachado vas más lento; de pie en el humo toses y suma 2 s.',
    'Estrellas por tiempo: cuanto más cerca del camino más corto, más estrellas. Tu <b>sombra</b> repite tu mejor recorrido con esa misma salida.',
    `Trampas: el <b>ascensor 🛗</b> suma 5 segundos y volver a por ${lg.cosaN} ${lg.cosa}, 3 segundos.`,
    'No cuenta para nota: es para entrenar y batir tu mejor tiempo.']:[
+   '<b>No evacúas por tu cuenta: eres del equipo de alarma y evacuación.</b> El plan de autoprotección da a cada miembro una zona; la tuya es esta planta. Compruebas que no queda nadie, cierras las puertas, sales la última y avisas al jefe de emergencia. El resto del personal solo tiene que salir por el recorrido señalizado.',
    'Muévete con las flechas, W A S D, deslizando el dedo o con la cruceta de la pantalla. Puedes pulsar la dirección antes de llegar al cruce.',
    `Pisa las <b>${FICHAS_N} fichas de actuación 📋</b>: el juego se para y tienes <b>${SEGUNDOS} segundos</b> para elegir entre cuatro respuestas. Aciertas: +250 (con racha, hasta el doble). Fallas: −50.`,
-   'Revisa la planta: cada tramo de pasillo revisado (los oscuros), +10. Con las fichas respondidas y el 80 % de los pasillos revisados, la planta está revisada: la <b>salida de emergencia</b> está siempre abierta, pero tú sales la última.',
+   `Revisa las <b>habitaciones</b> de la planta (aseo, almacén, despacho…): pasa por delante de cada puerta: compruebas que no queda nadie y la cierras (sin llave), +150. Cerrada, frena el humo y el fuego. Con las fichas respondidas y todas las habitaciones revisadas, la planta está revisada: sigue las <b>señales de evacuación</b> 🟩 (en el muro: al salir de cada habitación y donde hay que girar) hasta la <b>salida de emergencia</b> (está siempre abierta, pero tú sales la última).`,
    `Pulsa un <b>pulsador de alarma</b>: llega el <b>equipo de primera intervención</b> y durante ${EQUIPO_S} s los riesgos retroceden; si alcanzas uno, queda controlado (+50, +100, +150, +200).`,
-   ...(n>=2?[`Trampas: el <b>ascensor 🛗</b> (−100: en una evacuación no se usa) y ${lg.cosaN} ${lg.cosa} (−50: no se vuelve a por objetos y los riesgos corren más rápido 5 s). Las <b>puertas cortafuegos</b> se cierran al pasar y frenan a los riesgos.`,'Acompaña a la <b>visita</b> (el muñeco de borde azul): te sigue y, si llega contigo a la salida, +300.']:[]),
+   ...(n>=2?[`Trampas: el <b>ascensor 🛗</b> (−100: en una evacuación no se usa) y ${lg.cosaN} ${lg.cosa} (−50: no se vuelve a por objetos y los riesgos corren más rápido 5 s). Las <b>puertas cortafuegos</b> se cierran al pasar y frenan a los riesgos.`,'Acompaña a la <b>visita</b> (el muñeco de borde azul): espera junto a una de las habitaciones, te sigue y, si llega contigo a la salida, +300.']:[]),
    ...(l.niebla?['Hay <b>humo</b>: solo ves lo que tienes cerca.']:[]),
-   'En cada partida hay un <b>pasillo cortado 🚧</b> distinto: busca otro recorrido, como hace el plan de evacuación con sus recorridos alternativos.',
    ...(l.premio?[`Ojo al <b>${PREMIOS[l.premio].n} ${PREMIOS[l.premio].i}</b>: aparece un rato en algún pasillo; si llegas a tiempo, +50 y ${PREMIOS[l.premio].regla}.`]:[]),
    'Las estrellas dependen solo de las fichas: 3, 4 o 5 bien de 6. La salida, la visita y las vidas que te queden suman puntos.',
    'Tienes 3 vidas. Si las pierdes, el equipo de evacuación te saca y respondes seguidas las fichas que te falten.'];
@@ -906,11 +927,13 @@ function empieza(n,oficial){
   if(l.simulacro&&(c==='F'||c==='o'||c==='V'))st.map[y][x]='.';
   if(c==='S')st.salida=[x,y];
  }
- if(!l.simulacro)cortaPasillo();
+ st.origenes=l.simulacro?{}:ORIGENES[l.lab]||{};   /* en el simulacro no hay emergencia ni origen (antes de colocar visita y señales: que respiren) */
+ /* 16-12-2026: sin pasillo cortado en los niveles 1-3 (José: «vamos a dar algo más de salida»); el simulacro conserva su supuesto */
  if(!l.simulacro)apartaFichas();
  if(l.simulacro){st.senalesTot=0;for(const r of st.map)for(const c of r)if(c==='.')st.senalesTot++;preparaSimulacro()}
  if(l.n===1)for(const r of st.map)for(let x=0;x<r.length;x++)if('ABV'.includes(r[x]))r[x]='.';
- st.origenes=l.simulacro?{}:ORIGENES[l.lab]||{};   /* en el simulacro no hay emergencia ni origen */
+ if(!l.simulacro&&SALAS_PLANO[l.lab])montaSalas();else if(!l.simulacro)eligeSalas(mapa);
+ if(!l.simulacro)ponSenalesPlanta();
  st.riesgos=l.riesgos.map((k,i)=>{const o=st.origenes[ORIGEN[k]];return {k,o,cx:o[0],cy:o[1],d:[0,0],p:0,estado:'casa',sale:1.5+i*3.5}});
  st.capa=null;st.capaObj=null;
  st.vivas=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if('oFVDS'.includes(st.map[y][x]))st.vivas.push([x,y]);
@@ -950,22 +973,9 @@ function apartaFichas(){
   if(mejor)st.map[mejor[1]][mejor[0]]='F';else st.map[y][x]='F';
  }
 }
-/* 23-11-2026 (informe, «ganas de repetir»): en cada partida, un pasillo cortado (🚧) distinto. Se corta un tramo entero entre dos
-   cruces, sin nada encima y lejos del inicio, y solo si después todo sigue siendo alcanzable y no queda ningún callejón sin salida
-   (los laberintos no tienen ninguno). Cuenta como pared para todos; sus tramos dejan de contar para el 80 % */
+/* casillas andables (la «X» es el pasillo cortado del supuesto del simulacro, que cuenta como pared) */
 const andable=c=>c!=='#'&&c!=='X';
 function grado(x,y){let g=0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])if(andable(celda(x+dx,y+dy)))g++;return g}
-function tramosCortables(){
- const H=st.H,W=st.W,orig=Object.values(st.origenes||ORIGENES[st.l.lab]||{}).map(o=>o.join()),vistos=new Set(),c=[];
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!andable(celda(x,y))||grado(x,y)<3)continue;
-  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){let X=x+dx,Y=y+dy;const t=[];
-   while(andable(celda(X,Y))&&grado(X,Y)===2){t.push([X,Y]);const nx=[[1,0],[-1,0],[0,1],[0,-1]].find(([a,b])=>andable(celda(X+a,Y+b))&&!(X+a===(t.length>1?t[t.length-2][0]:x)&&Y+b===(t.length>1?t[t.length-2][1]:y)));if(!nx)break;X+=nx[0];Y+=nx[1]}
-   if(!t.length||!andable(celda(X,Y))||grado(X,Y)<3)continue;
-   const k=t.map(p=>p.join()).sort().join(';');if(vistos.has(k))continue;vistos.add(k);
-   if(t.some(([a,b])=>!' .'.includes(st.map[b][a])||orig.includes(a+','+b)||Math.abs(a-st.inicio[0])+Math.abs(b-st.inicio[1])<4||(st.salida&&Math.abs(a-st.salida[0])+Math.abs(b-st.salida[1])<3)))continue;
-   c.push(t)}}
- return c;
-}
 function todoAlcanzable(){
  const H=st.H,W=st.W,d=st.map.map(r=>r.map(()=>0)),q=[st.inicio];d[st.inicio[1]][st.inicio[0]]=1;let n=1,tot=0;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(andable(celda(x,y)))tot++;
@@ -973,14 +983,6 @@ function todoAlcanzable(){
  if(n!==tot)return false;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(andable(celda(x,y))&&celda(x,y)!=='S'&&grado(x,y)<2)return false;
  return true;
-}
-function cortaPasillo(){
- for(const t of baraja(tramosCortables())){
-  const antes=t.map(([x,y])=>st.map[y][x]);t.forEach(([x,y])=>st.map[y][x]='X');
-  if(todoAlcanzable()){st.cortado=t;st.senalesTot-=antes.filter(c=>c==='.').length;return t}
-  t.forEach(([x,y],i)=>st.map[y][x]=antes[i]);
- }
- return null;
 }
 function ajustaLienzo(){
  const m=$('#marco');if(!m||!st.cv)return;
@@ -1073,7 +1075,7 @@ function alarma(){for(let i=0;i<3;i++){tono(880,.18,'square',.04,i*.4);tono(660,
 /* ===== Casillas ===== */
 const celda=(x,y)=>(st.map[y]||[])[x]||'#';
 function pasaJugador(x,y){const c=celda(x,y);if(c==='#'||c==='X'||c==='N')return false;if(c==='S')return st.abierta;return true}
-function pasaRiesgo(r,x,y){const c=celda(x,y);if(c==='#'||c==='S'||c==='X')return false;
+function pasaRiesgo(r,x,y){const c=celda(x,y);if(c==='#'||c==='S'||c==='X'||puertaCerrada(x,y))return false;
  if(c==='D'&&(st.puertas[x+','+y]||0)>st.tj)return false;return true}
 function centro(e){return [e.cx+e.d[0]*e.p,e.cy+e.d[1]*e.p]}
 
@@ -1153,8 +1155,13 @@ function mueveJugador(dt){
 function pisa(x,y){
  const c=celda(x,y), lg=LG(), [px,py]=[x*T+T/2,y*T+T/2];
  st.huella.push([x,y]);if(st.huella.length>12)st.huella.shift();
+ if(st.salaDe){const i=st.salaDe[x+','+y],antes=st.dentro;st.dentro=i===undefined?-1:i;
+  if(i!==undefined&&!st.salas[i].ok)revisaSala(st.salas[i],px,py);
+  if(antes>=0&&st.dentro!==antes&&st.salas[antes].ok){tono(150,.08,'square',.05);tono(110,.1,'square',.04,.06)}   /* al salir, cierras la puerta */
+  if(antes!==st.dentro)st.capaObj=null}
+ else if(!st.l.simulacro){const s=(st.salas||[]).find(q=>!q.ok&&q.fx===x&&q.fy===y);if(s)revisaSala(s,px,py)}   /* en el simulacro no se revisa */
  if(st.premio&&st.premio.x===x&&st.premio.y===y)cogePremio();
- if(c==='.'){st.map[y][x]=' ';st.senales++;if(!st.l.simulacro){suma(PUNTOS.senal)}if(st.senales%3===0)tono(940,.03,'sine',.018);abreSalida()}
+ if(c==='.'){st.map[y][x]=' ';st.senales++}
  else if(c==='o'){st.map[y][x]=' ';st.equipo=st.tj+EQUIPO_S;st.controlados=0;
   aviso('🧯 ¡Llega el equipo de primera intervención!',`Has dado la alarma: los riesgos retroceden ${EQUIPO_S} s`,2000);for(let i=0;i<3;i++)tono(i%2?740:988,.12,'square',.035,i*.14)}
  else if(c==='F'){st.map[y][x]=' ';abreFicha()}
@@ -1170,12 +1177,156 @@ function pisa(x,y){
 /* la salida está siempre abierta (RD 486/1997: las puertas de emergencia no se cierran con llave); quien no ha terminado es el equipo */
 function avisaSalida(){
  if(st.tj<st.avisoSalida)return;st.avisoSalida=st.tj+3;
- const f=st.fichas.length-st.k,pc=Math.max(0,80-Math.floor(st.senales/Math.max(1,st.senalesTot)*100));
- aviso('🚪 Aún no: eres del equipo de evacuación',[f?`${f} ${f===1?'ficha':'fichas'}`:'',pc?`${pc} % de pasillos`:''].filter(Boolean).join(' y ')+' por revisar',2200);
+ const f=st.fichas.length-st.k,s=salasFaltan();
+ aviso('🚪 Aún no: eres del equipo de evacuación',[f?`${f} ${f===1?'ficha':'fichas'}`:'',s?`${s} ${s===1?'habitación':'habitaciones'}`:''].filter(Boolean).join(' y ')+' por revisar',2200);
+}
+const salasFaltan=()=>(st.salas||[]).filter(s=>!s.ok).length;
+/* elige las salas de la planta: puertas en muros que dan a un pasillo, mejor en bloques gruesos (detrás hay una sala), lejos de
+   tu puesto, de la salida y entre sí; nunca en la sala de contadores ni en el muro exterior */
+function eligeSalas(mapa){
+ const N=SALAS_N[st.l.n]||4,W=st.W,H=st.H,orig=(x,y)=>(mapa[y]||'')[x]||'#',[px,py]=st.inicio||[0,0],[sx,sy]=st.salida||[0,0];
+ const cand=[];
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+  if(st.map[y][x]!=='#'||'G-'.includes(orig(x,y)))continue;
+  for(const [dx,dy] of [[0,1],[0,-1],[1,0],[-1,0]]){const fx=x+dx,fy=y+dy;if(st.map[fy][fx]!=='.')continue;
+   if(Math.abs(fx-px)+Math.abs(fy-py)<3||Math.abs(fx-sx)+Math.abs(fy-sy)<3)continue;
+   cand.push({x,y,dx,dy,fx,fy,grueso:celda(x-dx,y-dy)==='#'&&!'G-'.includes(orig(x-dx,y-dy))})}
+ }
+ const pool=baraja(cand.filter(c=>c.grueso)).concat(baraja(cand.filter(c=>!c.grueso)));
+ const sel=[];
+ while(sel.length<N&&pool.length){
+  let mejor=0,mv=-1;
+  pool.forEach((c,i)=>{if(sel.some(s=>s.fx===c.fx&&s.fy===c.fy||s.x===c.x&&s.y===c.y))return;
+   const d=sel.length?Math.min(...sel.map(s=>Math.abs(s.fx-c.fx)+Math.abs(s.fy-c.fy))):99,v=Math.min(d,8)*10+(c.grueso?5:0)+Math.random();if(v>mv){mv=v;mejor=i}});
+  if(mv<0)break;sel.push(pool.splice(mejor,1)[0]);
+ }
+ const cic=typeof cicloJugador==='function'?cicloJugador():ciclo(),lg=LG();
+ const nombres=[[SALA_SECTOR[cic]||'Taller',lg.icono||'🛠️']].concat(baraja(SALAS_COMUNES));
+ st.salas=sel.map((s,i)=>Object.assign(s,{n:nombres[i%nombres.length][0],ico:nombres[i%nombres.length][1],ok:false}));
+ st.salasOk=0;
+ /* la visita espera en una de las salas (niveles 2 y 3): la más lejana de tu puesto */
+ if(st.l.n>=2&&st.salas.length){let vx=-1,vy=-1;st.map.forEach((r,y)=>r.forEach((c,x)=>{if(c==='V'){vx=x;vy=y}}));
+  if(vx>=0){const s=st.salas.reduce((m,q)=>Math.abs(q.fx-px)+Math.abs(q.fy-py)>Math.abs(m.fx-px)+Math.abs(m.fy-py)?q:m);st.map[vy][vx]='.';st.map[s.fy][s.fx]='V'}}
+}
+const esPuerta=(i,x,y)=>st.salas[i].p[0]===x&&st.salas[i].p[1]===y;
+/* habitaciones del plano: nombres (la del ciclo y las comunes), celdas de cada una y la visita esperando en la más lejana */
+function montaSalas(){
+ const cic=typeof cicloJugador==='function'?cicloJugador():ciclo(),lg=LG();
+ const nombres=[[SALA_SECTOR[cic]||'Taller',lg.icono||'🛠️']].concat(baraja(SALAS_COMUNES));
+ st.salaDe=null;st.dentro=-1;st.salasOk=0;
+ st.salas=SALAS_PLANO[st.l.lab].map((s,i)=>{const dx=s.p[0]-s.f[0],dy=s.p[1]-s.f[1];
+  return {r:s.r,p:s.p,dx,dy,x:s.p[0],y:s.p[1],fx:s.f[0],fy:s.f[1],n:nombres[i%nombres.length][0],ico:nombres[i%nombres.length][1],ok:false,plano:true,bloque:true}});
+ /* la visita espera junto a la habitación más lejana de tu puesto (niveles 2 y 3): al lado de la casilla de su puerta, no en ella,
+    para que no la tape la señal de esa salida (16-12-2026, José: «que no lo tape ninguna señal») */
+ if(st.l.n>=2){const [px,py]=st.inicio;let vx=-1,vy=-1;st.map.forEach((r,y)=>r.forEach((c,x)=>{if(c==='V'){vx=x;vy=y}}));
+  if(vx>=0){const s=st.salas.reduce((m,q)=>Math.abs(q.fx-px)+Math.abs(q.fy-py)>Math.abs(m.fx-px)+Math.abs(m.fy-py)?q:m),
+    lado=s.dy?[[s.fx-2,s.fy],[s.fx+2,s.fy],[s.fx-1,s.fy],[s.fx+1,s.fy]]:[[s.fx,s.fy-2],[s.fx,s.fy+2],[s.fx,s.fy-1],[s.fx,s.fy+1]],
+    ok=([x,y])=>celda(x,y)==='.'&&!st.salas.some(q=>Math.abs(q.fx-x)+Math.abs(q.fy-y)<2),
+    c=lado.find(c=>ok(c)&&!cercaDeCosa(...c,'V'))||lado.find(ok);   /* a dos casillas de la puerta y con aire (16-12-2026) */
+   if(c){st.map[vy][vx]='.';st.map[c[1]][c[0]]='V'}}}
+}
+/* puerta cerrada: no pasan los riesgos (con la habitación revisada y tú fuera) */
+const puertaCerrada=(x,y)=>st.salaDe&&st.salas.some((s,i)=>s.ok&&st.dentro!==i&&s.p[0]===x&&s.p[1]===y&&!(st.p.cx===x&&st.p.cy===y));
+function revisaSala(s,px,py){
+ s.ok=true;st.salasOk++;st.capaObj=null;
+ if(!st.l.simulacro)suma(PUNTOS.sala,px,py);
+ aviso(`${s.ico} ${s.n}: no queda nadie`,s.plano?'Al salir, cierra la puerta (sin llave): frena el humo y el fuego':'Revisada y con la puerta cerrada: frena el fuego y el humo',1800);
+ tono(520,.07,'square',.03);tono(390,.12,'square',.03,.08);
+ abreSalida();
+}
+/* habitación como en un plano, sobre su bloque: suelo de baldosa, el nombre y la puerta con su arco (abierta hasta que la revisas;
+   luego, cerrada y con la marca verde). Sus muros finos van en la capa de paredes (anilloSala) */
+function cajaSala(s){const [x0,y0,x1,y1]=s.r,m=MURO_M,w=4.2,X0=x0*T+m,X1=(x1+1)*T-m;return {X0,Y0:y0*T+m,X1,Y1:(y1+1)*T-m,w,
+ arriba:s.p[1]===y0&&s.dy>0,gx0:Math.max(s.p[0]*T+2.5,X0+w),gx1:Math.min((s.p[0]+1)*T-2.5,X1-w)}}   /* el hueco, dentro de la caja */
+function anilloSala(P,F,s){
+ const {X0,Y0,X1,Y1,w,arriba,gx0,gx1}=cajaSala(s),R=[0,0,0,0];
+ const lado=(y,hueco)=>{if(hueco){if(gx0>X0)for(const p of[P,F])rrc(p,X0,y,gx0-X0,w,R);if(X1>gx1)for(const p of[P,F])rrc(p,gx1,y,X1-gx1,w,R)}else for(const p of[P,F])rrc(p,X0,y,X1-X0,w,R)};
+ lado(Y0,arriba);lado(Y1-w,!arriba);
+ for(const p of[P,F]){rrc(p,X0,Y0+w,w,Y1-Y0-2*w,R);rrc(p,X1-w,Y0+w,w,Y1-Y0-2*w,R)}
+}
+function habitacion(g,s){
+ const {X0,Y0,X1,Y1,w,arriba,gx0,gx1}=cajaSala(s),X=X0+w,Y=Y0+w,W=X1-X0-2*w,H=Y1-Y0-2*w;
+ g.save();g.fillStyle=s.ok?'rgba(120,200,150,.2)':'rgba(255,236,200,.17)';g.fillRect(X,Y,W,H);
+ g.strokeStyle=s.ok?'rgba(150,230,180,.22)':'rgba(255,236,200,.16)';g.lineWidth=.6;   /* baldosas */
+ for(let x=X+T*.75;x<X+W-2;x+=T*.75){g.beginPath();g.moveTo(x,Y+1);g.lineTo(x,Y+H-1);g.stroke()}
+ g.beginPath();g.moveTo(X+1,Y+H/2);g.lineTo(X+W-1,Y+H/2);g.stroke();g.restore();
+ /* el nombre: versalitas finas y espaciadas con un filete, apartado de la puerta */
+ const lejosPuerta=(s.p[0]-s.r[0])<(s.r[2]-s.p[0])?1:-1,cx=X+W/2,cy=Y+H/2,txt=s.n.toUpperCase(),
+  fuente=f=>`400 ${f}px "Gill Sans","Gill Sans MT","Lato",system-ui,sans-serif`;
+ g.save();g.textAlign='center';g.textBaseline='middle';
+ let fs=8,lin=[txt];const esp=f=>{g.font=fuente(f);if('letterSpacing' in g)g.letterSpacing=(f*.2).toFixed(1)+'px'};esp(fs);
+ const ancho=W-8;
+ if(g.measureText(txt).width>ancho&&txt.includes(' ')){const k=txt.lastIndexOf(' ');lin=[txt.slice(0,k),txt.slice(k+1)]}
+ while(fs>4.6&&Math.max(...lin.map(l=>g.measureText(l).width))>ancho){fs-=.3;esp(fs)}
+ const lh=fs*1.2,tw=Math.max(...lin.map(l=>g.measureText(l).width)),col=s.ok?'#bff5d4':'#fbeed6';
+ g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=2;g.shadowOffsetY=.6;g.fillStyle=col;
+ lin.forEach((l,i)=>g.fillText(l,cx,cy+(i-(lin.length-1)/2)*lh-(lin.length>1?0:1)));
+ if(lin.length===1){g.shadowColor='transparent';g.strokeStyle=col;g.globalAlpha=.55;g.lineWidth=.6;g.beginPath();g.moveTo(cx-tw*.32,cy+fs*.75);g.lineTo(cx+tw*.32,cy+fs*.75);g.stroke()}
+ g.restore();
+ if(s.ok){const R=T*.17,qx=X+(lejosPuerta>0?W-R-2:R+2),qy=Y+R+2;barro(g,q=>q.arc(qx,qy,R,0,7),'#2f8a5b',qx,qy,R,true);g.strokeStyle='#fff';g.lineWidth=1.4;g.lineCap='round';g.lineJoin='round';
+  g.beginPath();g.moveTo(qx-R*.45,qy);g.lineTo(qx-R*.1,qy+R*.38);g.lineTo(qx+R*.5,qy-R*.35);g.stroke()}
+ /* la puerta: bisagra en la jamba de fuera del bloque; abierta, girada hacia dentro con el arco discontinuo; cerrada, en el hueco */
+ const yb=arriba?Y0+w/2:Y1-w/2,sg=arriba?1:-1,haciaFuera=lejosPuerta<0,hx=haciaFuera?gx1:gx0,L=gx1-gx0,sx=haciaFuera?-1:1;
+ const cerr=[hx+sx*L,yb],abie=[hx,yb+sg*Math.min(L,H+w*.5)];
+ if(!s.ok&&!s.cerrada){g.save();g.setLineDash([2.2,2.2]);g.strokeStyle='rgba(255,236,200,.6)';g.lineWidth=.9;g.beginPath();
+  const a0=Math.atan2(cerr[1]-yb,cerr[0]-hx),a1=Math.atan2(abie[1]-yb,abie[0]-hx);let d=a1-a0;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;
+  g.arc(hx,yb,Math.hypot(abie[0]-hx,abie[1]-yb),a0,a0+d,d<0);g.stroke();g.restore()}
+ const [ex,ey]=s.ok||s.cerrada?cerr:abie;   /* «cerrada»: las otras aulas del simulacro */
+ g.save();g.lineCap='round';g.strokeStyle='rgba(0,0,0,.3)';g.lineWidth=3.8;g.beginPath();g.moveTo(hx+.7,yb+1.1);g.lineTo(ex+.7,ey+1.1);g.stroke();
+ g.strokeStyle=s.ok?'#8a5a32':'#b07a45';g.lineWidth=3;g.beginPath();g.moveTo(hx,yb);g.lineTo(ex,ey);g.stroke();
+ g.strokeStyle='rgba(255,230,190,.45)';g.lineWidth=.9;g.beginPath();g.moveTo(hx,yb-.7);g.lineTo(ex,ey-.7);g.stroke();
+ g.fillStyle='#5d3a20';g.beginPath();g.arc(hx,yb,1.6,0,7);g.fill();g.restore();
+}
+/* puerta de una sala, de plastilina, en el muro: marrón con su placa; revisada, cerrada con el cartel verde «✓» */
+function puertaSala(g,s){
+ const X0=s.x*T+2,Y0=s.y*T+2,L=T-4,X=s.x*T+T/2,Y=s.y*T+T/2;
+ if(!s.ok&&s.fx!==undefined){const hx=s.fx*T+T/2,hy=s.fy*T+T/2,gr=g.createRadialGradient(hx,hy,1,hx,hy,T*.62);   /* felpudo de luz: aquí se revisa */
+  gr.addColorStop(0,'rgba(252,209,0,.38)');gr.addColorStop(1,'rgba(252,209,0,0)');g.fillStyle=gr;g.fillRect(hx-T,hy-T,2*T,2*T)}
+ barro(g,q=>rr(q,X0+L*.1,Y0+L*.04,L*.8,L*.92,3),s.ok?'#6f4a32':'#a8703f',X,Y,T*.5);
+ g.fillStyle='rgba(0,0,0,.16)';rr(g,X0+L*.2,Y0+L*.14,L*.6,L*.32,2);g.fill();rr(g,X0+L*.2,Y0+L*.54,L*.6,L*.32,2);g.fill();
+ g.fillStyle='#e8c46a';g.beginPath();g.arc(X0+L*.74,Y0+L*.52,1.4,0,7);g.fill();
+ const cx=X,cy=Y0+L*.32,R=L*.27;
+ if(s.ok){barro(g,q=>q.arc(cx,cy,R,0,7),'#2f8a5b',cx,cy,R,true);g.strokeStyle='#fff';g.lineWidth=2;g.lineCap='round';g.lineJoin='round';
+  g.beginPath();g.moveTo(cx-R*.45,cy);g.lineTo(cx-R*.1,cy+R*.38);g.lineTo(cx+R*.5,cy-R*.35);g.stroke()}
+ else{barro(g,q=>q.arc(cx,cy,R,0,7),'#f3ead9',cx,cy,R,true);   /* sin emoji en el laberinto (lote 6): una personita de plastilina, «¿queda alguien?» */
+  barro(g,q=>q.arc(cx,cy-R*.32,R*.26,0,7),'#1d5fa0',cx,cy-R*.32,R*.26,true);
+  barro(g,q=>{q.moveTo(cx-R*.5,cy+R*.62);q.quadraticCurveTo(cx-R*.48,cy,cx,cy);q.quadraticCurveTo(cx+R*.48,cy,cx+R*.5,cy+R*.62);q.closePath()},'#1d5fa0',cx,cy+R*.3,R*.5,true)}
+}
+/* 16-12-2026 (José: «que parezcan puestas bien y no en cualquier sitio»): las señales son del edificio, no tuyas: están desde el
+   principio y no te siguen. Como manda la norma (CTE DB-SI 7 y UNE 23034), una en cada cruce donde puedas dudar y otra al salir de
+   cada habitación (origen de evacuación), apuntando por el recorrido más corto a la salida. Van colgadas del muro que tienes delante
+   al llegar; en los cruces de cuatro, en banderola (colgada del techo, en mitad del cruce) */
+function ponSenalesPlanta(){
+ const d=distDesde(...st.salida,true),H=st.H,W=st.W,pasa=(x,y)=>{const c=celda(x,y);return c!=='#'&&c!=='X'},out=[],ya=new Set();
+ const dir=(x,y)=>{for(const [dx,dy] of [[0,-1],[-1,0],[1,0],[0,1]]){const v=(d[y+dy]||[])[x+dx];if(v>=0&&v<d[y][x])return [dx,dy]}return null};
+ const muro=(x,y,a,b)=>celda(x+a,y+b)==='#';
+ /* pon(x,y, hacia dónde vas al llegar): la señal va en el muro que tienes DELANTE al llegar; si delante está abierto, en el muro
+    contrario a donde hay que girar (lo ves de frente al girar) o en cualquiera; sin muros, en banderola */
+ const pon=(x,y,llega)=>{if(ya.has(x+','+y)||!(d[y]&&d[y][x]>=2))return;const va=dir(x,y);if(!va)return;
+  let w=null;if(llega&&muro(x,y,...llega))w=llega;else if(muro(x,y,-va[0],-va[1]))w=[-va[0],-va[1]];
+  else w=[[0,1],[0,-1],[-1,0],[1,0]].find(([a,b])=>muro(x,y,a,b))||null;
+  ya.add(x+','+y);out.push([x,y,va[0],va[1],w?0:1,w])};
+ /* 16-12-2026 (José: «la señal enfrente de la habitación, para que la vean al salir»): al salir de cada habitación, en el muro de
+    enfrente de la puerta (origen de evacuación); y en los cruces donde el recorrido de cada habitación GIRA, a 4 casillas o más de
+    otra. José (16-12-2026): «no pondría tantas, que no parezca menos pacman»: se probó cubrir toda la planta (CTE DB-SI 3 §7 c) y
+    salían 21-31 por nivel; el juego simplifica: habitación, giros y salida. Todas pequeñas, en el muro */
+ const salas=(st.salas||[]).filter(s=>s.plano);
+ for(const s of salas)pon(s.fx,s.fy,[-s.dx,-s.dy]);
+ const D4=[[0,-1],[-1,0],[1,0],[0,1]],gr=(x,y)=>D4.filter(([a,b])=>pasa(x+a,y+b)&&celda(x+a,y+b)).length;
+ const libre=(x,y)=>out.every(([a,b])=>Math.abs(a-x)+Math.abs(b-y)>=4);
+ for(const s of salas){let x=s.fx,y=s.fy,prev=null,n=0;
+  while(d[y]&&d[y][x]>0&&n++<400){const va=dir(x,y);if(!va)break;
+   if(prev&&(va[0]!==prev[0]||va[1]!==prev[1])&&gr(x,y)>=3&&libre(x,y)){const nx=x+va[0],ny=y+va[1];
+    if(d[y][x]<=2);   /* junto a la salida no hace falta: ya se ve */
+    else if(cercaDeCosa(x,y)&&celda(nx,ny)==='.'&&!cercaDeCosa(nx,ny)&&libre(nx,ny))pon(nx,ny,va);else pon(x,y,prev)}   /* con aire (16-12-2026) */
+   prev=va;x+=va[0];y+=va[1]}}
+ for(const o of out)o.push(SEN_ESC);
+ cubreSenales(out,d,SEN_COBERTURA);
+ st.senEv=out;st.senNuevas=null;
 }
 function abreSalida(){
  if(st.abierta||st.l.simulacro)return;
- if(st.k>=st.fichas.length&&st.senales>=st.senalesTot*.8){st.abierta=true;aviso('✅ ¡Planta revisada!','No queda nadie: sal por la salida de emergencia',2200);tono(660,.1);tono(880,.1,'sine',.06,.1);tono(1100,.16,'sine',.06,.2)}
+ if(st.k>=st.fichas.length&&!salasFaltan()){st.abierta=true;st.senNuevas=(st.senEv||[]).slice();st.tSup=st.tj;aviso('✅ ¡Planta revisada!','Avisas al jefe de emergencia: zona sin nadie. Ahora, sigue las señales hasta la salida',2800);tono(660,.1);tono(880,.1,'sine',.06,.1);tono(1100,.16,'sine',.06,.2)}
 }
 /* ===== Riesgos ===== */
 const retroceden=()=>st.equipo>st.tj;
@@ -1229,7 +1380,7 @@ function decide(r){
 function mueveRiesgo(r,dt){
  if(st.quietos>st.tj&&r.estado==='fuera')return;
  if(r.estado==='casa'){if(st.tj>=r.sale){r.estado='fuera';r.d=[0,0];r.p=0;r.hist=[];r.busca=0;r.ronda=null}else return}
- let v=st.l.vr*(retroceden()?.6:1)*(st.prisa>st.tj?1.35:1);
+ let v=st.l.vr*(retroceden()?.6:1)*(st.prisa>st.tj?1.35:1)*((r.k==='fuego'||r.k==='humo')&&!st.salaDe?1-.04*(st.salasOk||0):1);   /* puertas en los muros (sin plano): frenan fuego y humo */
  let paso=v*dt;
  while(paso>0){
   if(!r.d[0]&&!r.d[1]){decide(r);if(!r.d[0]&&!r.d[1])return}
@@ -1404,6 +1555,8 @@ function final(est,salio){
    4) Estrellas por tiempo, contra lo que se tarda por el camino más corto a toda velocidad. */
 const AGACHADO=.6;   /* agachado vas al 60 % */
 const PUERTAS_SIM=[[8,0],[0,7],[16,7],[0,15],[16,15],[2,20],[14,20]];
+/* las tres aulas del simulacro (bloques de 3×3 en LABERINTOS.sim, tallados por generar_pacman.py): r, puerta p y casilla de delante f */
+const AULAS_SIM=[{r:[2,2,4,4],p:[4,4],f:[4,5]},{r:[12,2,14,4],p:[12,4],f:[12,5]},{r:[2,16,4,18],p:[4,16],f:[4,15]}];   /* la de abajo a la derecha, quitada (José: «más pasillos, menos simetría») */
 const FALSAS=['Almacén','Archivo','Cuarto de limpieza','Sala de máquinas'];
 /* distancias, en casillas, desde una puerta del muro hacia dentro (sin cruzar otras puertas ni pasillos cortados) */
 /* sinTrampas: el recorrido de evacuación no pasa por el ascensor ni por tus cosas (las señales no pueden llevarte a una trampa) */
@@ -1423,36 +1576,52 @@ function preparaSimulacro(){
  for(const r of st.map)for(let x=0;x<r.length;x++)if(r[x]==='S')r[x]='#';
  const real=Math.floor(Math.random()*PUERTAS_SIM.length),[rx,ry]=PUERTAS_SIM[real];
  st.map[ry][rx]='S';st.salida=[rx,ry];
- const d=distDesde(rx,ry,true),libre=(x,y)=>' .'.includes(celda(x,y));
- let mx=0;d.forEach((r,y)=>r.forEach((v,x)=>{if(v>mx&&libre(x,y))mx=v}));
- const lejos=[];d.forEach((r,y)=>r.forEach((v,x)=>{if(v>=mx*.85&&libre(x,y))lejos.push([x,y])}));
- const p1=lejos.reduce((m,c)=>d[c[1]][c[0]]>d[m[1]][m[0]]?c:m,lejos[0]),p2=lejos.reduce((m,c)=>Math.abs(c[0]-p1[0])+Math.abs(c[1]-p1[1])>Math.abs(m[0]-p1[0])+Math.abs(m[1]-p1[1])?c:m,p1);
- const puesto=Math.random()<.5?0:1,[sx,sy]=puesto?p2:p1;
- st.inicio=[sx,sy];Object.assign(st.p,{cx:sx,cy:sy,d:[0,0],q:[0,0],p:0});st.simIdx=real+'_'+puesto;
+ let d=distDesde(rx,ry,true);const libre=(x,y)=>' .'.includes(celda(x,y));
+ /* 16-12-2026 (José: «que empiece dentro de su aula»): empiezas en la puerta de TU AULA, la más lejana de la salida (el recorrido
+    es largo siempre). Las otras dos son aulas del centro, con la puerta cerrada: en el simulacro no se revisan (evacuas
+    como una persona más; revisar es del equipo de alarma y evacuación, niveles 1-3) */
+ const pasillo=(x,y)=>{let gr=0;for(const [a,b] of dirs)if(!'#XN'.includes(celda(x+a,y+b)))gr++;return gr===2&&libre(x,y)};
+ const caminoDe=(dd,x,y)=>{const c=[];while(dd[y][x]>0){c.push([x,y]);const n=dirs.find(([a,b])=>(dd[y+b]||[])[x+a]===dd[y][x]-1);if(!n)break;x+=n[0];y+=n[1]}return c};
+ const buscaSupuesto=(d,camino)=>{
+ for(const f of [.6,.45,.35]){const iT=Math.floor(camino.length*f),trig=camino[iT];let mejor=null;
+  for(let i=iT+3;i<camino.length-2;i++){const [cx,cy]=camino[i];if(!pasillo(cx,cy))continue;
+   const antes=st.map[cy][cx];st.map[cy][cx]='X';const d2=distDesde(rx,ry,true);st.map[cy][cx]=antes;
+   const alt=d2[trig[1]][trig[0]];if(alt<0)continue;const rodeo=alt-d[trig[1]][trig[0]];
+   /* dónde se separa el recorrido alternativo del de siempre: el aviso va 3 casillas antes de ESE cruce (puede ser antes del trig) */
+   let div=0;while(div<iT){const [ax,ay]=camino[div],[bx,by]=camino[div+1];if(d2[by][bx]!==d2[ay][ax]-1)break;div++}
+   if(div<5)continue;
+   if(rodeo>=4&&(!mejor||rodeo<mejor.rodeo))mejor={x:cx,y:cy,rodeo,d2,trig,iT,div,dTrig:d[trig[1]][trig[0]]}}
+  if(mejor){const iA=Math.max(2,mejor.div-3);mejor.dAviso=d[camino[iA][1]][camino[iA][0]];mejor.iA=iA;return mejor}}
+ return null};
+ const orden=AULAS_SIM.map((a,i)=>({a,i,v:d[a.f[1]][a.f[0]]})).sort((p,q)=>q.v-p.v);
+ /* la más lejana; si desde ella no cabe un supuesto justo (con la salida de la izquierda hay un pasillo paralelo casi igual de corto),
+    la siguiente. Siempre la misma para la misma salida: tu sombra compite en igualdad */
+ let puesto=0;for(let k=0;k<orden.length;k++){const [px,py]=orden[k].a.p;st.map[py][px]='.';const dd=distDesde(rx,ry,true);
+  const ok=buscaSupuesto(dd,caminoDe(dd,px,py));st.map[py][px]='#';if(ok){puesto=k;break}}
+ const tuya=orden[puesto].a,[sx,sy]=tuya.p;
+ st.map[sy][sx]='.';d=distDesde(rx,ry,true);   /* la puerta de tu aula, abierta: sales por ella */
+ const aulasCentro=baraja(['Conserjería','Laboratorio','Secretaría']);   /* José: «en lugar de biblioteca, conserjería» */
+ st.salas=AULAS_SIM.map(a=>{const mia=a===tuya;return {r:a.r,p:a.p,dx:a.p[0]-a.f[0],dy:a.p[1]-a.f[1],x:a.p[0],y:a.p[1],fx:a.f[0],fy:a.f[1],
+  n:mia?'Tu aula':aulasCentro.pop(),ico:'🏫',ok:false,cerrada:!mia,plano:true,bloque:true,tuya:mia}});
+ st.inicio=[sx,sy];Object.assign(st.p,{cx:sx,cy:sy,d:[0,0],q:[0,0],p:0});st.simIdx=real+'_'+puesto;st.p.cara=[tuya.f[0]-sx,tuya.f[1]-sy];
  /* puertas que no son salida: la más cercana al inicio (tienta) y dos más al azar */
  const otras=PUERTAS_SIM.map((p,i)=>i).filter(i=>i!==real),dIni=i=>distDesde(...PUERTAS_SIM[i])[sy][sx];
  otras.sort((a,b)=>dIni(a)-dIni(b));
  const falsas=[otras[0]].concat(baraja(otras.slice(1)).slice(0,2)),nombres=baraja(FALSAS);
  st.falsas={};falsas.forEach((i,k)=>{const [x,y]=PUERTAS_SIM[i];st.map[y][x]='N';st.falsas[x+','+y]={n:nombres[k],ya:false}});
- const pasillo=(x,y)=>{let gr=0;for(const [a,b] of dirs)if(!'#XN'.includes(celda(x+a,y+b)))gr++;return gr===2&&libre(x,y)};
- const caminoDe=(dd,x,y)=>{const c=[];while(dd[y][x]>0){c.push([x,y]);const n=dirs.find(([a,b])=>(dd[y+b]||[])[x+a]===dd[y][x]-1);if(!n)break;x+=n[0];y+=n[1]}return c};
  const camino=caminoDe(d,sx,sy),d0=d[sy][sx],enRuta=(x,y)=>camino.some(c=>c[0]===x&&c[1]===y);
  /* B) el supuesto: el corte va en un pasillo del camino, en su segunda mitad, que deje recorrido alternativo (el que menos
     rodeo exige, para que no sea un castigo); se anuncia al llegar a la mitad del camino (si ahí no cabe, antes). Siempre el mismo para la misma salida
     y el mismo puesto: así tu sombra compite en igualdad */
- st.supuesto=null;
- for(const f of [.6,.45,.35]){if(st.supuesto)break;const iT=Math.floor(camino.length*f),trig=camino[iT];let mejor=null;
-  for(let i=iT+3;i<camino.length-2;i++){const [cx,cy]=camino[i];if(!pasillo(cx,cy))continue;
-   const antes=st.map[cy][cx];st.map[cy][cx]='X';const d2=distDesde(rx,ry,true);st.map[cy][cx]=antes;
-   const alt=d2[trig[1]][trig[0]];if(alt<0)continue;const rodeo=alt-d[trig[1]][trig[0]];
-   if(rodeo>=4&&(!mejor||rodeo<mejor.rodeo))mejor={x:cx,y:cy,rodeo,d2,trig,iT,dTrig:d[trig[1]][trig[0]]}}
-  if(mejor)st.supuesto=mejor}
- const tramoAlt=st.supuesto?caminoDe(st.supuesto.d2,...st.supuesto.trig):[];
+ st.supuesto=buscaSupuesto(d,camino);
+ /* 16-12-2026 (revisión final): el corte se anuncia 3 casillas ANTES del cruce donde se separa el rodeo; antes se anunciaba en el
+    mismo cruce y, con la dirección ya pulsada, seguías recto y te comías +1 s por «ir contra la señal» sin tiempo de verla */
+ const tramoAlt=st.supuesto?caminoDe(st.supuesto.d2,...camino[st.supuesto.div]):[];   /* desde donde se separa */
  /* 27-11-2026 (José: «¿todo el rato se va la luz?»): se empieza con luz normal; hacia el 30 % del camino el fuego llega a la sala
     de contadores principal y se va la luz (siempre antes del pasillo cortado) */
  {/* antes del corte si cabe (al 28-38 % y 5 casillas antes); si el corte llega pronto, después, ya en el recorrido alternativo
      (nunca a la vez: un aviso taparía al otro; José vio el apagón a los 0,9 s) */
-  const iT=st.supuesto?st.supuesto.iT:camino.length,antes=iT-5>=Math.max(3,Math.floor(camino.length*.28));
+  const iT=st.supuesto?st.supuesto.iA:camino.length,antes=iT-5>=Math.max(3,Math.floor(camino.length*.28));   /* iA: donde se anuncia el corte */
   let pA,dA;st.apagonTras=false;
   if(antes){pA=camino[Math.min(Math.floor(camino.length*.38),iT-5)];dA=d}
   else if(tramoAlt.length>8){pA=tramoAlt[5];dA=st.supuesto.d2;st.apagonTras=true}
@@ -1460,9 +1629,10 @@ function preparaSimulacro(){
   st.apagonD=pA?dA[pA[1]][pA[0]]:Math.round(d0*.7);st.apagonT=0;
   /* la sala de contadores (José: «sitúala y que aparezca el fuego mientras juega»): una puerta en un muro que da a un pasillo (fuera del recorrido), a
      1-5 casillas de donde se va la luz, para que el fuego se vea al llegar */
-  st.contadores=null;if(pA){let m=null;for(let y=1;y<st.H-1;y++)for(let x=1;x<st.W-1;x++){if(celda(x,y)!=='#')continue;
+  const enAula=(x,y)=>AULAS_SIM.some(({r})=>x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3]);
+ st.contadores=null;if(pA){let m=null;for(let y=1;y<st.H-1;y++)for(let x=1;x<st.W-1;x++){if(celda(x,y)!=='#')continue;
    for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){if(!libre(x+a,y+b))continue;const dd=Math.abs(x+a-pA[0])+Math.abs(y+b-pA[1]);
-    if(dd<1||dd>5||enRuta(x+a,y+b))continue;if(!m||Math.abs(dd-3)<Math.abs(m.dd-3))m={x,y,a,b,dd}}}
+    if(dd<1||dd>5||enRuta(x+a,y+b)||cercaDeCosa(x+a,y+b)||cercaDeCosa(x,y)||enAula(x,y))continue;   /* nunca en el muro de un aula (tapaba su nombre) */if(!m||Math.abs(dd-3)<Math.abs(m.dd-3))m={x,y,a,b,dd}}}
    st.contadores=m}}
  /* humo: un tramo en la primera mitad del camino (lo vas a pisar seguro) y otro en el recorrido alternativo (o en otro pasillo) */
  st.humoSim={};let tr=0;const pon=cs=>{for(const [x,y] of cs)st.humoSim[x+','+y]=tr;tr++};
@@ -1477,15 +1647,50 @@ function preparaSimulacro(){
   if(otros.length)pon(otros[Math.floor(Math.random()*otros.length)])}
  st.tosido={};st.agachado=false;st.pens={puerta:0,senal:0,humo:0,trampa:0};
  /* tiempo ideal: el camino hasta el aviso del supuesto, el rodeo desde ahí y el humo agachado */
- const recorrido=st.supuesto?camino.slice(0,st.supuesto.iT).concat(tramoAlt):camino;
- const largo=st.supuesto?(d0-st.supuesto.dTrig)+st.supuesto.d2[st.supuesto.trig[1]][st.supuesto.trig[0]]:d0;
+ const recorrido=st.supuesto?camino.slice(0,st.supuesto.div).concat(tramoAlt):camino;
+ const largo=st.supuesto?(()=>{const S=st.supuesto,c=camino[S.iA];return (d0-S.dAviso)+S.d2[c[1]][c[0]]})():d0;   /* desde donde se anuncia el corte */
  const enHumo=recorrido.filter(c=>c.join(',') in st.humoSim).length;
  st.ideal=(largo+enHumo*(1/AGACHADO-1))/st.l.vp;
  st.metas=[st.ideal*1.3+1.5,st.ideal*1.8+3];   /* con margen: el piloto automático, perfecto, tarda ≈ ideal + 1 s */
  /* señales: solo en los cruces del recorrido de evacuación, separadas y no junto a la salida */
- st.senEv=senalesDe(camino,d);st.senOff=[];st.senPen={};
- st.sombra=null;try{const o=JSON.parse(ls.get('evac_sombra_'+st.simIdx,'')||'null');if(o&&o.p&&o.p.length>3)st.sombra=o}catch(e){}
+ st.senEv=cubreSenales(senalesDe(camino,d).map(s=>s.concat([0,muroFrente(s[0],s[1],[s[2],s[3]],d),SEN_ESC])),d,SEN_COBERTURA);st.senOff=[];st.senPen={};   /* pequeñas + término medio (16-12-2026) */
+ st.sombra=null;try{const o=JSON.parse(ls.get('evac_sombra2_'+st.simIdx,'')||'null');if(o&&o.p&&o.p.length>3)st.sombra=o}catch(e){}
  st.ruta=[];
+}
+const SEN_ESC=.62;   /* señales pequeñas, en el muro (revisión 16-12-2026) */
+/* 16-12-2026 (José: «que no se amontonen muchas cosas en un sitio, que todo respire»): ¿hay algo pegado a (x,y), también en diagonal?
+   Fichas, ascensor, tus cosas, visita, pulsadores, cortafuegos, puertas, salida, tu puesto, orígenes de los riesgos y sala de contadores */
+function cercaDeCosa(x,y,menos){
+ for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const c=celda(x+a,y+b);if(c&&'FABVoDNS'.includes(c)&&c!==menos)return true}
+ const pr=[st.inicio].concat(Object.values(st.origenes||{}),st.contadores?[[st.contadores.x,st.contadores.y]]:[]);
+ /* y la señal «Sin salida» de cada puerta falsa (a su derecha en los muros de arriba y abajo; encima en los laterales) */
+ for(const k in st.falsas||{}){const [fx,fy]=k.split(',').map(Number);if(fy===0||fy===st.H-1)pr.push([fx+1,fy],[fx+2,fy]);else pr.push([fx,fy-1],[fx,fy-2])}
+ return pr.some(q=>q&&Math.max(Math.abs(q[0]-x),Math.abs(q[1]-y))<=1);
+}
+/* TÉRMINO MEDIO (16-12-2026, José: «te has pasado… ¿no hay término medio?»). Cubrir el 100 % de la planta (CTE DB-SI 3 §7 c) pedía
+   21-31 señales por nivel («parece menos pacman»); solo habitaciones y giros, 5-7 («te has pasado»). Ahora, a las de las habitaciones
+   y los giros se añaden, de una en una, las que más planta dejan a la vista (en cruces y esquinas, nunca dos pegadas) hasta que se ve
+   una desde el SEN_COBERTURA de la planta (en línea recta o a 2 casillas al doblar la esquina). Cada una apunta por el recorrido más
+   corto según «d»; las añadidas llevan marca (índice 7): no penalizan y en el supuesto se reorientan */
+const SEN_COBERTURA=.75;
+function cubreSenales(lista,d,objetivo){
+ const H=st.H,W=st.W,pasa=(x,y)=>{const c=celda(x,y);return !!c&&c!=='#'&&c!=='X'&&c!=='N'&&c!=='S'},D4=[[1,0],[-1,0],[0,1],[0,-1]];
+ const gr=(x,y)=>D4.filter(([a,b])=>pasa(x+a,y+b)).length,recto=(x,y)=>gr(x,y)===2&&(pasa(x-1,y)&&pasa(x+1,y)||pasa(x,y-1)&&pasa(x,y+1));
+ /* lo que deja a la vista una señal: su pasillo en línea recta y, al doblar la esquina, lo que está a 2 casillas o menos */
+ const vista=(x,y)=>{const s=[x+','+y];for(const [a,b] of D4){let X=x+a,Y=y+b;while(pasa(X,Y)){s.push(X+','+Y);X+=a;Y+=b}}
+  for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++)if(Math.abs(a)+Math.abs(b)<=2&&pasa(x+a,y+b))s.push((x+a)+','+(y+b));return s};
+ const dirD=(x,y)=>{for(const [a,b] of [[0,-1],[-1,0],[1,0],[0,1]]){const v=(d[y+b]||[])[x+a];if(v>=0&&v<d[y][x])return [a,b]}return null};
+ const muro=(x,y,a,b)=>celda(x+a,y+b)==='#',ya=new Set(lista.map(s=>s[0]+','+s[1])),visto=new Set();
+ {const [sx,sy]=st.salida;for(const [a,b] of D4)if(pasa(sx+a,sy+b))vista(sx+a,sy+b).forEach(k=>{const [X,Y]=k.split(',').map(Number);if(X===sx+a||Y===sy+b)visto.add(k)})}
+ for(const s of lista)vista(s[0],s[1]).forEach(k=>visto.add(k));
+ const falta=new Set();let tot=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(pasa(x,y)&&d[y]&&d[y][x]>=2){tot++;if(!visto.has(x+','+y))falta.add(x+','+y)}
+ const pul=PULSADORES[st.l.lab]||[],cand=[];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(pasa(x,y)&&!recto(x,y)&&' .'.includes(st.map[y][x])&&d[y]&&d[y][x]>=2&&!ya.has(x+','+y)&&!pul.some(([a,b])=>a===x&&b===y)&&!(st.inicio&&st.inicio[0]===x&&st.inicio[1]===y)&&!cercaDeCosa(x,y))cand.push([x,y]);
+ while(falta.size>tot*(1-objetivo)){   /* hasta que se ve una señal desde esa parte de la planta */let m=null,mv=0;for(const [x,y] of cand){if(ya.has(x+','+y)||lista.some(s=>Math.abs(s[0]-x)+Math.abs(s[1]-y)<2))continue;let v=0;   /* nunca dos pegadas */for(const k of vista(x,y))if(falta.has(k))v++;if(v>mv){mv=v;m=[x,y]}}
+  if(!m)break;const [x,y]=m,va=dirD(x,y);ya.add(x+','+y);vista(x,y).forEach(k=>falta.delete(k));if(!va)continue;
+  const w=muroFrente(x,y,va,d);
+  lista.push([x,y,va[0],va[1],w?0:1,w,SEN_ESC,1])}
+ return lista;
 }
 /* señales del recorrido: en los cruces donde hace falta (donde el recorrido gira, o cada 5 casillas si sigue recto) y nunca
    a menos de 3 casillas de otra (José: «demasiadas, agobian») */
@@ -1498,6 +1703,16 @@ function senalesDe(camino,d,ya){
   if(!ini&&ult&&ult.dx===va[0]&&ult.dy===va[1]&&i-ult.i<5)return;
   if(!ini&&out.concat(ya||[]).some(([a,b])=>Math.abs(a-x)+Math.abs(b-y)<3))return;
   out.push([x,y,va[0],va[1]]);ult={i,dx:va[0],dy:va[1]}});
+ /* con aire (16-12-2026, José: «que todo respire»): si una está pegada a otra cosa, pasa a la casilla siguiente del recorrido (ya
+    girada, se ve desde el cruce) o a la anterior, si allí no hay nada cerca */
+ const idx=new Map(camino.map((c,i)=>[c.join(','),i]));
+ for(const s of out){if(s[0]===st.inicio[0]&&s[1]===st.inicio[1]||!cercaDeCosa(s[0],s[1],'D'))continue;const i=idx.get(s[0]+','+s[1]);if(i==null)continue;
+  for(const j of [i+1,i-1,i+2,i-2]){const c=camino[j];if(!c||j===0||d[c[1]][c[0]]<2||cercaDeCosa(c[0],c[1],'D')||out.concat(ya||[]).some(o=>o!==s&&Math.abs(o[0]-c[0])+Math.abs(o[1]-c[1])<2))continue;
+   const v=dirs.find(([a,b])=>(d[c[1]+b]||[])[c[0]+a]>=0&&d[c[1]+b][c[0]+a]<d[c[1]][c[0]]);if(!v)continue;s[0]=c[0];s[1]=c[1];s[2]=v[0];s[3]=v[1];break}}
+ /* la del puesto, en la primera casilla del recorrido (en tu casilla tapaba al muñeco; revisión 16-12-2026) */
+ const k=out.findIndex(([x,y])=>x===st.inicio[0]&&y===st.inicio[1]);
+ if(k>=0&&camino[1]&&!out.some(([x,y])=>x===camino[1][0]&&y===camino[1][1])){const [cx,cy]=camino[1];
+  for(const [a,b] of dirs){const v=(d[cy+b]||[])[cx+a];if(v>=0&&v<d[cy][cx]){out[k]=[cx,cy,a,b];break}}}
  return out;
 }
 /* sala de contadores: puerta gris en el muro con el cuadro eléctrico (la placa amarilla del rayo) */
@@ -1527,15 +1742,18 @@ function compruebaApagon(){
 function compruebaSupuesto(){
  const S=st.supuesto;if(!S||S.hecho)return;
  const d=st.dSim||(st.dSim=distDesde(...st.salida,true)),v=(d[st.p.cy]||[])[st.p.cx];
- if(v===undefined||v<0||v>S.dTrig)return;
+ if(v===undefined||v<0||v>(S.dAviso??S.dTrig))return;
  S.hecho=true;st.map[S.y][S.x]='X';st.cortado=[[S.x,S.y]];st.capaObj=null;
  const d2=distDesde(...st.salida,true),camino=[];{let x=st.p.cx,y=st.p.cy;while(d2[y]&&d2[y][x]>0){camino.push([x,y]);const n=[[1,0],[-1,0],[0,1],[0,-1]].find(([a,b])=>(d2[y+b]||[])[x+a]===d2[y][x]-1);if(!n)break;x+=n[0];y+=n[1]}}
  /* fuera las que quedaban por delante y las que pisa el recorrido nuevo (el rodeo puede volver hacia atrás: no pueden quedar
     flechas que lo contradigan); las del recorrido nuevo, recalculadas */
+ const cob=st.senEv.filter(s=>s[7]&&st.map[s[1]][s[0]]!=='X');st.senEv=st.senEv.filter(s=>!s[7]);
  const nuevo=new Set(camino.map(c=>c.join(','))),viejas=st.senEv.filter(([x,y])=>d[y][x]<=v||nuevo.has(x+','+y)),quedan=st.senEv.filter(s=>!viejas.includes(s));
- const nuevas=senalesDe(camino,d2,quedan);
+ const nuevas=senalesDe(camino,d2,quedan.concat(cob)).map(s=>s.concat([0,muroFrente(s[0],s[1],[s[2],s[3]],d2),SEN_ESC]));
+ /* las añadidas apuntan ahora por el recorrido alternativo; las que cambian, se anuncian como nuevas */
+ for(const s of cob){for(const [a,b] of [[0,-1],[-1,0],[1,0],[0,1]]){const w2=(d2[s[1]+b]||[])[s[0]+a];if(w2>=0&&w2<d2[s[1]][s[0]]){if(a!==s[2]||b!==s[3]){s[2]=a;s[3]=b;nuevas.push(s)}break}}}
  st.senOff=viejas.filter(([x,y])=>!nuevas.some(([a,b])=>a===x&&b===y)&&!nuevo.has(x+','+y));
- st.senEv=quedan.concat(nuevas);st.senNuevas=nuevas;st.tSup=st.tj;st.dSim=d2;
+ st.senEv=quedan.concat(nuevas.filter(s=>!s[7]),cob);st.senNuevas=nuevas;st.tSup=st.tj;st.dSim=d2;
  const sigue=()=>{aviso('⚠️ Supuesto: pasillo cortado','Sigue el recorrido alternativo: las señales han cambiado',2800);
   for(let i=0;i<3;i++)tono(i%2?520:700,.14,'square',.035,i*.16)};
  if(!cine('supuesto',sigue))sigue();
@@ -1543,7 +1761,7 @@ function compruebaSupuesto(){
 /* ir contra una señal: al salir de su casilla por otro lado que el de la flecha, +1 s (una vez por señal) */
 function contraSenal(x,y){
  const h=st.huella,a=h[h.length-2];if(!a)return;
- const s=st.senEv.find(([sx,sy])=>sx===a[0]&&sy===a[1]);if(!s)return;
+ const s=st.senEv.find(([sx,sy])=>sx===a[0]&&sy===a[1]);if(!s||s[7])return;   /* las añadidas informan, no penalizan (en un empate de caminos podrían apuntar al otro) */
  const dx=x-a[0],dy=y-a[1];if(dx===s[2]&&dy===s[3])return;
  const k=a[0]+','+a[1];if(st.senPen[k])return;st.senPen[k]=1;
  st.penal+=1;st.pens.senal+=1;hud();tono(240,.15,'sawtooth',.04);
@@ -1574,16 +1792,8 @@ function humoCelda(g,x,y,t,capa){
   g.globalAlpha=.62*Math.sin(Math.PI*k);barro(g,q=>q.arc(X+a,Y+T*.15-k*T*.85,r,0,7),'#e9eeeb',X+a,Y+T*.15-k*T*.85,r,true)}
  g.globalAlpha=1;
 }
-/* tu puesto (27-11-2026): mesa y silla de plastilina contra el muro, donde empiezas */
-function mesaPuesto(g,x,y){
- /* contra otro muro que el de la señal (si lo hay), para que no se tapen */
- const ps=[[0,-1],[0,1],[-1,0],[1,0]].filter(([a,b])=>celda(x+a,y+b)==='#'),[a,b]=ps.length>1?ps[ps.length-1]:(ps[0]?[-ps[0][0],-ps[0][1]]:[0,1]),X=x*T+T/2+a*T*.3,Y=y*T+T/2+b*T*.3;
- sombra(g,X+1,Y+T*.2,T*.4,T*.09,.25);
- barro(g,q=>rr(q,X-T*.38,Y-T*.2,T*.76,T*.36,3),'#a8743f',X,Y,T*.4);
- g.fillStyle='rgba(60,35,15,.35)';g.fillRect(X-T*.3,Y+T*.12,T*.08,T*.12);g.fillRect(X+T*.22,Y+T*.12,T*.08,T*.12);
- barro(g,q=>rr(q,X-T*.16,Y-T*.15,T*.32,T*.2,2),'#e9eef0',X,Y-T*.05,T*.2);
- barro(g,q=>q.arc(X-a*T*.5,Y-b*T*.5+T*.02,T*.14,0,7),'#5a6d78',X-a*T*.5,Y-b*T*.5,T*.14,true);
-}
+/* tu puesto: la mesa y la silla (27-11-2026) se quitaron el 16-12-2026 (José: «¿qué es eso marrón?», «que todo respire»): a ese
+   tamaño no se reconocía y se pegaba al muñeco */
 function chocaFalsa(x,y){
  const f=st.falsas&&st.falsas[x+','+y];if(!f)return;
  if(!f.ya){f.ya=true;st.penal+=3;st.pens.puerta+=3;hud();tono(200,.25,'sawtooth',.05);aviso('🚫 '+f.n+': no es una salida','+3 s · Sigue las señales verdes',2200)}
@@ -1594,30 +1804,69 @@ function chocaFalsa(x,y){
    corre hacia el lado de la flecha, como en las señales de verdad */
 const PICTO_SALIDA=typeof Path2D!=='undefined'?new Path2D('m 148.169,80.709657 v 60.715533 c 6.31638,0.48241 10.5308,5.63536 10.5308,10.31517 v 2.4687 l -2.46869,-0.006 -8.06211,-0.0182 v 12.73893 l 6.08214,5.9854 h -40.12901 l -7.43227,-7.11934 h -9.238704 l 7.432844,7.11934 H 93.428076 l -6.08214,-5.98542 V 125.1738 h 10.66451 c 0.0833,5.9e-4 0.16247,0.004 0.24579,0.004 0.0556,0 0.0832,-0.007 0.13598,-0.008 0.0349,-5.8e-4 0.0686,-0.002 0.10294,-0.004 1.43847,-0.0274 1.750194,-0.28172 2.778784,-1.31031 l 6.24145,-7.37766 c 1.73064,3.78552 3.36138,7.00437 5.08475,10.65995 0.19459,0.37374 0.65441,1.21334 0.30951,1.86731 l -17.152864,34.63575 6.292634,-0.021 c 3.29001,0.0726 4.66137,-2.19803 5.81814,-4.23075 4.63991,-9.35178 9.30161,-18.69659 13.94909,-28.04895 l 0.87733,16.64253 c 0.22955,2.88042 2.17565,3.61243 4.72575,3.69137 l 28.81702,0.0659 c 0,-3.31243 -3.28192,-7.68712 -8.6265,-7.89482 0,0 -10.29203,0.11556 -15.67301,0.13711 -0.68225,0 -0.86922,-0.38098 -0.94846,-0.94845 -0.24993,-4.28189 -0.48763,-8.59103 -0.7533,-12.87205 -0.16632,-2.12536 -0.3528,-3.59821 -0.96949,-5.20708 -2.0106,-4.31016 -4.02228,-8.59953 -6.03491,-12.89424 l 7.36399,-0.0859 c 0.19342,-0.007 0.34356,0.0358 0.44435,0.20823 l 5.32998,9.33771 c 2.19819,4.00865 8.13833,1.08508 6.14813,-3.16681 l -6.53616,-10.93249 c -1.14949,-1.70937 -1.6747,-2.29896 -4.66145,-2.39188 0,0 -13.95626,-0.0222 -20.94497,-0.0222 v -5.8e-4 c -2.27014,-0.0504 -2.52919,0.66163 -3.61401,1.81782 -2.91625,3.5982 -6.10478,7.43502 -8.949664,10.7891 -0.3953,0.47396 -0.61745,0.67583 -1.55836,0.66796 -1.74231,-0.0292 -3.27034,0.002 -4.6188,0.0808 h -4.28821 V 80.709277 Z m -38.64915,8.33748 c -4.00109,0 -7.06757,3.07482 -7.06757,7.09658 0,4.029633 3.06678,7.103983 7.06757,7.103983 4.00049,0 7.07496,-3.07435 7.07496,-7.103983 0,-4.02205 -3.07447,-7.09658 -7.07496,-7.09658 z'):null;   /* caja 105,83 × 105,83 desplazada (65,62; 71,97) */
 /* el muro donde se cuelga la señal de una casilla: arriba, abajo, izquierda o derecha (en un cruce suele haber uno solo) */
+/* el muro de la señal (José, 16-12-2026: «¿no estaría mejor en el muro de al lado?»): el que tienes DE FRENTE al llegar por el
+   recorrido (llegas, lo ves delante y te dice hacia dónde girar); si no hay, el opuesto a la flecha; y si no, cualquiera */
+function muroFrente(x,y,va,d){
+ const D4=[[0,-1],[-1,0],[1,0],[0,1]],m=(a,b)=>celda(x+a,y+b)==='#',dv=(d[y]||[])[x];
+ for(const [a,b] of D4){const v=(d[y-b]||[])[x-a];if(v>dv&&m(a,b))return [a,b]}   /* vienes de (x-a,y-b) andando hacia (a,b) */
+ if(va&&m(-va[0],-va[1]))return [-va[0],-va[1]];
+ return D4.find(([a,b])=>m(a,b))||null;
+}
 function paredDe(x,y){for(const [a,b] of [[0,-1],[0,1],[-1,0],[1,0]])if(celda(x+a,y+b)==='#')return [a,b];return [0,-1]}
 /* 27-11-2026 (José, ronda 1-6): la señal, colgada del muro del cruce (antes, en mitad del pasillo como una baldosa); su
    sombra cae al suelo, separada, porque está en alto. «brilla»: fotoluminiscente, con su halo, para verse en el apagón */
-function senalEv(g,x,y,dx,dy,apagada,suelta,brilla){
- let X=x*T+T/2,Y=y*T+T/2;
- if(!suelta){const [a,b]=paredDe(x,y);X+=a*T*.34;Y+=b*T*.44}
- const h=T*.6,w=T*1.14,X0=X-w/2,Y0=Y-h/2,izq=dx<0;   /* algo más ancha que la casilla: en el móvil se lee */
+function senalEv(g,x,y,dx,dy,apagada,suelta,brilla,pared,esc){
+ let X=x*T+T/2,Y=y*T+T/2;const k=esc||1;   /* esc: las señales fijas de la planta, más pequeñas (16-12-2026) */
+ if(!suelta){const [a,b]=pared||paredDe(x,y);X+=a*T*(.34+(1-k)*.24);Y+=b*T*(.44+(1-k)*.12)}
+ const h=T*.6*k,w=T*1.14*k,X0=X-w/2,Y0=Y-h/2,izq=dx<0;   /* algo más ancha que la casilla: en el móvil se lee */
  if(brilla){const gr=g.createRadialGradient(X,Y,1,X,Y,T*1.05);gr.addColorStop(0,'rgba(150,255,190,.5)');gr.addColorStop(1,'rgba(150,255,190,0)');g.fillStyle=gr;g.fillRect(X-T*1.1,Y-T*1.1,T*2.2,T*2.2)}
  else sombra(g,X+2,Y+h*.95,w*.42,T*.07,.2);
  barro(g,q=>rr(q,X0,Y0,w,h,2.6),apagada?'#6b7570':'#1f8a52',X,Y,w*.5,true);
  g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=.8;rr(g,X0+1.1,Y0+1.1,w-2.2,h-2.2,1.8);g.stroke();
- const L=h-3.4,pic=izq?X0+w-1.7-L:X0+1.7,fle=izq?X0+1.7:X0+w-1.7-L;
+ const L=h-3.4*k,pic=izq?X0+w-1.7-L:X0+1.7,fle=izq?X0+1.7:X0+w-1.7-L;
  if(PICTO_SALIDA){g.save();g.translate(pic+(izq?L:0),Y0+2.2);g.scale((izq?-1:1)*L/105.83,L/105.83);g.translate(-65.62,-71.97);g.fillStyle='#fff';g.fill(PICTO_SALIDA);g.restore()}
  g.save();g.translate(fle+L/2,Y);g.rotate(Math.atan2(dy,dx));g.fillStyle='#fff';const a=L*.42;
  g.beginPath();g.moveTo(a,0);g.lineTo(a*.05,-a*.78);g.lineTo(a*.05,-a*.3);g.lineTo(-a*.95,-a*.3);g.lineTo(-a*.95,a*.3);g.lineTo(a*.05,a*.3);g.lineTo(a*.05,a*.78);g.closePath();g.fill();g.restore();
 }
-/* puerta que no es salida: puerta marrón de plastilina con un disco rojo de «prohibido el paso» */
-function puertaFalsa(g,x,y){
- const X0=x*T+2,Y0=y*T+2,L=T-4,X=x*T+T/2,Y=y*T+T/2;
- barro(g,q=>rr(q,X0+L*.14,Y0,L*.72,L,3),'#8a5a3a',X,Y,T*.5);
- g.fillStyle='rgba(0,0,0,.18)';rr(g,X0+L*.24,Y0+L*.1,L*.52,L*.36,2);g.fill();rr(g,X0+L*.24,Y0+L*.54,L*.52,L*.36,2);g.fill();
- g.fillStyle='#e8c46a';g.beginPath();g.arc(X0+L*.72,Y0+L*.52,1.3,0,7);g.fill();
- barro(g,q=>q.arc(X,Y0+L*.3,L*.22,0,7),'#d3261b',X,Y0+L*.3,L*.22,true);
- g.fillStyle='#fff';g.fillRect(X-L*.14,Y0+L*.3-1.2,L*.28,2.4);
+/* puerta que no es salida. 16-12-2026 (José: «quita la puerta y pon la señal de sin salida normalizada»): la puerta, como en un plano
+   (hoja abierta y arco discontinuo, igual que las de las habitaciones), y al lado, en el muro, la señal «Sin salida» (CTE DB-SI 3 §7.1 e:
+   junto a la puerta, nunca sobre la hoja; rectángulo rojo con letras blancas, como la fotoluminiscente de UNE 23034) */
+function puertaFalsa(g,x,y,icono){
+ if(icono){   /* leyenda: un trozo de muro con su puerta de plano y la señal encima */
+  const X0=2,X1=T-2,yb=T*.78;g.save();g.lineCap='round';g.strokeStyle='#9fc9b4';g.lineWidth=2.2;
+  g.beginPath();g.moveTo(X0-2,yb);g.lineTo(X0+T*.14,yb);g.moveTo(X1-T*.14,yb);g.lineTo(X1+2,yb);g.stroke();g.restore();
+  hojaPlano(g,X0+T*.18,yb,X1-T*.18,yb,-1,true,true);senalSinSalida(g,T/2,T*.3,0,T*1.08);return}
+ const X=x*T+T/2,Y=y*T+T/2,hor=y===0||y===st.H-1,n=hor?(y===0?1:-1):(x===0?1:-1);
+ if(hor)hojaPlano(g,x*T+3,Y,x*T+T-3,Y,n,true,true);else hojaPlano(g,X,y*T+3,X,y*T+T-3,n,false,true);   /* cerrada (José, 16-12-2026) */
+ /* la señal, en el muro exterior, junto a la puerta y en su mismo sentido (paralela al muro, como en un plano; José, 16-12-2026:
+    «mejor en el sentido de la puerta»): a la derecha en los muros de arriba y abajo, encima en los laterales; si ahí hay una señal
+    verde que no se pudo apartar (cruce junto a la puerta), al otro lado */
+ const ocupa=k=>(st.senEv||[]).some(s=>[1,2].some(m=>{const cx=hor?x+k*m:x,cy=hor?y:y+k*m;return Math.max(Math.abs(cx-s[0]),Math.abs(cy-s[1]))<=1}));
+ const pri=hor?1:-1,lado=ocupa(pri)&&!ocupa(-pri)?-pri:pri;
+ if(hor)senalSinSalida(g,X+lado*T*1.25,Y,0,T*1.3);else senalSinSalida(g,X,Y+lado*T*1.25,x===0?-Math.PI/2:Math.PI/2,T*1.3);
+}
+/* hoja de puerta de plano: bisagra en (x0,y0), cerrada hasta (x1,y1); abierta 90° hacia el lado «n» (hacia dentro de la planta).
+   «cerrada»: la hoja en el hueco, sin arco (puertas que no son salida) */
+function hojaPlano(g,x0,y0,x1,y1,n,hor,cerrada){
+ const L=Math.hypot(x1-x0,y1-y0),ex=cerrada?x1:hor===false?x0+n*L:x0,ey=cerrada?y1:hor===false?y0:y0+n*L;
+ if(!cerrada){g.save();g.setLineDash([2.2,2.2]);g.strokeStyle='rgba(255,236,200,.6)';g.lineWidth=.9;g.beginPath();
+ const a0=Math.atan2(y1-y0,x1-x0),a1=Math.atan2(ey-y0,ex-x0);let d=a1-a0;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;
+ g.arc(x0,y0,L,a0,a0+d,d<0);g.stroke();g.restore()}
+ g.save();g.lineCap='round';g.strokeStyle='rgba(0,0,0,.3)';g.lineWidth=3.8;g.beginPath();g.moveTo(x0+.7,y0+1.1);g.lineTo(ex+.7,ey+1.1);g.stroke();
+ g.strokeStyle='#b07a45';g.lineWidth=3;g.beginPath();g.moveTo(x0,y0);g.lineTo(ex,ey);g.stroke();
+ g.strokeStyle='rgba(255,230,190,.45)';g.lineWidth=.9;g.beginPath();g.moveTo(x0,y0-.7);g.lineTo(ex,ey-.7);g.stroke();
+ g.fillStyle='#5d3a20';g.beginPath();g.arc(x0,y0,1.6,0,7);g.fill();g.restore();
+}
+/* la señal «Sin salida»: misma construcción que las verdes de evacuación (plastilina, borde blanco interior), en rojo y con el rótulo */
+function senalSinSalida(g,X,Y,rot,w){
+ const h=T*.46;g.save();g.translate(X,Y);g.rotate(rot||0);
+ sombra(g,1.5,h*.95,w*.42,T*.07,.2);
+ barro(g,q=>rr(q,-w/2,-h/2,w,h,2.6),'#cf2a1f',0,0,w*.5,true);
+ g.strokeStyle='rgba(255,255,255,.92)';g.lineWidth=.8;rr(g,-w/2+1.1,-h/2+1.1,w-2.2,h-2.2,1.8);g.stroke();
+ g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';let f=h*.6;
+ if('letterSpacing' in g)g.letterSpacing='.4px';   /* más fina (José, 16-12-2026) */
+ do{g.font=`500 ${f.toFixed(1)}px "Gill Sans","Gill Sans MT",system-ui,sans-serif`;f-=.3}while(f>3&&g.measureText('SIN SALIDA').width>w-7);
+ g.fillText('SIN SALIDA',0,.6);if('letterSpacing' in g)g.letterSpacing='0px';g.restore();
 }
 /* tu sombra: el muñeco a medio transparentar, en el punto de tu mejor recorrido que toca según el reloj */
 function pintaSombra(g,t){
@@ -1646,7 +1895,7 @@ function finSimulacro(tot){
  const f=x=>(x/10).toFixed(1).replace('.',',')+' s',fs=x=>x.toFixed(1).replace('.',',')+' s';
  const est=!st.metas?0:tot<=st.metas[0]?3:tot<=st.metas[1]?2:1;
  /* la sombra de esta salida: se guarda si es tu mejor recorrido con ella */
- const so=st.sombra,clave='evac_sombra_'+st.simIdx,mejora=st.ruta&&st.ruta.length>3&&(!so||tot<so.t);
+ const so=st.sombra,clave='evac_sombra2_'+st.simIdx   /* sombra2: planta con aulas (16-12-2026) */,mejora=st.ruta&&st.ruta.length>3&&(!so||tot<so.t);
  if(mejora)ls.set(clave,JSON.stringify({t:Math.round(tot*10)/10,p:[].concat(...st.ruta)}));
  const vsSombra=!so?'Primera vez con esta salida: tu recorrido será tu sombra la próxima vez.'
   :tot<so.t?`¡Le has ganado a tu sombra por ${fs(so.t-tot)}!`:`Tu sombra llegó ${fs(tot-so.t)} antes. ¡Otra vez!`;
@@ -1822,6 +2071,8 @@ function trazoBloques(es,m,R){
  for(let y=0;y<st.H;y++)for(let x=0;x<st.W;x++){
   if(!es(x,y))continue;
   const X=x*T,Y=y*T,iz=es(x-1,y),de=es(x+1,y),ar=es(x,y-1),ab=es(x,y+1);
+  /* 16-12-2026: un muro suelto (sin vecinos) se dibuja como pilar cuadrado, como en los planos; con el muro fino parecía una bolita */
+  if(!iz&&!de&&!ar&&!ab){const k=Math.min(m,T/2-2);for(const p of[P,F])rrc(p,X+k,Y+k,T-2*k,T-2*k,[3,3,3,3]);continue}
   const r=[!iz&&!ar?R:0,!de&&!ar?R:0,!de&&!ab?R:0,!iz&&!ab?R:0];
   for(const p of[P,F]){rrc(p,X+m,Y+m,T-2*m,T-2*m,r);
    if(de)rrc(p,X+T-m,Y+m,m,T-2*m,[0,0,0,0]);if(ab)rrc(p,X+m,Y+T-m,T-2*m,m,[0,0,0,0]);
@@ -1848,10 +2099,14 @@ function pintaCapa(){                            /* suelo, paredes y casa: una s
  const luz=g.createRadialGradient(LW*.22,LH*.06,0,LW*.22,LH*.06,Math.max(LW,LH)*.95);
  luz.addColorStop(0,'rgba(255,200,130,.22)');luz.addColorStop(.6,'rgba(255,200,130,.05)');luz.addColorStop(1,'rgba(255,200,130,0)');g.fillStyle=luz;g.fillRect(0,0,LW,LH);
  const vin=g.createRadialGradient(LW/2,LH/2,Math.min(LW,LH)*.35,LW/2,LH/2,Math.max(LW,LH)*.78);vin.addColorStop(0,'rgba(0,0,0,0)');vin.addColorStop(1,'rgba(0,12,6,.38)');g.fillStyle=vin;g.fillRect(0,0,LW,LH);
+ /* 16-12-2026 (José: «mira el Pacman, así es»): copia del suelo para vaciar por dentro los bloques gruesos (solo el contorno) */
+ const suelo=document.createElement('canvas');suelo.width=c.width;suelo.height=c.height;{const sg=suelo.getContext('2d');if(sg)sg.drawImage(c,0,0)}
  /* sombra interior genérica: el borde de una forma, por dentro, más claro o más oscuro (relieve blando) */
  const interior=(P,F,dx,dy,col,blur)=>{g.save();g.clip(P);g.shadowColor=col;g.shadowBlur=blur*k;g.shadowOffsetX=dx*k;g.shadowOffsetY=dy*k;g.fillStyle='#000';g.fill(F,'evenodd');g.restore()};
  /* paredes: sombra proyectada, cuerpo del color del lugar, textura y relieve */
- const [P,F]=trazoBloques((x,y)=>celda(x,y)==='#',3.5,7);
+ const enSala=(x,y)=>(st.salas||[]).some(s=>s.bloque&&x>=s.r[0]&&x<=s.r[2]&&y>=s.r[1]&&y<=s.r[3]);
+ const [P,F]=trazoBloques((x,y)=>celda(x,y)==='#'&&!enSala(x,y),MURO_M,MURO_M>5?4.5:7);
+ for(const s of st.salas||[])if(s.bloque)anilloSala(P,F,s);   /* 16-12-2026 (José: «paredes muy anchas, se comen el área»): muros más finos, pasillos más anchos */
  g.save();g.shadowColor='rgba(0,10,5,.55)';g.shadowBlur=6*k;g.shadowOffsetX=1.5*k;g.shadowOffsetY=3.5*k;g.fillStyle=matiz(pared[1],-.25);g.fill(P);g.restore();
  const gg=g.createLinearGradient(0,0,0,LH);gg.addColorStop(0,matiz(pared[0],.14));gg.addColorStop(1,pared[1]);g.fillStyle=gg;g.fill(P);
  {const tp=imgArte(ARTE.pared);g.save();g.clip(P);
@@ -1860,16 +2115,25 @@ function pintaCapa(){                            /* suelo, paredes y casa: una s
   g.restore()}
  interior(P,F,-2,-2.6,'rgba(0,25,15,.5)',3.5);
  interior(P,F,1.6,2,'rgba(255,248,228,.6)',2.4);
+ /* bloques huecos, como en Pacman: lo que es muro de al menos 2×2 se vacía por dentro y queda un contorno fino (el borde exterior
+    y los muros de una casilla, macizos). Desde el 16-12-2026, también en el simulacro */
+ {
+  const muro=(x,y)=>celda(x,y)==='#'&&!(st.salas||[]).some(s=>s.bloque&&x>=s.r[0]&&x<=s.r[2]&&y>=s.r[1]&&y<=s.r[3]);
+  /* todos los muros huecos: queda el contorno, como la doble línea de Pacman */
+  const [Pi,Fi]=trazoBloques(muro,MURO_M+4.4,2.5);
+  g.save();g.clip(Pi);g.setTransform(1,0,0,1,0,0);g.drawImage(suelo,0,0);g.restore();
+  interior(Pi,Fi,1.4,2.4,'rgba(0,10,5,.6)',4.5);
+  interior(Pi,Fi,-1,-1.2,'rgba(255,248,228,.18)',2);
+ }
 }
 /* capa de objetos quietos: señales, ascensor y objetos personales (se rehace solo al recoger algo) */
 function pintaObjetos(){
  const c=document.createElement('canvas');c.width=st.cv.width;c.height=st.cv.height;st.capaObj=c;
  const g=c.getContext('2d');if(!g)return;
  g.setTransform(st.k2,0,0,st.k2,0,0);
- /* lote 1: los pasillos sin revisar, más oscuros (antes, bolitas en todos los pasillos); al pisarlos, quedan revisados */
- g.fillStyle='rgba(0,12,6,.34)';
- if(!st.l.simulacro)for(let y=0;y<st.H;y++)for(let x=0;x<st.W;x++)if(st.map[y][x]==='.'){rr(g,x*T+1.5,y*T+1.5,T-3,T-3,5);g.fill()}
- if(st.l.simulacro){if(st.inicio)mesaPuesto(g,...st.inicio);if(st.contadores)puertaContadores(g,st.contadores);for(const k in st.falsas||{}){const [x,y]=k.split(',').map(Number);puertaFalsa(g,x,y)}}
+ /* 21-12-2026: sin pasillos oscuros que barrer; las salas que revisa el equipo de alarma y evacuación */
+ for(const s of st.salas||[])if(s.bloque)habitacion(g,s);else puertaSala(g,s);
+ if(st.l.simulacro){if(st.contadores)puertaContadores(g,st.contadores);for(const k in st.falsas||{}){const [x,y]=k.split(',').map(Number);puertaFalsa(g,x,y)}}
  for(const [q,[x,y]] of Object.entries(st.origenes||{})){const X=x*T+T/2,Y=y*T+T/2;sombra(g,X+1,Y+T*.4,T*.34,T*.09);g.drawImage(sprOrigen(q),X-T*.5,Y-T*.55,T,T)}
  for(let y=0;y<st.H;y++)for(let x=0;x<st.W;x++){
   const ch=st.map[y][x],X=x*T+T/2,Y=y*T+T/2;
@@ -1890,8 +2154,8 @@ function cinta(g,x,y){
 /* lote 6 del informe: la salida apagada lleva una placa con lo que falta («Faltan 2 fichas»), sobre la pared, junto a la puerta */
 function placaSalida(g){
  if(!st.salida||st.abierta||st.l.simulacro||st.fin)return;
- const f=st.fichas.length-st.k,pc=Math.max(0,80-Math.floor(st.senales/Math.max(1,st.senalesTot)*100));
- const txt=f?`Faltan ${f} ${f===1?'ficha':'fichas'}`:pc?`Falta revisar ${pc} %`:'';if(!txt)return;
+ const f=st.fichas.length-st.k,s=salasFaltan();
+ const txt=f?`Faltan ${f} ${f===1?'ficha':'fichas'}`:s?`Faltan ${s} ${s===1?'habitación':'habitaciones'}`:'';if(!txt)return;
  const [x,y]=st.salida;g.font='800 9.5px Aleo,Georgia,serif';const w=g.measureText(txt).width+12,h=T*.62;
  let X=(x+1)*T+3;if(X+w>st.W*T-2)X=x*T-3-w;const Y=y*T+(T-h)/2;
  barro(g,q=>rr(q,X,Y,w,h,4),'#7a4a2a',X+w/2,Y+h/2,w*.6);
@@ -1918,10 +2182,11 @@ function dibuja(){
  if(st.premio){const P=st.premio,X=P.x*T+T/2,Y=P.y*T+T/2,q=quieto?1:1+Math.sin(t/160)*.08;
   if(!(P.hasta-st.tj<2&&Math.floor(t/140)%2)){g.fillStyle='rgba(252,209,0,.35)';g.beginPath();g.arc(X,Y,T*.56*q,0,7);g.fill();sombra(g,X+1,Y+T*.44,T*.32,T*.08);
    g.drawImage(sprDisco(),X-T*.5*q,Y-T*.5*q,T*q,T*q);g.drawImage(sprObjeto(P.k),X-T*.4*q,Y-T*.4*q,T*.8*q,T*.8*q)}}
- /* lote 5: con la planta revisada, flechas verdes que se encienden hacia la salida (antes nada indicaba el camino) */
- if(st.abierta&&!st.l.simulacro&&!st.fin){if(!st.camino||t-(st.tCamino||0)>300){st.camino=caminoSalida();st.tCamino=t}
-  st.camino.slice(1,8).forEach(([x,y,dx,dy],i)=>{const k=quieto?.7:.35+.45*Math.max(0,Math.sin(t/160-i*.7));g.globalAlpha=k;g.save();g.translate(x*T+T/2,y*T+T/2);g.rotate(Math.atan2(dy,dx));
-   g.fillStyle='#3dff8a';g.beginPath();g.moveTo(6,0);g.lineTo(-3,-5);g.lineTo(-1,0);g.lineTo(-3,5);g.closePath();g.fill();g.restore()});g.globalAlpha=1}
+ /* 16-12-2026 (José: «el alumno no entiende las flechas»): con la planta revisada se encienden las SEÑALES DE EVACUACIÓN de verdad
+    (ISO 7010 E001 y flecha, como en el simulacro) en los cruces del recorrido hasta la salida; antes, flechas verdes sueltas */
+ if(!st.l.simulacro&&!st.fin&&st.senEv){
+  for(const [x,y,dx,dy,suelta,w,e] of st.senEv)senalEv(g,x,y,dx,dy,false,!!suelta,false,w,e);
+  if(st.senNuevas&&st.tj-st.tSup<3.5)for(const [x,y] of st.senNuevas){const [a,b]=paredDe(x,y),k=quieto?.5:(t/600)%1;g.strokeStyle='#3dff8a';g.lineWidth=2;g.globalAlpha=.9*(1-k);g.beginPath();g.arc(x*T+T/2+a*T*.34,y*T+T/2+b*T*.44,T*(.5+k*.6),0,7);g.stroke();g.globalAlpha=1}}
  /* riesgos: sombra, cuerpo de plastilina que se bambolea un poco y ojos que miran */
  for(const r of st.riesgos){
   const [x,y]=centro(r),X=x*T+T/2,Y0=y*T+T/2,Y=Y0+(quieto?0:Math.sin(t/160+x)*1.2);
@@ -1967,6 +2232,8 @@ function dibuja(){
   const R=T*(4.2+2.3*k*tiembla);
   /* 25-11-2026 (José: «da sensación de oscuridad, no de humo»): humo gris en capas que se mueven y un claro difuso a tu alrededor */
   pintaHumo(g,X,Y,R,t,quieto);
+  /* las señales de evacuación son fotoluminiscentes: se ven entre el humo */
+  if(st.senEv)for(const [sx,sy,dx,dy,su,w,e] of st.senEv){g.globalAlpha=.92;senalEv(g,sx,sy,dx,dy,false,!!su,true,w,e);g.globalAlpha=1}
   /* lote 4: los ojos de los riesgos se ven a través del humo (antes quedaban 0,35-0,5 s para reaccionar) */
   for(const r of st.riesgos){if(r.estado==='casa')continue;const [rx,ry]=centro(r),RX=rx*T+T/2,RY=ry*T+T/2;if(Math.hypot(RX-X,RY-Y)<R*1.1)continue;g.globalAlpha=.85;ojos(g,r,RX,RY);g.globalAlpha=1}
   /* y el brillo de las fichas que faltan, para saber hacia dónde ir */
@@ -1975,8 +2242,8 @@ function dibuja(){
  if(apagado){const e=st.tj-st.apagonT,parpadeo=!quieto&&e<.7&&Math.sin(t/38)+Math.sin(t/23)>.4;
   if(!parpadeo){const [x,y]=centro(st.p);g.globalAlpha=Math.min(1,e/.8);pintaOscuro(g,x*T+T/2,y*T+T/2,T*3.1);g.globalAlpha=1}}
  if(st.l.simulacro){
-  for(const [x,y,dx,dy] of st.senOff||[]){g.globalAlpha=.4;senalEv(g,x,y,dx,dy,true);g.globalAlpha=1}
-  for(const [x,y,dx,dy] of st.senEv||[])senalEv(g,x,y,dx,dy,false,false,apagado);
+  for(const [x,y,dx,dy,su,w,e] of st.senOff||[]){g.globalAlpha=.4;senalEv(g,x,y,dx,dy,true,!!su,false,w,e);g.globalAlpha=1}
+  for(const [x,y,dx,dy,su,w,e] of st.senEv||[])senalEv(g,x,y,dx,dy,false,!!su,apagado,w,e);
   if(st.senNuevas&&st.tj-st.tSup<3.5)for(const [x,y] of st.senNuevas){const [a,b]=paredDe(x,y),k=quieto?.5:(t/600)%1;g.strokeStyle='#3dff8a';g.lineWidth=2;g.globalAlpha=.9*(1-k);g.beginPath();g.arc(x*T+T/2+a*T*.34,y*T+T/2+b*T*.44,T*(.5+k*.6),0,7);g.stroke();g.globalAlpha=1}
   if(st.contadores&&st.apagonT)fuegoContadores(g,st.contadores,t);
   if(st.sombra&&st.empezado&&!st.fin)pintaSombra(g,t)}
@@ -2099,12 +2366,12 @@ function pintaSalida(g,x,y,t){
   else g.drawImage(s,X0-M,Y0-M,L+2*M,L+2*M)}
  g.fillStyle=ab?(en?'#22b35c':'#1a8a4a'):'#1d5a3a';rr(g,X0,Y0,L,L,4);g.fill();
  {const b=g.createLinearGradient(0,Y0,0,Y0+L);b.addColorStop(0,'rgba(255,255,255,.22)');b.addColorStop(.5,'rgba(255,255,255,0)');b.addColorStop(1,'rgba(0,0,0,.18)');g.fillStyle=b;rr(g,X0,Y0,L,L,4);g.fill()}
- const bl=ab?'#ffffff':'#b9d3c4',dx=X0+L*.56,dy=Y0+L*.14,dw=L*.32,dh=L*.72;
- g.fillStyle=ab?'#0b5a2b':'#123c27';g.fillRect(dx,dy,dw,dh);
- g.strokeStyle=bl;g.lineWidth=Math.max(1.5,L*.08);g.strokeRect(dx,dy,dw,dh);
- if(!ab){g.fillStyle=bl;g.beginPath();g.moveTo(X0+L*.1,Y0+L*.44);g.lineTo(X0+L*.3,Y0+L*.44);g.lineTo(X0+L*.3,Y0+L*.34);g.lineTo(X0+L*.48,Y0+L*.5);g.lineTo(X0+L*.3,Y0+L*.66);g.lineTo(X0+L*.3,Y0+L*.56);g.lineTo(X0+L*.1,Y0+L*.56);g.closePath();g.fill();return}
- if(en>0){pintaPJ(g,X0+L*.3,Y0+L*.5,L*.24,[1,0],{corre:true,t,sinPuerta:true})}
- else{const k=Math.sin(t/180)*L*.04;g.fillStyle=bl;g.beginPath();g.moveTo(X0+L*.1+k,Y0+L*.44);g.lineTo(X0+L*.3+k,Y0+L*.44);g.lineTo(X0+L*.3+k,Y0+L*.34);g.lineTo(X0+L*.48+k,Y0+L*.5);g.lineTo(X0+L*.3+k,Y0+L*.66);g.lineTo(X0+L*.3+k,Y0+L*.56);g.lineTo(X0+L*.1+k,Y0+L*.56);g.closePath();g.fill()}
+ const bl=ab?'#ffffff':'#b9d3c4';
+ /* 16-12-2026 (revisión, CTE DB-SI 3 §7 a-b): la salida lleva la señal de «Salida de emergencia» (muñeco que corre hacia la puerta,
+    ISO 7010 E001), no una flecha hacia una puerta. Al salir, la puerta con tu muñeco entrando */
+ if(en>0){const dx=X0+L*.56,dy=Y0+L*.14,dw=L*.32,dh=L*.72;g.fillStyle='#0b5a2b';g.fillRect(dx,dy,dw,dh);g.strokeStyle=bl;g.lineWidth=Math.max(1.5,L*.08);g.strokeRect(dx,dy,dw,dh);
+  pintaPJ(g,X0+L*.3,Y0+L*.5,L*.24,[1,0],{corre:true,t,sinPuerta:true});return}
+ if(PICTO_SALIDA){const S=L*.8,k=ab&&!QUIETO()?Math.sin(t/180)*L*.03:0;g.save();g.translate(X0+(L-S)/2+k,Y0+(L-S)/2);g.scale(S/105.83,S/105.83);g.translate(-65.62,-71.97);g.fillStyle=bl;g.fill(PICTO_SALIDA);g.restore()}
 }
 function emo(s,tam){return sprite('e'+s+Math.round(tam),tam,tam,g=>{g.textAlign='center';g.textBaseline='middle';g.font=`${tam*.86}px ${EMO}`;g.fillText(s,tam/2,tam/2+tam*.04)})}
 /* la portada espera a que carguen también elenco.js y comun.js (van en un guion posterior) */
@@ -2176,7 +2443,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <script>
 /* Generado por herramientas/juegos_paginas.py: no tocar a mano. */
-const PAGINAS={"UD1": {"HIG": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "IFC": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "ITE": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "STI": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}}, "UD2": {"HIG": {"2.2.3": 10}, "IFC": {"2.2.3": 9}, "ITE": {"2.2.3": 9}, "STI": {"2.2.3": 9}}, "UD4": {"HIG": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 9, "4.2.1": 10, "PLS": 14}, "IFC": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 8, "PLS": 11}, "ITE": {"4.1": 4, "4.1.2": 5, "4.1.3": 7, "4.2": 9, "4.2.1": 9, "PLS": 12}, "STI": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 8, "PLS": 11}}};
+const PAGINAS={"UD1": {"HIG": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "IFC": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "ITE": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}, "STI": {"1.2": 6, "1.3": 9, "1.3.1": 9, "1.3.2": 10, "1.3.3": 12}}, "UD2": {"HIG": {"2.2.3": 10}, "IFC": {"2.2.3": 9}, "ITE": {"2.2.3": 9}, "STI": {"2.2.3": 9}}, "UD4": {"HIG": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 9, "4.2.1": 10, "PLS": 14}, "IFC": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 8, "4.2.1": 8, "PLS": 11}, "ITE": {"4.1": 4, "4.1.2": 5, "4.1.3": 7, "4.2": 9, "4.2.1": 9, "PLS": 12}, "STI": {"4.1": 4, "4.1.2": 5, "4.1.3": 6, "4.2": 9, "4.2.1": 10, "PLS": 13}}};
 const ELENCO_GESTOS=["elenco_prota_HIG_bien.jpg"];
 /* ===== Universo plastilina: el reparto común de los juegos (arte, 17-11-2026) =====
    Los mismos personajes de «Mi primer día» en todos los juegos: por ciclo, una persona protagonista recién titulada y su
